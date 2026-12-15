@@ -421,7 +421,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
           style={{background:"transparent",border:`1px solid ${C.border}`,color:C.textMuted,
             borderRadius:8,padding:"6px 16px",cursor:"pointer",fontSize:12}}>ยกเลิก</button>
         <button onClick={handleSave}
-          style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+          style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
             color:"#fff",border:"none",borderRadius:8,padding:"6px 20px",
             cursor:"pointer",fontWeight:800,fontSize:12}}>
           ✅ บันทึก Game {gameNo}

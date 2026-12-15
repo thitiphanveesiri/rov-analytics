@@ -506,7 +506,7 @@ export function VideoLibrary({ videos=[], onAddVideo, onUpdateVideo, onDeleteVid
         <span style={{background:C.primary,color:"#fff",fontSize:10,padding:"2px 8px",
           borderRadius:99,fontWeight:700}}>{videos.length} วิดีโอ</span>
         <button onClick={()=>setShowAdd(v=>!v)}
-          style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+          style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
             color:"#fff",border:"none",borderRadius:9,padding:"7px 18px",
             cursor:"pointer",fontWeight:800,fontSize:13}}>
           + เพิ่มวิดีโอ
@@ -613,7 +613,7 @@ export function VideoLibrary({ videos=[], onAddVideo, onUpdateVideo, onDeleteVid
 
             <div style={{display:"flex",gap:8}}>
               <button onClick={addVideo}
-                style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+                style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
                   color:"#fff",border:"none",borderRadius:9,padding:"8px 24px",
                   cursor:"pointer",fontWeight:800,fontSize:13}}>
                 ✅ เพิ่มวิดีโอ

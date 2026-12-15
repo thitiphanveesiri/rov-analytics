@@ -56,7 +56,7 @@ export function ScoutLogPage({ rivalName, scoutMatches, rivals, enemyRosters, is
         </h3>
         {isCoach && (
           <button onClick={()=>setCreating(true)}
-            style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+            style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:9,padding:"7px 16px",
               cursor:"pointer",fontWeight:800,fontSize:12}}>
             + บันทึก Scout ใหม่

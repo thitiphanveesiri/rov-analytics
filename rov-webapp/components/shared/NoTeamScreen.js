@@ -70,7 +70,7 @@ export function NoTeamScreen() {
           )}
 
           <button type="submit" disabled={loading}
-            style={{width:"100%",background:loading?"var(--strong)":`linear-gradient(135deg,${C.primary},#a93f12)`,
+            style={{width:"100%",background:loading?"var(--strong)":`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:9,padding:"11px 0",
               cursor:loading?"not-allowed":"pointer",fontWeight:800,fontSize:14}}>
             {loading ? "กำลังเข้าร่วม..." : "เข้าร่วมทีม"}

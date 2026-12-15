@@ -49,22 +49,22 @@ export async function POST(req) {
         subject: "🔑 รีเซ็ตรหัสผ่าน RoV Pro Team Analytics",
         html: `
           <div style="font-family:'Segoe UI',sans-serif;max-width:480px;margin:0 auto;
-            background:#121312;color:#ecebe4;padding:32px;border-radius:16px">
+            background:#0e1013;color:#e8eaee;padding:32px;border-radius:16px">
             <div style="text-align:center;margin-bottom:24px">
               <div style="font-size:36px">🦅</div>
-              <div style="font-weight:900;font-size:18px;color:#f2925a;letter-spacing:1px">
+              <div style="font-weight:900;font-size:18px;color:#5fd3c3;letter-spacing:1px">
                 PRO TEAM ANALYTICS
               </div>
             </div>
-            <p style="color:#ecebe4;font-size:15px;line-height:1.6">
+            <p style="color:#e8eaee;font-size:15px;line-height:1.6">
               สวัสดีครับ มีคำขอรีเซ็ตรหัสผ่านสำหรับบัญชี <strong>${normalizedEmail}</strong>
             </p>
             <p style="color:#8e9187;font-size:13px">
-              กดปุ่มด้านล่างเพื่อตั้งรหัสผ่านใหม่ ลิงก์นี้จะหมดอายุใน <strong style="color:#ecebe4">1 ชั่วโมง</strong>
+              กดปุ่มด้านล่างเพื่อตั้งรหัสผ่านใหม่ ลิงก์นี้จะหมดอายุใน <strong style="color:#e8eaee">1 ชั่วโมง</strong>
             </p>
             <div style="text-align:center;margin:28px 0">
               <a href="${resetUrl}"
-                style="background:linear-gradient(135deg,#b4471a,#f2925a);color:#fff;
+                style="background:linear-gradient(135deg,#2f9e8f,#5fd3c3);color:#fff;
                   text-decoration:none;padding:14px 32px;border-radius:10px;
                   font-weight:800;font-size:15px;display:inline-block">
                 🔐 ตั้งรหัสผ่านใหม่
@@ -76,7 +76,7 @@ export async function POST(req) {
             <hr style="border:none;border-top:1px solid #33362f;margin:20px 0"/>
             <p style="color:#8e9187;font-size:10px;text-align:center">
               หรือ copy ลิงก์นี้ไปเปิดในเบราว์เซอร์:<br/>
-              <span style="color:#f2925a;word-break:break-all">${resetUrl}</span>
+              <span style="color:#5fd3c3;word-break:break-all">${resetUrl}</span>
             </p>
           </div>
         `,

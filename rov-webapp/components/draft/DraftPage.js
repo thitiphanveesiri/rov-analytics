@@ -35,7 +35,7 @@ function FinishMatchChoiceModal({ boType, nextBoLabel, canAddExtra, onConfirmFin
         </p>
         <div style={{display:"flex",flexDirection:"column",gap:8}}>
           <button onClick={onConfirmFinish}
-            style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+            style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:9,padding:"11px 0",
               cursor:"pointer",fontWeight:800,fontSize:14}}>
             ✅ ยืนยันจบแมตช์ ({boType})
@@ -330,7 +330,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             if(!rivalName.trim()){alert("กรุณากรอกชื่อทีมคู่แข่ง");return;}
             dispatch({type:"SETUP_NEXT"});
           }}
-          style={{width:"100%",background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+          style={{width:"100%",background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
             color:"#fff",border:"none",borderRadius:10,padding:"13px",fontWeight:800,fontSize:15,cursor:"pointer"}}>
           ถัดไป: เลือกฝั่ง Game 1 →
         </button>
@@ -726,7 +726,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
               style={{...iStyle,padding:"5px 10px",fontSize:12}}/>
           </div>
           <button onClick={handleGameDone}
-            style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+            style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:8,padding:"8px 22px",
               cursor:"pointer",fontWeight:800,fontSize:13,whiteSpace:"nowrap"}}>
             ✅ บันทึก Game {currentGame}
@@ -765,7 +765,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
       </div>
       <p style={{color:C.textMuted,fontSize:13,margin:0}}>บันทึกลง Match Log เรียบร้อย!</p>
       <button onClick={()=>dispatch({type:"RESET"})}
-        style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+        style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
           color:"#fff",border:"none",borderRadius:10,padding:"12px 32px",
           fontWeight:800,fontSize:15,cursor:"pointer",marginTop:8}}>
         ⚔️ เริ่ม Session ใหม่

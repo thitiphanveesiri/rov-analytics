@@ -27,7 +27,7 @@ export function LogoImg({ url, name, size=48, style={} }) {
     const initials = (name||"?").slice(0,2).toUpperCase();
     return (
       <div style={{width:size,height:size,borderRadius:"50%",
-        background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+        background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
         display:"flex",alignItems:"center",justifyContent:"center",
         fontWeight:900,fontSize:size*0.35,color:"#fff",flexShrink:0,...style}}>
         {initials}

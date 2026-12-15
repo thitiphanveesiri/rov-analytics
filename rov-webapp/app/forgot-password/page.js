@@ -91,7 +91,7 @@ export default function ForgotPasswordPage() {
               style={{ width:"100%",
                 background: status==="loading" || !email.trim()
                   ? "var(--strong)"
-                  : `linear-gradient(135deg,${C.primary},#a93f12)`,
+                  : `linear-gradient(135deg,${C.primary},var(--primary-end))`,
                 color:"#fff", border:"none", borderRadius:9, padding:"11px 0",
                 cursor: status==="loading" || !email.trim() ? "not-allowed" : "pointer",
                 fontWeight:800, fontSize:14 }}>

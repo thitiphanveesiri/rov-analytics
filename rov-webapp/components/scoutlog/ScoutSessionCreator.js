@@ -115,7 +115,7 @@ export function ScoutSessionCreator({ rivals, enemyRosters, onSave, onCancel }) 
           if(!teamA.trim()||!teamB.trim()){alert("กรุณากรอกชื่อทั้งสองทีม");return;}
           if(teamA.trim()===teamB.trim()){alert("ทีม A และ B ต้องไม่เหมือนกัน");return;}
           setStage("recording");
-        }} style={{flex:2,background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+        }} style={{flex:2,background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
           color:"#fff",border:"none",borderRadius:9,padding:"10px",
           cursor:"pointer",fontWeight:800,fontSize:14}}>
           เริ่มบันทึก →

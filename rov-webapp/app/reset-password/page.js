@@ -107,7 +107,7 @@ function ResetPasswordForm() {
 
       <button onClick={handleSubmit} disabled={status==="loading"}
         style={{ width:"100%",
-          background: status==="loading" ? "var(--strong)" : `linear-gradient(135deg,${C.primary},#a93f12)`,
+          background: status==="loading" ? "var(--strong)" : `linear-gradient(135deg,${C.primary},var(--primary-end))`,
           color:"#fff", border:"none", borderRadius:9, padding:"11px 0",
           cursor: status==="loading" ? "not-allowed" : "pointer",
           fontWeight:800, fontSize:14 }}>

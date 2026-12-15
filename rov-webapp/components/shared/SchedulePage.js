@@ -88,7 +88,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
         </div>
         {isCoach && (
           <button onClick={openAdd}
-            style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+            style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:10,padding:"10px 18px",
               cursor:"pointer",fontWeight:800,fontSize:13,whiteSpace:"nowrap"}}>
             + เพิ่มตาราง
@@ -169,7 +169,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
 
           <div style={{display:"flex",gap:8}}>
             <button onClick={handleSave}
-              style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+              style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
                 color:"#fff",border:"none",borderRadius:9,padding:"10px 22px",
                 cursor:"pointer",fontWeight:800,fontSize:13}}>
               💾 บันทึก

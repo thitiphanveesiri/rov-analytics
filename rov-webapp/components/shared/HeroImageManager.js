@@ -102,7 +102,7 @@ export function HeroImageManager({ heroPhotos, onSetPhoto, onSetPhotosBulk, onRe
         <span style={{background:C.primary,color:"#fff",fontSize:10,padding:"2px 8px",
           borderRadius:99,fontWeight:700}}>{uploadedCount}/{HERO_DATA.length} อัพโหลดแล้ว</span>
         <button onClick={()=>setShowAddHero(true)}
-          style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+          style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
             color:"#fff",border:"none",borderRadius:9,padding:"7px 16px",
             cursor:"pointer",fontWeight:800,fontSize:12,whiteSpace:"nowrap"}}>
           + เพิ่ม Hero ใหม่
@@ -131,7 +131,7 @@ export function HeroImageManager({ heroPhotos, onSetPhoto, onSetPhotosBulk, onRe
         <div style={{fontSize:11,color:C.textMuted,marginBottom:14}}>
           ระบบจะจับคู่ไฟล์กับ Hero อัตโนมัติจากชื่อไฟล์ เช่น "Toro.png" → Toro
         </div>
-        <label style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+        <label style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
           color:"#fff",border:"none",borderRadius:9,padding:"9px 22px",cursor:"pointer",
           fontWeight:800,fontSize:13,display:"inline-block"}}>
           เลือกไฟล์รูป (เลือกได้หลายไฟล์)
@@ -274,7 +274,7 @@ function AddHeroModal({ onAdd, onClose }) {
 
         <div style={{display:"flex",gap:8}}>
           <button onClick={handleSubmit}
-            style={{flex:1,background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+            style={{flex:1,background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:9,padding:"9px 0",
               cursor:"pointer",fontWeight:800,fontSize:13}}>
             ✅ เพิ่ม Hero

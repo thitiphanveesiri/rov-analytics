@@ -413,7 +413,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
             </div>
             <div style={{display:"flex",gap:8}}>
               <button onClick={handleSaveMeta}
-                style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+                style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
                   color:"#fff",border:"none",borderRadius:8,padding:"7px 16px",
                   cursor:"pointer",fontWeight:800,fontSize:12}}>
                 💾 บันทึก

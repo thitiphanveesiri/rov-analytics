@@ -606,14 +606,14 @@ function RovAppInner() {
     <title>Match Report — ${escHtml(app.teamName||"RoV Team")}</title>
     <style>
       body{font-family:'Segoe UI',sans-serif;padding:24px;color:#1f211e}
-      h1{color:#c4501c;margin-bottom:4px}
+      h1{color:#0f766e;margin-bottom:4px}
       .meta{color:#666;font-size:13px;margin-bottom:20px}
       .summary{display:flex;gap:20px;margin-bottom:20px}
       .stat{background:#f8f8ff;border-radius:8px;padding:12px 20px;text-align:center}
-      .stat .val{font-size:28px;font-weight:900;color:#c4501c}
+      .stat .val{font-size:28px;font-weight:900;color:#0f766e}
       .stat .lbl{font-size:11px;color:#666}
       table{width:100%;border-collapse:collapse}
-      th{background:#c4501c;color:#fff;padding:10px 8px;text-align:left;font-size:12px}
+      th{background:#0f766e;color:#fff;padding:10px 8px;text-align:left;font-size:12px}
       td{padding:8px;border-bottom:1px solid #eee;font-size:12px}
       tr:nth-child(even){background:#f9f9ff}
       @media print{body{padding:10px}}
@@ -1502,7 +1502,7 @@ function RovAppInner() {
                   <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6,flexWrap:"wrap"}}>
                     <h2 style={{margin:0,fontSize:24,fontWeight:800}}><Target size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Rivals</h2>
                     <button onClick={()=>setShowAddRival(v=>!v)}
-                      style={{marginLeft:"auto",background:showAddRival?C.bgCard:`linear-gradient(135deg,${C.primary},#a93f12)`,
+                      style={{marginLeft:"auto",background:showAddRival?C.bgCard:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
                         color:showAddRival?C.textMuted:"#fff",
                         border:showAddRival?`1px solid ${C.border}`:"none",
                         borderRadius:9,padding:"7px 16px",cursor:"pointer",fontWeight:800,fontSize:12}}>

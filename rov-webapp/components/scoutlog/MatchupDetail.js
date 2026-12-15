@@ -180,7 +180,7 @@ export function MatchupDetail({ rivalName, opponent, records, rivals, enemyRoste
           ))}
         </div>
         <button onClick={()=>setCreating(true)}
-          style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
+          style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
             color:"#fff",border:"none",borderRadius:9,padding:"6px 14px",
             cursor:"pointer",fontWeight:800,fontSize:12}}>
           + บันทึก Scout ใหม่
