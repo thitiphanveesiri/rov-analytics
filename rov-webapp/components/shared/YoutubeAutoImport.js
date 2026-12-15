@@ -7,7 +7,7 @@
 // channel owner rather than using an anonymous API key.
 
 import { useState, useEffect } from "react";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 
 export function YoutubeAutoImport({ onVideosRefreshed }) {
   const [open, setOpen] = useState(false);
@@ -119,7 +119,7 @@ export function YoutubeAutoImport({ onVideosRefreshed }) {
 
               {/* add-my-channel action */}
               {googleConnected === false ? (
-                <div style={{background:C.primary+"12",border:`1px solid ${C.primary}30`,borderRadius:10,
+                <div style={{background:alpha(C.primary,"12"),border:`1px solid ${alpha(C.primary,"30")}`,borderRadius:10,
                   padding:"10px 14px",fontSize:12,color:C.textMuted,marginTop:8}}>
                   ต้องเชื่อมต่อบัญชี Google ก่อน (ใช้ปุ่มเดียวกับ Google Calendar ในหน้า Schedule) ถึงจะเพิ่มช่องตัวเองได้ —
                   จำเป็นเพราะระบบต้องรู้จักตัวตนเจ้าของช่อง ถึงจะเห็นวิดีโอ Unlisted ได้
@@ -146,7 +146,7 @@ export function YoutubeAutoImport({ onVideosRefreshed }) {
               </div>
               <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>
                 {keywords.map(k => (
-                  <span key={k} style={{background:C.primary+"20",color:C.primaryLight,
+                  <span key={k} style={{background:alpha(C.primary,"20"),color:C.primaryLight,
                     borderRadius:99,padding:"4px 10px",fontSize:11,fontWeight:700,
                     display:"flex",alignItems:"center",gap:6}}>
                     {k}

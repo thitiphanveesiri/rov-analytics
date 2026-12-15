@@ -1,5 +1,5 @@
 "use client";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { useState } from "react";
 import { wilsonLower, compareByConfidence, isLowSample, LOW_SAMPLE } from "@/lib/stats";
@@ -96,7 +96,7 @@ export function HeroSynergyCounter({ allGames, scoutMatches }) {
     return matchA && matchB;
   });
 
-  const WRColor = wr => wr>=65?C.win : wr>=50?"#fdcb6e" : C.lose;
+  const WRColor = wr => wr>=65?C.win : wr>=50?"var(--gold)" : C.lose;
 
   return (
     <div style={{background:C.bgPanel,border:`1px solid ${C.border}`,borderRadius:14,padding:20,marginTop:20}}>
@@ -120,7 +120,7 @@ export function HeroSynergyCounter({ allGames, scoutMatches }) {
         <div style={{display:"flex",gap:3,background:C.bgBase,borderRadius:8,padding:3,border:`1px solid ${C.border}`}}>
           {[{id:"all",label:"ทั้งหมด"},{id:"our",label:"🛡️ ทีมเรา"},{id:"enemy",label:"⚔️ คู่แข่ง"},{id:"scout",label:"🔍 Scout"}].map(s=>(
             <button key={s.id} onClick={()=>setDataSource(s.id)} style={{
-              background:dataSource===s.id?C.primary+"80":"transparent",
+              background:dataSource===s.id?alpha(C.primary,"80"):"transparent",
               border:"none",color:dataSource===s.id?C.primaryLight:C.textMuted,
               borderRadius:6,padding:"4px 10px",cursor:"pointer",fontWeight:700,fontSize:11}}>
               {s.label}
@@ -155,7 +155,7 @@ export function HeroSynergyCounter({ allGames, scoutMatches }) {
           style={{...iStyle,flex:1,padding:"6px 10px",fontSize:12}}/>
         {(searchA||searchB)&&(
           <button onClick={()=>{setSearchA("");setSearchB("");}}
-            style={{background:C.lose+"20",border:`1px solid ${C.lose}40`,color:C.lose,
+            style={{background:alpha(C.lose,"20"),border:`1px solid ${alpha(C.lose,"40")}`,color:C.lose,
               borderRadius:8,padding:"0 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>✕</button>
         )}
       </div>
@@ -171,7 +171,7 @@ export function HeroSynergyCounter({ allGames, scoutMatches }) {
         <div style={{overflowX:"auto"}}>
           <table style={{width:"100%",borderCollapse:"collapse",minWidth:480}}>
             <thead>
-              <tr style={{background:"#0f0c22",borderBottom:`2px solid ${C.border}`}}>
+              <tr style={{background:"var(--deep)",borderBottom:`2px solid ${C.border}`}}>
                 <th style={{padding:"8px 10px",textAlign:"center",fontSize:10,color:C.textMuted,fontWeight:700,width:60}}>WR%</th>
                 <th style={{padding:"8px 10px",textAlign:"left",fontSize:10,color:C.textMuted,fontWeight:700}}>
                   {mode==="synergy"?"Hero คู่":"Hero A"}
@@ -197,7 +197,7 @@ export function HeroSynergyCounter({ allGames, scoutMatches }) {
                     background:i%2===0?"transparent":C.bgCard}}>
                     <td style={{padding:"7px 10px",textAlign:"center"}}>
                       <span style={{display:"inline-block",padding:"3px 10px",borderRadius:6,
-                        fontWeight:800,fontSize:12,background:col+"22",color:col}}>
+                        fontWeight:800,fontSize:12,background:alpha(col,"22"),color:col}}>
                         {p.wr}%
                       </span>
                     </td>

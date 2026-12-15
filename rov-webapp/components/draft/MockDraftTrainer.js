@@ -1,6 +1,6 @@
 "use client";
 import { matchTime } from "@/lib/matchTime";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HERO_DATA, ROLES_PICK } from "@/lib/heroes";
 import { HeroAvatar } from "@/components/shared/HeroImageManager";
 import { HeroChip } from "@/components/shared/HeroChip";
@@ -292,22 +292,22 @@ export function MockDraftTrainer({ rivals, allGames, scoutMatches, heroTiers, on
             {rivals.map(r=><option key={r.id} value={r.name}>{r.name}</option>)}
           </select>
           {rivalName && !hasData && (
-            <div style={{marginTop:8,fontSize:11,color:"#feca57"}}>
+            <div style={{marginTop:8,fontSize:11,color:"var(--gold)"}}>
               ⚠️ ยังไม่มีข้อมูลแมตช์/scout ของทีมนี้เลย — จะใช้ภาพรวม meta ทั่วไปกับ Tier List แทน
             </div>
           )}
           {rivalName && hasData && (
             sampleCounts.total < MIN_RELIABLE_SAMPLES ? (
               // ข้อมูลบาง: ความถี่ ban/pick จากไม่กี่เกมแทบเป็นเสียงรบกวน — เตือนชัดๆ ให้โค้ชไม่เชื่อ AI เกินจริง
-              <div style={{marginTop:8,padding:"8px 12px",background:"#feca5712",
-                border:"1px solid #feca5750",borderRadius:8,fontSize:11,color:"#feca57"}}>
+              <div style={{marginTop:8,padding:"8px 12px",background:"rgba(var(--gold-rgb),0.071)",
+                border:"1px solid rgba(var(--gold-rgb),0.314)",borderRadius:8,fontSize:11,color:"var(--gold)"}}>
                 ⚠️ มีข้อมูลแค่ {sampleCounts.total} เกม ({sampleCounts.fromMatches} จากแมตช์จริง, {sampleCounts.fromScout} จาก scout log)
                 — น้อยกว่า {MIN_RELIABLE_SAMPLES} เกม พฤติกรรมที่ AI จำลองอาจไม่ตรงกับทีมนี้จริง ใช้เป็นแค่แนวทาง
                 (ถ้าข้อมูลทีมนี้ไม่พอ ระบบจะผสมภาพรวม meta และ Tier List เข้ามาด้วย)
               </div>
             ) : (
-            <div style={{marginTop:8,padding:"8px 12px",background:C.primary+"10",
-              border:`1px solid ${C.primary}30`,borderRadius:8,fontSize:11,color:C.primaryLight}}>
+            <div style={{marginTop:8,padding:"8px 12px",background:alpha(C.primary,"10"),
+              border:`1px solid ${alpha(C.primary,"30")}`,borderRadius:8,fontSize:11,color:C.primaryLight}}>
               ✅ มีข้อมูล {sampleCounts.total} เกม ({sampleCounts.fromMatches} จากแมตช์จริง, {sampleCounts.fromScout} จาก scout log)
               — ยิ่งเยอะ AI ยิ่งแม่นยำขึ้น (ข้อมูลเก่ากว่า 60 วันจะถูกลดน้ำหนักลงเรื่อยๆ)
             </div>
@@ -319,7 +319,7 @@ export function MockDraftTrainer({ rivals, allGames, scoutMatches, heroTiers, on
           <div style={{display:"flex",gap:8}}>
             {[{v:"blue",l:"🔵 ฝั่งน้ำเงิน"},{v:"red",l:"🔴 ฝั่งแดง"}].map(o=>(
               <button key={o.v} onClick={()=>setOurSide(o.v)}
-                style={{flex:1,background:ourSide===o.v?C.primary+"30":"transparent",
+                style={{flex:1,background:ourSide===o.v?alpha(C.primary,"30"):"transparent",
                   border:`1px solid ${ourSide===o.v?C.primary:C.border}`,
                   color:ourSide===o.v?C.primaryLight:C.textMuted,borderRadius:9,
                   padding:"9px 0",cursor:"pointer",fontSize:12,fontWeight:700}}>
@@ -394,14 +394,14 @@ export function MockDraftTrainer({ rivals, allGames, scoutMatches, heroTiers, on
       {!isDone ? (
         <>
           <div style={{textAlign:"center",marginBottom:14,padding:"10px 0",
-            background: isOurTurn ? C.primary+"15" : "#feca5715",
-            border:`1px solid ${isOurTurn?C.primary:"#feca57"}40`, borderRadius:10}}>
+            background: isOurTurn ? alpha(C.primary,"15") : "rgba(var(--gold-rgb),0.082)",
+            border:`1px solid ${alpha(isOurTurn?C.primary:"var(--gold)","40")}`, borderRadius:10}}>
             {isOurTurn ? (
               <span style={{fontSize:13,fontWeight:800,color:C.primaryLight}}>
                 🎯 ตาคุณ — {cur.action==="ban"?"เลือกฮีโร่ที่จะ Ban":"เลือกฮีโร่ที่จะ Pick"} ({ROLES_PICK[cur.slot]||""})
               </span>
             ) : (
-              <span style={{fontSize:13,fontWeight:700,color:"#feca57"}}>
+              <span style={{fontSize:13,fontWeight:700,color:"var(--gold)"}}>
                 🤖 คู่แข่งจำลองกำลังเลือก{cur?.action==="ban"?"ฮีโร่ที่จะแบน":"ฮีโร่"}...
               </span>
             )}

@@ -100,7 +100,7 @@ export const HERO_DATA = [
 
 export const ROLES_FILTER = ["All","Slayer","Jungle","Mid","Abyssal","Support"];
 export const ROLES_PICK   = ["Slayer","Jungle","Mid","Abyssal","Support"];
-export const ROLE_COLOR   = {Slayer:"#e17055",Jungle:"#00b894",Mid:"#6C5CE7",Abyssal:"#fdcb6e",Support:"#74b9ff"};
+export const ROLE_COLOR   = {Slayer:"#e17055",Jungle:"#00b894",Mid:"#b58bd9",Abyssal:"var(--gold)",Support:"var(--info)"};
 
 /**
  * Resolve a hero's effective role, honoring role overrides and custom

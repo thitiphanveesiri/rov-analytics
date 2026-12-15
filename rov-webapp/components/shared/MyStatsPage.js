@@ -9,7 +9,7 @@
 // since they're only ever used here.
 
 import { useState } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { PlayerAvatar } from "@/components/shared/PlayerMedia";
 
@@ -38,7 +38,7 @@ export function MyStatsPage({ session, roster, allGames, playerPhotos, onLinkPla
           {roster.map(name=>(
             <button key={name} onClick={()=>setChoice(name)}
               style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px",
-                background:choice===name?C.primary+"25":C.bgPanel,
+                background:choice===name?alpha(C.primary,"25"):C.bgPanel,
                 border:`1px solid ${choice===name?C.primary:C.border}`,
                 borderRadius:10,cursor:"pointer",textAlign:"left"}}>
               <PlayerAvatar name={name} photoUrl={playerPhotos?.[name]} size={32}/>
@@ -116,7 +116,7 @@ export function MyStatsPage({ session, roster, allGames, playerPhotos, onLinkPla
     const worse  = diff < -0.05;
     return (
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0",
-        borderBottom:`1px solid ${C.border}30`}}>
+        borderBottom:`1px solid ${alpha(C.border,"30")}`}}>
         <span style={{fontSize:12,color:C.textMuted}}>{label}</span>
         <div style={{display:"flex",alignItems:"center",gap:10}}>
           <span style={{fontSize:13,fontWeight:800}}>{mine.toFixed(1)}</span>
@@ -157,7 +157,7 @@ export function MyStatsPage({ session, roster, allGames, playerPhotos, onLinkPla
               {label:"เกมทั้งหมด", val:total, col:C.primaryLight},
               {label:"ชนะ",        val:wins,  col:C.win},
               {label:"Win Rate",   val:`${Math.round(wins/total*100)}%`, col:C.primaryLight},
-              {label:"KDA Ratio",  val:kdaRatio, col:"#feca57"},
+              {label:"KDA Ratio",  val:kdaRatio, col:"var(--gold)"},
             ].map(c=>(
               <div key={c.label} style={{background:C.bgPanel,border:`1px solid ${C.border}`,borderRadius:12,
                 padding:"14px 10px",textAlign:"center"}}>
@@ -200,7 +200,7 @@ export function MyStatsPage({ session, roster, allGames, playerPhotos, onLinkPla
                       <div style={{display:"flex",gap:8,alignItems:"center"}}>
                         <span style={{fontSize:10,color:C.textMuted}}>{h.picks} เกม</span>
                         <span style={{fontSize:11,fontWeight:700,padding:"1px 8px",borderRadius:5,
-                          background:h.wr>=50?C.win+"20":C.lose+"20",color:h.wr>=50?C.win:C.lose}}>
+                          background:h.wr>=50?alpha(C.win,"20"):alpha(C.lose,"20"),color:h.wr>=50?C.win:C.lose}}>
                           ชนะ {h.wr}%
                         </span>
                       </div>
@@ -220,7 +220,7 @@ export function MyStatsPage({ session, roster, allGames, playerPhotos, onLinkPla
                 <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 8px",
                   background:i%2===0?"transparent":C.bgCard,borderRadius:7}}>
                   <span style={{fontSize:10,fontWeight:700,padding:"2px 7px",borderRadius:5,
-                    background:r.result==="WIN"?C.win+"20":C.lose+"20",color:r.result==="WIN"?C.win:C.lose,minWidth:36,textAlign:"center"}}>
+                    background:r.result==="WIN"?alpha(C.win,"20"):alpha(C.lose,"20"),color:r.result==="WIN"?C.win:C.lose,minWidth:36,textAlign:"center"}}>
                     {r.result==="WIN"?"WIN":"LOSE"}
                   </span>
                   {r.hero && <HeroChip name={r.hero} size={24} fontSize={11}/>}

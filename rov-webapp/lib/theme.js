@@ -1,17 +1,20 @@
 // lib/theme.js
-// ── Extracted from components/RovApp.js ──
-// Color palette + shared input style, used throughout the app (hundreds of
-// call sites). Zero React dependency, zero cross-references to other
-// extracted modules — same low-risk profile as lib/heroes.js and
-// lib/duration.js, just moved verbatim.
+// Color palette + shared input style. Values are CSS variables (defined per theme in
+// app/globals.css), so light/dark switch without re-rendering.
 
 export const C = {
-  bgBase:"#0a0a16", bgPanel:"#14112a", bgCard:"#1a1535", border:"#1e1640",
-  primary:"#6C5CE7", primaryLight:"#a29bfe",
-  win:"#00cec9", lose:"#fd79a8", ban:"#ff4757",
+  bgBase:"var(--bg)", bgPanel:"var(--panel)", bgCard:"var(--card)", border:"var(--border)",
+  primary:"var(--primary)", primaryLight:"var(--accent)",
+  win:"var(--win)", lose:"var(--lose)", ban:"#ff4757",
   blue:"#2196f3", red:"#f44336",
-  textMain:"#e8e8f0", textMuted:"#6b6b8a",
+  textMain:"var(--text)", textMuted:"var(--muted)",
 };
+
+// color + 2-digit hex alpha, for both theme variables and plain #rrggbb
+export function alpha(color, hex) {
+  const v = /^var\((--[\w-]+)\)$/.exec(color);
+  return v ? `rgba(var(${v[1]}-rgb),${+(parseInt(hex, 16) / 255).toFixed(3)})` : color + hex;
+}
 
 export const iStyle = {
   width:"100%", background:C.bgCard, border:`1px solid ${C.border}`,

@@ -1,4 +1,5 @@
 "use client";
+import { Dumbbell } from "lucide-react";
 // components/shared/PracticePage.js
 // ── Extracted from components/RovApp.js ──
 // Practice/homework assignment page ("การบ้านฝึกซ้อมรายบุคคล") — plain
@@ -7,7 +8,7 @@
 // PlayerAvatar, already exported from PlayerMedia.js.
 
 import { useState } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { PlayerAvatar } from "@/components/shared/PlayerMedia";
 
 export function PracticePage({ session, roster, playerPhotos, assignments, isCoach, onAdd, onToggle, onDelete }) {
@@ -43,7 +44,7 @@ export function PracticePage({ session, roster, playerPhotos, assignments, isCoa
     <div style={{padding:"0 24px 40px",maxWidth:900,margin:"0 auto"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:10,marginBottom:16}}>
         <div>
-          <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}>🏋️ Practice Assignment</h2>
+          <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}><Dumbbell size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Practice Assignment</h2>
           <p style={{margin:0,color:C.textMuted,fontSize:13}}>การบ้านฝึกซ้อมรายบุคคล</p>
         </div>
         {isCoach && (
@@ -95,7 +96,7 @@ export function PracticePage({ session, roster, playerPhotos, assignments, isCoa
       <div style={{display:"flex",gap:6,marginBottom:16,flexWrap:"wrap"}}>
         {[{id:"all",label:"ทั้งหมด"},{id:"mine",label:"ของฉัน"},{id:"pending",label:"ยังไม่เสร็จ"},{id:"done",label:"เสร็จแล้ว"}].map(f=>(
           <button key={f.id} onClick={()=>setFilter(f.id)}
-            style={{background:filter===f.id?C.primary+"30":"transparent",
+            style={{background:filter===f.id?alpha(C.primary,"30"):"transparent",
               border:`1px solid ${filter===f.id?C.primary:C.border}`,
               color:filter===f.id?C.primaryLight:C.textMuted,borderRadius:99,
               padding:"5px 14px",cursor:"pointer",fontSize:12,fontWeight:700}}>

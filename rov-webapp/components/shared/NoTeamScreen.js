@@ -8,7 +8,7 @@
 
 import { useState } from "react";
 import { signOut } from "next-auth/react";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 
 // ═══════════════════════════════════════════
 //  NO TEAM SCREEN — บัญชีถูกเอาออกจากทีม (หรือยังไม่เคยเข้าทีมสำเร็จ)
@@ -63,14 +63,14 @@ export function NoTeamScreen() {
             style={{...iStyle,textAlign:"center",fontWeight:700,letterSpacing:1,marginBottom:12}}/>
 
           {error && (
-            <div style={{background:C.lose+"15",border:`1px solid ${C.lose}40`,color:C.lose,
+            <div style={{background:alpha(C.lose,"15"),border:`1px solid ${alpha(C.lose,"40")}`,color:C.lose,
               borderRadius:8,padding:"8px 12px",fontSize:12,marginBottom:14}}>
               ⚠️ {error}
             </div>
           )}
 
           <button type="submit" disabled={loading}
-            style={{width:"100%",background:loading?"#2a2550":`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+            style={{width:"100%",background:loading?"var(--strong)":`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:9,padding:"11px 0",
               cursor:loading?"not-allowed":"pointer",fontWeight:800,fontSize:14}}>
             {loading ? "กำลังเข้าร่วม..." : "เข้าร่วมทีม"}

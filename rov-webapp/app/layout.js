@@ -22,13 +22,17 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#12072a",
+  themeColor: "#0e1013",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="th">
-      <body style={{ margin: 0, background: "#0a0a16" }}>
+    <html lang="th" suppressHydrationWarning>
+      <head>
+        {/* ตั้งธีมก่อน paint กันจอกะพริบ */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}` }} />
+      </head>
+      <body style={{ margin: 0 }}>
         <Providers>{children}</Providers>
       </body>
     </html>

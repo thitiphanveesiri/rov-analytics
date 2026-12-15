@@ -1,11 +1,12 @@
 "use client";
+import { Flame } from "lucide-react";
 // components/shared/HeatmapPage.js
 // หน้า 🔥 Heatmap — เปิดไฟล์ tracks.json (จาก rov-tracker/track.py) ได้หลายไฟล์ แล้วเทียบ Heatmap ของ 2 ตัวเลือก
 // (ฮีโร่หรือผู้เล่น) แยกตามช่วงเวลา 0–4 / 4–8 / 8–12 / 12+ นาที ; ทุกอย่างประมวลผลในเบราว์เซอร์ ไม่ส่งข้อมูลออกนอกเครื่อง
 // ข้อมูลที่โหลดอยู่แค่ในหน้านี้ (ปิดหน้า/รีเฟรชแล้วหาย) — ยังไม่บันทึกลงฐานข้อมูลทีม
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import {
   PHASES, parseTracks, listChoices, collectPoints, buildDensity, densityToRGBA, collectPath,
 } from "@/lib/trackHeatmap";
@@ -28,7 +29,7 @@ function HeatCanvas({ bg, choiceId, sources, phase, showTrail, minConf }) {
     const draw = (img) => {
       ctx.clearRect(0, 0, SIZE, SIZE);
       if (img) ctx.drawImage(img, 0, 0, SIZE, SIZE);
-      else { ctx.fillStyle = "#101020"; ctx.fillRect(0, 0, SIZE, SIZE); }
+      else { ctx.fillStyle = "#161816"; ctx.fillRect(0, 0, SIZE, SIZE); }
       // กริดความหนาแน่น → ภาพเล็ก → ขยายแบบเรียบ (ได้ขอบนุ่ม ไม่ต้องคำนวณทุกพิกเซล)
       const tmp = document.createElement("canvas");
       tmp.width = tmp.height = GRID;
@@ -100,7 +101,7 @@ export function HeatmapPage() {
 
   return (
     <div style={{ padding: 16, maxWidth: 1100, margin: "0 auto" }}>
-      <h2 style={{ margin: "0 0 4px", color: C.textMain }}>🔥 Heatmap ตำแหน่งฮีโร่</h2>
+      <h2 style={{ margin: "0 0 4px", color: C.textMain }}><Flame size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Heatmap ตำแหน่งฮีโร่</h2>
       <p style={{ margin: "0 0 14px", fontSize: 12, color: C.textMuted }}>
         เปิดไฟล์ <code>tracks.json</code> ที่ได้จากเครื่องมือ <code>rov-tracker</code> (ใส่ได้หลายเกม ระบบจะรวมให้ตามฮีโร่/ผู้เล่นที่เลือก)
         · ข้อมูลประมวลผลในเบราว์เซอร์นี้เท่านั้น และจะหายเมื่อรีเฟรชหน้า
@@ -124,7 +125,7 @@ export function HeatmapPage() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 12 }}>
             {PHASES.map(p => (
               <button key={p.id} onClick={() => setPhaseId(p.id)}
-                style={{ ...btn, borderRadius: 99, border: `2px solid ${phaseId === p.id ? C.primary : C.border}`, background: phaseId === p.id ? C.primary + "30" : "transparent", color: phaseId === p.id ? C.primaryLight : C.textMuted }}>
+                style={{ ...btn, borderRadius: 99, border: `2px solid ${phaseId === p.id ? C.primary : C.border}`, background: phaseId === p.id ? alpha(C.primary,"30") : "transparent", color: phaseId === p.id ? C.primaryLight : C.textMuted }}>
                 {p.label}
               </button>
             ))}

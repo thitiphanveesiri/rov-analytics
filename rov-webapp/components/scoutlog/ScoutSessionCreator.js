@@ -1,5 +1,5 @@
 "use client";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 import { useState } from "react";
 import { BO_OPTIONS } from "@/components/common/constants";
 import { ScoutGameForm } from "@/components/scoutlog/ScoutGameForm";
@@ -60,7 +60,7 @@ export function ScoutSessionCreator({ rivals, enemyRosters, onSave, onCancel }) 
           {[{id:"quick",label:"⚡ Quick (1 เกม)",sub:"จดเร็ว"},
             {id:"bo",   label:"📦 BO Series",   sub:"หลายเกม"}].map(opt=>(
             <button key={opt.id} onClick={()=>setMode(opt.id)}
-              style={{flex:1,background:mode===opt.id?C.primary+"25":"transparent",
+              style={{flex:1,background:mode===opt.id?alpha(C.primary,"25"):"transparent",
                 border:`2px solid ${mode===opt.id?C.primary:C.border}`,
                 color:mode===opt.id?C.primaryLight:C.textMuted,
                 borderRadius:10,padding:"10px 8px",cursor:"pointer",textAlign:"center"}}>
@@ -75,7 +75,7 @@ export function ScoutSessionCreator({ rivals, enemyRosters, onSave, onCancel }) 
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(70px,1fr))",gap:5}}>
               {BO_OPTIONS.map(b=>(
                 <button key={b.label} onClick={()=>setBoType(b.label)} style={{
-                  background:boType===b.label?C.primary+"30":"transparent",
+                  background:boType===b.label?alpha(C.primary,"30"):"transparent",
                   border:`2px solid ${boType===b.label?C.primary:C.border}`,
                   color:boType===b.label?C.primaryLight:C.textMuted,
                   borderRadius:8,padding:"7px 2px",cursor:"pointer",textAlign:"center",fontSize:12,fontWeight:900}}>
@@ -94,7 +94,7 @@ export function ScoutSessionCreator({ rivals, enemyRosters, onSave, onCancel }) 
           {[{id:"scrim",label:"🏋️ ซ้อม",desc:"Scrim / Practice"},
             {id:"tournament",label:"🏆 แข่ง",desc:"Tournament / Official"}].map(cat=>(
             <button key={cat.id} onClick={()=>setScoutCat(cat.id)}
-              style={{background:scoutCat===cat.id?C.primary+"30":"transparent",
+              style={{background:scoutCat===cat.id?alpha(C.primary,"30"):"transparent",
                 border:`2px solid ${scoutCat===cat.id?C.primary:C.border}`,
                 color:scoutCat===cat.id?C.primaryLight:C.textMuted,
                 borderRadius:10,padding:"10px 8px",cursor:"pointer",textAlign:"center"}}>
@@ -115,7 +115,7 @@ export function ScoutSessionCreator({ rivals, enemyRosters, onSave, onCancel }) 
           if(!teamA.trim()||!teamB.trim()){alert("กรุณากรอกชื่อทั้งสองทีม");return;}
           if(teamA.trim()===teamB.trim()){alert("ทีม A และ B ต้องไม่เหมือนกัน");return;}
           setStage("recording");
-        }} style={{flex:2,background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+        }} style={{flex:2,background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
           color:"#fff",border:"none",borderRadius:9,padding:"10px",
           cursor:"pointer",fontWeight:800,fontSize:14}}>
           เริ่มบันทึก →
@@ -137,7 +137,7 @@ export function ScoutSessionCreator({ rivals, enemyRosters, onSave, onCancel }) 
             {Array.from({length:bo.total},(_,i)=>(
               <div key={i} style={{width:22,height:22,borderRadius:"50%",
                 display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:800,
-                background:i<games.length?"#6C5CE730":i===gameNo-1?C.primary+"30":"transparent",
+                background:i<games.length?"rgba(var(--primary-rgb),0.188)":i===gameNo-1?alpha(C.primary,"30"):"transparent",
                 border:`2px solid ${i<games.length?C.primary:i===gameNo-1?C.primary:C.border}`,
                 color:i<games.length?C.primaryLight:i===gameNo-1?C.primary:C.textMuted}}>
                 {i<games.length?"✓":i+1}
@@ -151,13 +151,13 @@ export function ScoutSessionCreator({ rivals, enemyRosters, onSave, onCancel }) 
               onSave({ teamA, teamB, mode, boType, category:scoutCat, games });
             }
           }}
-            style={{marginLeft:"auto",background:C.win+"20",border:`1px solid ${C.win}50`,
+            style={{marginLeft:"auto",background:alpha(C.win,"20"),border:`1px solid ${alpha(C.win,"50")}`,
               color:C.win,borderRadius:7,padding:"4px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>
             ✅ จบ Session ({games.length} เกม)
           </button>
         )}
         <button onClick={()=>{if(window.confirm("ยกเลิกการบันทึก?"))onCancel();}}
-          style={{background:"transparent",border:`1px solid ${C.lose}40`,
+          style={{background:"transparent",border:`1px solid ${alpha(C.lose,"40")}`,
             color:C.lose,borderRadius:7,padding:"4px 12px",cursor:"pointer",fontSize:12}}>
           ✕ ยกเลิก
         </button>

@@ -12,7 +12,7 @@ import Image from "next/image";
 import { upload } from "@vercel/blob/client";
 import { deleteBlobUrls } from "@/lib/blobCleanup";
 import { compressImage } from "@/lib/imageCompress";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 
 // ── PlayerAvatar: circular photo/initial, used for both our + enemy players ──
 export function PlayerAvatar({ name, photoUrl, size=44, team="our", style={} }) {
@@ -20,7 +20,7 @@ export function PlayerAvatar({ name, photoUrl, size=44, team="our", style={} }) 
   const col = team==="our" ? C.primaryLight : C.lose;
   return (
     <div style={{position:"relative",width:size,height:size,borderRadius:"50%",
-      overflow:"hidden",background:col+"22",border:`2px solid ${col}55`,
+      overflow:"hidden",background:alpha(col,"22"),border:`2px solid ${alpha(col,"55")}`,
       flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",...style}}>
       {photoUrl && !err ? (
         <Image src={photoUrl} alt={name} fill sizes={`${size}px`} loading="lazy" unoptimized
@@ -205,14 +205,14 @@ export function PhotoPicker({ value, onChange, size=72, team="our" }) {
         )}
       </div>
       <div style={{display:"flex",gap:5}}>
-        <label style={{background:C.primary+"20",border:`1px solid ${C.primary}50`,
+        <label style={{background:alpha(C.primary,"20"),border:`1px solid ${alpha(C.primary,"50")}`,
           color:C.primaryLight,borderRadius:6,padding:"3px 9px",cursor:"pointer",
           fontSize:10,fontWeight:700}}>
           📂 อัพโหลด
           <input ref={fileRef} type="file" accept="image/*" style={{display:"none"}} onChange={handleFile}/>
         </label>
         <button onClick={()=>setShowUrlInput(v=>!v)}
-          style={{background:showUrlInput?C.primary+"30":"transparent",
+          style={{background:showUrlInput?alpha(C.primary,"30"):"transparent",
             border:`1px solid ${C.border}`,color:C.textMuted,borderRadius:6,
             padding:"3px 9px",cursor:"pointer",fontSize:10,fontWeight:700}}>
           🔗 URL

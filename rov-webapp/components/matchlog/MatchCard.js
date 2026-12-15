@@ -1,6 +1,6 @@
 "use client";
 import { matchTime, toDatetimeLocal, fromDatetimeLocal } from "@/lib/matchTime";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HeroAvatar } from "@/components/shared/HeroImageManager";
 import { LogoImg } from "@/components/shared/TeamLogo";
 import { PlayerAvatar } from "@/components/shared/PlayerMedia";
@@ -74,9 +74,9 @@ function GameSummaryRow({ bg, gameNo }) {
   const redPicksRTL = [...redPicks].reverse();
 
   return (
-    <div style={{marginBottom:16,border:`1px solid ${C.border}`,borderRadius:10,overflow:"hidden",background:"#0a0a16"}}>
+    <div style={{marginBottom:16,border:`1px solid ${C.border}`,borderRadius:10,overflow:"hidden",background:"var(--bg)"}}>
       {/* ── แถว Ban + ชื่อทีม + สกอร์ (Blue ซ้าย / Red ขวา เสมอ) ── */}
-      <div style={{display:"flex",alignItems:"center",background:"#14112a"}}>
+      <div style={{display:"flex",alignItems:"center",background:"var(--panel)"}}>
         <div style={{display:"flex",gap:3,padding:"6px 8px",flexShrink:0}}>
           {blueBans.map((b,i)=>(
             <div key={i} style={{width:30,height:30,borderRadius:5,overflow:"hidden",
@@ -120,13 +120,13 @@ function GameSummaryRow({ bg, gameNo }) {
 
       {/* ── แถบ Game No. / เวลา ── */}
       <div style={{textAlign:"center",fontSize:10,color:C.textMuted,padding:"3px 0",
-        background:"#0d0a1e",borderTop:`1px solid ${C.border}`,borderBottom:`1px solid ${C.border}`,
+        background:"var(--deep)",borderTop:`1px solid ${C.border}`,borderBottom:`1px solid ${C.border}`,
         letterSpacing:1,fontWeight:700}}>
         GAME {gameNo}{duration ? ` · ⏱ ${formatDurationDisplay(duration)}` : ""}
       </div>
 
       {/* ── แถว Pick (เรียงตามฝั่ง Blue ซ้าย / Red ขวา เสมอ) ── */}
-      <div style={{display:"flex",fontSize:9,fontWeight:800,letterSpacing:1,textAlign:"center",background:"#0d0a1e"}}>
+      <div style={{display:"flex",fontSize:9,fontWeight:800,letterSpacing:1,textAlign:"center",background:"var(--deep)"}}>
         <div style={{flex:1,padding:"2px 0",color:C.blue}}>🔵 BLUE ({blueTeamName})</div>
         <div style={{flex:1,padding:"2px 0",color:C.red}}>🔴 RED ({redTeamName})</div>
       </div>
@@ -136,7 +136,7 @@ function GameSummaryRow({ bg, gameNo }) {
             <div key={i} style={{flex:1,aspectRatio:"1",position:"relative",borderRight:`1px solid ${C.border}`}}>
               {p?.hero?.name ? (
                 <HeroAvatar name={p.hero.name} team={blueTeamTag} size={64} style={{width:"100%",height:"100%",borderRadius:0,border:"none"}}/>
-              ) : <div style={{width:"100%",height:"100%",background:"#14112a"}}/>}
+              ) : <div style={{width:"100%",height:"100%",background:"var(--panel)"}}/>}
             </div>
           ))}
         </div>
@@ -145,7 +145,7 @@ function GameSummaryRow({ bg, gameNo }) {
             <div key={i} style={{flex:1,aspectRatio:"1",position:"relative",borderLeft:i===0?`2px solid ${C.border}`:`1px solid ${C.border}`}}>
               {p?.hero?.name ? (
                 <HeroAvatar name={p.hero.name} team={redTeamTag} size={64} style={{width:"100%",height:"100%",borderRadius:0,border:"none"}}/>
-              ) : <div style={{width:"100%",height:"100%",background:"#14112a"}}/>}
+              ) : <div style={{width:"100%",height:"100%",background:"var(--panel)"}}/>}
             </div>
           ))}
         </div>
@@ -164,7 +164,7 @@ export function MatchDraftSummaryModal({ games, toBlueRed, teamAName, teamBName,
     try {
       const { default: html2canvas } = await import("html2canvas");
       const canvas = await html2canvas(captureRef.current, {
-        backgroundColor: "#0a0a16", scale: 2, useCORS: true,
+        backgroundColor: getComputedStyle(document.body).backgroundColor, scale: 2, useCORS: true,
       });
       const link = document.createElement("a");
       const safeName = (teamBName||"match").replace(/[^a-zA-Z0-9ก-๙]/g, "_");
@@ -205,7 +205,7 @@ export function MatchDraftSummaryModal({ games, toBlueRed, teamAName, teamBName,
           </div>
         </div>
         <div style={{overflowY:"auto",paddingRight:4}}>
-          <div ref={captureRef} style={{background:"#0a0a16",padding:12}}>
+          <div ref={captureRef} style={{background:"var(--bg)",padding:12}}>
             {games.map((g,i)=>(
               <GameSummaryRow key={i} bg={toBlueRed(g)} gameNo={i+1}/>
             ))}
@@ -221,7 +221,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
   const isBO  = Array.isArray(m.games) && m.games.length > 0;
   const wins  = isBO ? m.games.filter(g=>g.result==="WIN").length : (m.result==="WIN"?1:0);
   const total = isBO ? m.games.length : 1;
-  const bc    = wins > total/2 ? C.win : wins === total/2 ? "#fdcb6e" : C.lose;
+  const bc    = wins > total/2 ? C.win : wins === total/2 ? "var(--gold)" : C.lose;
 
   // single-game stats
   const [showStats, setShowStats] = useState(false);
@@ -261,33 +261,33 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
   }
 
   return (
-    <div style={{background:C.bgPanel,border:`1px solid ${bc}40`,borderRadius:14,
+    <div style={{background:C.bgPanel,border:`1px solid ${alpha(bc,"40")}`,borderRadius:14,
       marginBottom:12,overflow:"hidden",borderLeft:`4px solid ${bc}`}}>
       {/* Header row */}
       <div onClick={()=>setOpen(v=>!v)} style={{padding:"14px 20px",cursor:"pointer",
         display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
         {isBO
           ? <span style={{padding:"3px 12px",borderRadius:99,fontSize:12,fontWeight:800,
-              background:C.primary+"20",color:C.primaryLight}}>{m.boType||"BO?"}</span>
+              background:alpha(C.primary,"20"),color:C.primaryLight}}>{m.boType||"BO?"}</span>
           : <span style={{padding:"3px 12px",borderRadius:99,fontSize:12,fontWeight:800,
-              background:bc+"20",color:bc}}>{m.result}</span>
+              background:alpha(bc,"20"),color:bc}}>{m.result}</span>
         }
         <span style={{fontWeight:800,fontSize:16,color:C.primaryLight}}>vs {m.rivalName}</span>
         {m.category==="tournament" && (
-          <span style={{background:"#f9ca24"+"30",border:"1px solid #f9ca24"+"60",
-            color:"#f9ca24",borderRadius:99,padding:"2px 10px",fontSize:10,fontWeight:800}}>
+          <span style={{background:alpha("var(--gold)","30"),border:"1px solid var(--gold)"+"60",
+            color:"var(--gold)",borderRadius:99,padding:"2px 10px",fontSize:10,fontWeight:800}}>
             🏆 แข่ง
           </span>
         )}
         {(!m.category||m.category==="scrim") && (
-          <span style={{background:C.primary+"20",border:`1px solid ${C.primary}40`,
+          <span style={{background:alpha(C.primary,"20"),border:`1px solid ${alpha(C.primary,"40")}`,
             color:C.textMuted,borderRadius:99,padding:"2px 10px",fontSize:10,fontWeight:700}}>
             🏋️ ซ้อม
           </span>
         )}
         {m.patch && (
-          <span style={{background:"#0984e3"+"20",border:"1px solid #0984e3"+"50",
-            color:"#74b9ff",borderRadius:99,padding:"2px 10px",fontSize:10,fontWeight:700}}>
+          <span style={{background:alpha("#0984e3","20"),border:"1px solid #0984e3"+"50",
+            color:"var(--info)",borderRadius:99,padding:"2px 10px",fontSize:10,fontWeight:700}}>
             🗂️ {m.patch}
           </span>
         )}
@@ -297,7 +297,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
             {m.games.map((g,i)=>(
               <div key={i} style={{width:22,height:22,borderRadius:"50%",display:"flex",alignItems:"center",
                 justifyContent:"center",fontSize:10,fontWeight:800,
-                background:g.result==="WIN"?C.win+"30":C.lose+"30",
+                background:g.result==="WIN"?alpha(C.win,"30"):alpha(C.lose,"30"),
                 color:g.result==="WIN"?C.win:C.lose}}>
                 {g.result==="WIN"?"W":"L"}
               </div>
@@ -306,7 +306,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
         )}
         {!isBO && m.ourSide && (
           <span style={{fontSize:11,fontWeight:700,padding:"2px 9px",borderRadius:99,
-            background:m.ourSide==="blue"?C.blue+"20":C.red+"20",
+            background:m.ourSide==="blue"?alpha(C.blue,"20"):alpha(C.red,"20"),
             color:m.ourSide==="blue"?C.blue:C.red}}>
             {m.ourSide==="blue"?"🔵 Blue":"🔴 Red"} Side
           </span>
@@ -339,7 +339,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
           )}
           <button onClick={e=>{ e.stopPropagation(); setShowSummary(true); }}
             title="สรุปภาพรวม Draft ทุกเกม — ดาวน์โหลดเป็นรูปได้"
-            style={{background:"transparent",border:`1px solid ${C.border}`,color:"#feca57",
+            style={{background:"transparent",border:`1px solid ${C.border}`,color:"var(--gold)",
               borderRadius:7,padding:"3px 10px",cursor:"pointer",fontSize:12,flexShrink:0}}>
             📸
           </button>
@@ -354,7 +354,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
           )}
           {onEditMeta && (
             <button onClick={e=>{ e.stopPropagation(); setEditing(v=>!v); }}
-              style={{background:C.primary+"20",border:`1px solid ${C.primary}40`,color:C.primaryLight,
+              style={{background:alpha(C.primary,"20"),border:`1px solid ${alpha(C.primary,"40")}`,color:C.primaryLight,
                 borderRadius:7,padding:"3px 10px",cursor:"pointer",fontSize:11,fontWeight:700,flexShrink:0}}>
               ✏️ แก้ไข
             </button>
@@ -365,7 +365,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
               if(window.confirm(`ลบแมตช์ vs ${m.rivalName} (${m.date}) ออกไหม?\nไม่สามารถย้อนคืนได้`))
                 onDelete(m.id);
             }}
-              style={{background:C.lose+"20",border:`1px solid ${C.lose}40`,color:C.lose,
+              style={{background:alpha(C.lose,"20"),border:`1px solid ${alpha(C.lose,"40")}`,color:C.lose,
                 borderRadius:7,padding:"3px 10px",cursor:"pointer",fontSize:11,
                 fontWeight:700,flexShrink:0}}>
               🗑️ ลบ
@@ -389,7 +389,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
               <div style={{display:"flex",gap:6}}>
                 {[{id:"scrim",label:"🏋️ ซ้อม"},{id:"tournament",label:"🏆 แข่ง"}].map(c=>(
                   <button key={c.id} onClick={()=>setEditCat(c.id)}
-                    style={{background:editCat===c.id?C.primary+"30":"transparent",
+                    style={{background:editCat===c.id?alpha(C.primary,"30"):"transparent",
                       border:`2px solid ${editCat===c.id?C.primary:C.border}`,
                       color:editCat===c.id?C.primaryLight:C.textMuted,
                       borderRadius:7,padding:"5px 10px",cursor:"pointer",fontWeight:700,fontSize:11}}>
@@ -413,7 +413,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
             </div>
             <div style={{display:"flex",gap:8}}>
               <button onClick={handleSaveMeta}
-                style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+                style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
                   color:"#fff",border:"none",borderRadius:8,padding:"7px 16px",
                   cursor:"pointer",fontWeight:800,fontSize:12}}>
                 💾 บันทึก
@@ -456,7 +456,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
                     <div style={{fontSize:11,color:C.ban,fontWeight:700,marginBottom:8}}>{label}</div>
                     <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
                       {(bans||[]).filter(Boolean).map((h,i)=>(
-                        <span key={i} style={{background:C.ban+"12",color:`color-mix(in srgb, ${C.ban} 60%, white)`,fontSize:12,padding:"3px 10px",borderRadius:99}}>
+                        <span key={i} style={{background:alpha(C.ban,"12"),color:`color-mix(in srgb, ${C.ban} 60%, white)`,fontSize:12,padding:"3px 10px",borderRadius:99}}>
                           {h.name||h}
                         </span>
                       ))}
@@ -493,7 +493,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
                 ))}
               </div>
               {m.note && (
-                <div style={{background:C.primary+"15",border:`1px solid ${C.primary}40`,
+                <div style={{background:alpha(C.primary,"15"),border:`1px solid ${alpha(C.primary,"40")}`,
                   borderRadius:8,padding:"10px 14px",fontSize:13,color:C.primaryLight,marginBottom:12}}>
                   📝 {m.note}
                 </div>
@@ -502,7 +502,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
               {/* Stats รวม */}
               <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,flexWrap:"wrap"}}>
                 <button onClick={()=>setShowStats(v=>!v)} style={{
-                  background:showStats?C.primary+"30":"transparent",
+                  background:showStats?alpha(C.primary,"30"):"transparent",
                   border:`1px solid ${showStats?C.primary:C.border}`,
                   color:showStats?C.primaryLight:C.textMuted,
                   borderRadius:7,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700}}>
@@ -510,13 +510,13 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
                 </button>
                 {showStats && (
                   <button onClick={handleSingleSave} style={{
-                    background:saved?C.win+"30":C.primary,color:"#fff",border:"none",
+                    background:saved?alpha(C.win,"30"):C.primary,color:"#fff",border:"none",
                     borderRadius:7,padding:"4px 14px",cursor:"pointer",fontSize:11,fontWeight:700}}>
                     {saved?"✅ บันทึกแล้ว!":"💾 บันทึก Stats"}
                   </button>
                 )}
                 <button onClick={()=>setShowObj(v=>!v)} style={{
-                  background:showObj?C.primary+"30":"transparent",
+                  background:showObj?alpha(C.primary,"30"):"transparent",
                   border:`1px solid ${showObj?C.primary:C.border}`,
                   color:showObj?C.primaryLight:C.textMuted,
                   borderRadius:7,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700}}>
@@ -524,7 +524,7 @@ export function MatchCardWithStats({ m, onUpdateStats, onUpdateObjectives, onUpd
                 </button>
                 {showObj && (
                   <button onClick={handleSaveObjectives} style={{
-                    background:objSaved?C.win+"30":C.primary,color:"#fff",border:"none",
+                    background:objSaved?alpha(C.win,"30"):C.primary,color:"#fff",border:"none",
                     borderRadius:7,padding:"4px 14px",cursor:"pointer",fontSize:11,fontWeight:700}}>
                     {objSaved?"✅ บันทึกแล้ว!":"💾 บันทึก Objective"}
                   </button>

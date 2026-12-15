@@ -13,7 +13,7 @@ import { useState, useRef } from "react";
 import { upload } from "@vercel/blob/client";
 import { deleteBlobUrls } from "@/lib/blobCleanup";
 import { compressImage } from "@/lib/imageCompress";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { useToast } from "@/lib/toast";
 import { ImageCropModal } from "@/components/shared/PlayerMedia";
 
@@ -27,7 +27,7 @@ export function LogoImg({ url, name, size=48, style={} }) {
     const initials = (name||"?").slice(0,2).toUpperCase();
     return (
       <div style={{width:size,height:size,borderRadius:"50%",
-        background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+        background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
         display:"flex",alignItems:"center",justifyContent:"center",
         fontWeight:900,fontSize:size*0.35,color:"#fff",flexShrink:0,...style}}>
         {initials}
@@ -83,7 +83,7 @@ export function LogoUploader({ label, currentUrl, onUpload, onRemove, size=64 })
       <div>
         <div style={{fontSize:11,color:C.textMuted,marginBottom:6,fontWeight:700}}>{label}</div>
         <div style={{display:"flex",gap:6}}>
-          <label style={{background:C.primary+"20",border:`1px solid ${C.primary}40`,
+          <label style={{background:alpha(C.primary,"20"),border:`1px solid ${alpha(C.primary,"40")}`,
             color:C.primaryLight,borderRadius:7,padding:"4px 12px",
             cursor:uploading?"default":"pointer",opacity:uploading?0.6:1,
             fontSize:11,fontWeight:700}}>
@@ -93,7 +93,7 @@ export function LogoUploader({ label, currentUrl, onUpload, onRemove, size=64 })
           </label>
           {currentUrl&&(
             <button onClick={()=>{deleteBlobUrls(currentUrl);onRemove();}}
-              style={{background:"transparent",border:`1px solid ${C.lose}40`,
+              style={{background:"transparent",border:`1px solid ${alpha(C.lose,"40")}`,
                 color:C.lose,borderRadius:7,padding:"4px 10px",
                 cursor:"pointer",fontSize:11,fontWeight:700}}>
               ✕

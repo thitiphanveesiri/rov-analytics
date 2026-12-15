@@ -30,7 +30,7 @@ input, select, textarea, button {
 /* thin, unobtrusive scrollbars on desktop; native on mobile */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #3a3a5c; border-radius: 99px; }
+::-webkit-scrollbar-thumb { background: var(--strong); border-radius: 99px; }
 
 /* horizontally-scrollable containers (used for tables/draft boards on
    narrow screens) get a visible-but-subtle scrollbar + momentum scroll */
@@ -38,3 +38,94 @@ input, select, textarea, button {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+/* ── Motion ── uses the `translate`/`scale` properties so inline `transform`s keep working */
+:root { --ease: cubic-bezier(.2,.8,.2,1); }
+
+:root {
+  --bg: #0e1013; --bg-rgb: 14,16,19;
+  --panel: #15181d; --panel-rgb: 21,24,29;
+  --card: #1d2128; --card-rgb: 29,33,40;
+  --border: #2a2f38; --border-rgb: 42,47,56;
+  --primary: #2f9e8f; --primary-rgb: 47,158,143;
+  --accent: #5fd3c3; --accent-rgb: 95,211,195;
+  --win: #6fd36f; --win-rgb: 111,211,111;
+  --lose: #f0707f; --lose-rgb: 240,112,127;
+  --text: #e8eaee; --text-rgb: 232,234,238;
+  --muted: #8b93a1; --muted-rgb: 139,147,161;
+  --deep: #11141a; --deep-rgb: 17,20,26;
+  --strong: #3a404c; --strong-rgb: 58,64,76;
+  --gold: #f9ca24; --gold-rgb: 249,202,36;
+  --info: #74b9ff; --info-rgb: 116,185,255;
+  --primary-end: #23796d; --primary-end-rgb: 35,121,109;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f4f6f8; --bg-rgb: 244,246,248;
+  --panel: #ffffff; --panel-rgb: 255,255,255;
+  --card: #eceff3; --card-rgb: 236,239,243;
+  --border: #d6dbe2; --border-rgb: 214,219,226;
+  --primary: #0f766e; --primary-rgb: 15,118,110;
+  --accent: #0b5f58; --accent-rgb: 11,95,88;
+  --win: #15803d; --win-rgb: 21,128,61;
+  --lose: #bd2a44; --lose-rgb: 189,42,68;
+  --text: #151a21; --text-rgb: 21,26,33;
+  --muted: #586272; --muted-rgb: 88,98,114;
+  --deep: #e8ecf0; --deep-rgb: 232,236,240;
+  --strong: #b8c0cb; --strong-rgb: 184,192,203;
+  --gold: #7d6000; --gold-rgb: 125,96,0;
+  --info: #0b66b3; --info-rgb: 11,102,179;
+  --primary-end: #0a5a54; --primary-end-rgb: 10,90,84;
+  color-scheme: light;
+}
+body { background: var(--bg); color: var(--text); }
+
+button { transition: scale .12s var(--ease), filter .15s, background-color .15s, border-color .15s, color .15s; }
+button:not(:disabled):active { scale: .95; }
+@media (hover: hover) { button:not(:disabled):hover { filter: brightness(1.15); } }
+input, select, textarea { transition: border-color .15s, box-shadow .15s; }
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(var(--primary-rgb),.25);
+}
+
+.page-enter { animation: rise .35s var(--ease) backwards; }
+.drop-in    { animation: drop .22s var(--ease) backwards; }
+.rise-in    { animation: rise .5s var(--ease) backwards; }
+.shake      { animation: shake .35s; }
+.pop-in     { animation: pop .45s var(--ease) backwards; }
+.hero-tile:not([aria-disabled="true"]):active { scale: .9; }
+
+/* hero lands in its draft slot */
+.pick-in { animation: pick .55s var(--ease) backwards; }
+.ban-in  { animation: ban .45s var(--ease) backwards; }
+
+.login-success {
+  position: fixed; inset: 0; z-index: 999; display: grid; place-items: center;
+  background: var(--bg); color: var(--accent); font-weight: 900; font-size: 20px; letter-spacing: 3px;
+  animation: wipe .5s var(--ease) both;
+}
+.login-success span { animation: pop .45s .2s var(--ease) backwards; }
+
+/* shortcut: matches modals by their inline style; give them a class if one stops animating */
+div[style*="position: fixed; inset: 0px"] { animation: fade .2s backwards; }
+div[style*="position: fixed; inset: 0px"] > div { animation: pop .28s var(--ease) backwards; }
+
+@keyframes fade  { from { opacity: 0; } }
+@keyframes rise  { from { opacity: 0; translate: 0 14px; } }
+@keyframes drop  { from { opacity: 0; translate: 0 -8px; } }
+@keyframes pop   { from { opacity: 0; scale: .9; } }
+@keyframes shake { 25% { translate: -8px 0; } 50% { translate: 6px 0; } 75% { translate: -3px 0; } }
+@keyframes pick  { from { opacity: 0; translate: 0 10px; scale: .92; filter: brightness(2.4); } }
+@keyframes ban   { from { opacity: 0; scale: 1.5; filter: saturate(3) brightness(1.8); } }
+@keyframes wipe  { from { clip-path: circle(0 at 50% 55%); } to { clip-path: circle(150% at 50% 55%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-delay: 0s !important;
+    animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+  }
+}
+
+.on-light { display: none; }
+:root[data-theme="light"] .on-light { display: block; }
+:root[data-theme="light"] .on-dark  { display: none; }

@@ -12,16 +12,16 @@ import Image from "next/image";
 // unoptimized: ขอไฟล์ต้นฉบับตรงๆ (ไม่ผ่าน /_next/image) เพื่อให้ service worker cache รูปไว้ใช้ตอน offline ได้
 import { HERO_DATA, ROLE_COLOR } from "@/lib/heroes";
 import { useHeroImage } from "@/lib/useHeroImage";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 
 // ── HeroCard: big square card with name banner (Hero Pool grid, draft grid) ──
 export function HeroCard({hero, size=72, banned=false, showName=true}) {
   const [err,setErr] = useState(false);
-  const col = ROLE_COLOR[hero?.role]||"#a29bfe";
+  const col = ROLE_COLOR[hero?.role]||"var(--accent)";
   const imgUrl = useHeroImage(hero);
   return (
     <div style={{position:"relative",width:size,height:size,borderRadius:8,overflow:"hidden",
-      background:col+"22",border:`1.5px solid ${col}44`,flexShrink:0}}>
+      background:alpha(col,"22"),border:`1.5px solid ${alpha(col,"44")}`,flexShrink:0}}>
       {imgUrl && !err
         ? <Image src={imgUrl} alt={hero.name} fill sizes={`${size}px`} loading="lazy" unoptimized
             onError={()=>setErr(true)}
@@ -54,7 +54,7 @@ export function HeroChip({ name, size=24, accentCol, textCol, bold=true, fontSiz
   return (
     <div style={{display:"inline-flex",alignItems:"center",gap:6,minWidth:0}}>
       <div style={{position:"relative",width:size,height:size,borderRadius:6,overflow:"hidden",
-        background:col+"22",border:`1.5px solid ${col}44`,flexShrink:0}}>
+        background:alpha(col,"22"),border:`1.5px solid ${alpha(col,"44")}`,flexShrink:0}}>
         {hero && imgUrl && !err ? (
           <Image src={imgUrl} alt={name} fill sizes={`${size}px`} loading="lazy" unoptimized
             onError={()=>setErr(true)}

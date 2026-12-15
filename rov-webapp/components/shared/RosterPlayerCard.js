@@ -8,7 +8,7 @@
 // what's already exported from HeroChip.js / PlayerMedia.js.
 
 import { useState } from "react";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { PhotoPicker } from "@/components/shared/PlayerMedia";
 
@@ -136,7 +136,7 @@ export function RosterPlayerCard({ player, photoUrl, pg, pw, pwr, top, onSelect,
       style={{background:C.bgPanel,border:`1px solid ${hovered?borderHover:C.border}`,borderRadius:16,
         overflow:"hidden",cursor:draggable?"grab":"pointer",display:"flex",flexDirection:"column",
         transform:hovered?"translateY(-3px)":"none",
-        boxShadow:hovered?`0 8px 24px ${borderHover}25`:"none",
+        boxShadow:hovered?`0 8px 24px ${alpha(borderHover,"25")}`:"none",
         transition:"transform 0.15s, box-shadow 0.15s, border-color 0.15s"}}
       onMouseEnter={()=>setHovered(true)}
       onMouseLeave={()=>setHovered(false)}>
@@ -151,7 +151,7 @@ export function RosterPlayerCard({ player, photoUrl, pg, pw, pwr, top, onSelect,
           ? <img src={photoUrl} alt={player}
               style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
           : <div style={{width:"100%",height:"100%",
-              background:`linear-gradient(135deg,${accentCol}60,${C.primaryLight}30)`,
+              background:`linear-gradient(135deg,${alpha(accentCol,"60")},${alpha(C.primaryLight,"30")})`,
               display:"flex",alignItems:"center",justifyContent:"center"}}>
               <span style={{fontSize:48,fontWeight:900,color:"rgba(255,255,255,0.25)",
                 letterSpacing:-2}}>
@@ -231,7 +231,7 @@ export function RosterPlayerCard({ player, photoUrl, pg, pw, pwr, top, onSelect,
       <div style={{display:"flex",gap:6,padding:"8px 10px"}}>
         <button onClick={startEdit} title="แก้ไขชื่อ/รูป"
           style={{flex:1,background:"transparent",color:accentCol,
-            border:`1px solid ${accentCol}30`,borderRadius:7,
+            border:`1px solid ${alpha(accentCol,"30")}`,borderRadius:7,
             padding:"6px 0",cursor:"pointer",fontSize:11,fontWeight:700}}>
           ✏️ แก้ไข
         </button>
@@ -239,7 +239,7 @@ export function RosterPlayerCard({ player, photoUrl, pg, pw, pwr, top, onSelect,
           onClick={e=>{e.stopPropagation();onRemove();}}
           title="ลบผู้เล่นนี้"
           style={{flex:1,background:"transparent",color:C.lose,
-            border:`1px solid ${C.lose}30`,borderRadius:7,
+            border:`1px solid ${alpha(C.lose,"30")}`,borderRadius:7,
             padding:"6px 0",cursor:"pointer",fontSize:11,fontWeight:700}}>
           🗑️ ลบ
         </button>

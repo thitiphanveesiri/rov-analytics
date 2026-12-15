@@ -1,4 +1,5 @@
 "use client";
+import { Images } from "lucide-react";
 // components/shared/HeroImageManager.js
 // ── Extracted from components/RovApp.js ──
 // Hero photo management module, moved as one unit: HeroImageManager (bulk
@@ -17,7 +18,7 @@
 
 import { useState, useRef } from "react";
 import { upload } from "@vercel/blob/client";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 import { HERO_DATA, ROLES_PICK, ROLE_COLOR } from "@/lib/heroes";
 import { useHeroImage } from "@/lib/useHeroImage";
 import { deleteBlobUrls } from "@/lib/blobCleanup";
@@ -25,7 +26,7 @@ import { compressImage } from "@/lib/imageCompress";
 import { PhotoPicker, ImageCropModal } from "@/components/shared/PlayerMedia";
 
 // team-color accent used only by HeroAvatar below (see file header note)
-const TEAM_COLORS = { our:"#00cec9", enemy:"#fd79a8" };
+const TEAM_COLORS = { our:"#3fbf8f", enemy:"#e8697a" };
 
 export function HeroImageManager({ heroPhotos, onSetPhoto, onSetPhotosBulk, onRemovePhoto, onAddHero, onSetRole, onRemoveHero }) {
   const [search,     setSearch]     = useState("");
@@ -97,11 +98,11 @@ export function HeroImageManager({ heroPhotos, onSetPhoto, onSetPhotosBulk, onRe
   return (
     <div>
       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6,flexWrap:"wrap"}}>
-        <h2 style={{margin:0,fontSize:24,fontWeight:800}}>🦸 Hero Images</h2>
+        <h2 style={{margin:0,fontSize:24,fontWeight:800}}><Images size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Hero Images</h2>
         <span style={{background:C.primary,color:"#fff",fontSize:10,padding:"2px 8px",
           borderRadius:99,fontWeight:700}}>{uploadedCount}/{HERO_DATA.length} อัพโหลดแล้ว</span>
         <button onClick={()=>setShowAddHero(true)}
-          style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+          style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
             color:"#fff",border:"none",borderRadius:9,padding:"7px 16px",
             cursor:"pointer",fontWeight:800,fontSize:12,whiteSpace:"nowrap"}}>
           + เพิ่ม Hero ใหม่
@@ -120,7 +121,7 @@ export function HeroImageManager({ heroPhotos, onSetPhoto, onSetPhotosBulk, onRe
         onDragOver={e=>{e.preventDefault();setDragOver(true);}}
         onDragLeave={()=>setDragOver(false)}
         onDrop={handleDrop}
-        style={{background:dragOver?C.primary+"15":C.bgPanel,
+        style={{background:dragOver?alpha(C.primary,"15"):C.bgPanel,
           border:`2px dashed ${dragOver?C.primary:C.border}`,borderRadius:14,
           padding:"28px 20px",textAlign:"center",marginBottom:16,transition:"all .15s"}}>
         <div style={{fontSize:30,marginBottom:8}}>📂</div>
@@ -130,7 +131,7 @@ export function HeroImageManager({ heroPhotos, onSetPhoto, onSetPhotosBulk, onRe
         <div style={{fontSize:11,color:C.textMuted,marginBottom:14}}>
           ระบบจะจับคู่ไฟล์กับ Hero อัตโนมัติจากชื่อไฟล์ เช่น "Toro.png" → Toro
         </div>
-        <label style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+        <label style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
           color:"#fff",border:"none",borderRadius:9,padding:"9px 22px",cursor:"pointer",
           fontWeight:800,fontSize:13,display:"inline-block"}}>
           เลือกไฟล์รูป (เลือกได้หลายไฟล์)
@@ -173,7 +174,7 @@ export function HeroImageManager({ heroPhotos, onSetPhoto, onSetPhotosBulk, onRe
         <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>
           {["All",...ROLES_PICK].map(r=>(
             <button key={r} onClick={()=>setRoleFilter(r)} style={{
-              background:roleFilter===r?(ROLE_COLOR[r]||C.primary)+"30":"transparent",
+              background:roleFilter===r?alpha((ROLE_COLOR[r]||C.primary),"30"):"transparent",
               border:`1px solid ${roleFilter===r?(ROLE_COLOR[r]||C.primary):C.border}`,
               color:roleFilter===r?(ROLE_COLOR[r]||C.primaryLight):C.textMuted,
               borderRadius:99,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700}}>
@@ -254,7 +255,7 @@ function AddHeroModal({ onAdd, onClose }) {
           <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
             {ROLES_PICK.map(r=>(
               <button key={r} onClick={()=>setRole(r)}
-                style={{background:role===r?(ROLE_COLOR[r]||C.primary)+"30":"transparent",
+                style={{background:role===r?alpha((ROLE_COLOR[r]||C.primary),"30"):"transparent",
                   border:`1.5px solid ${role===r?(ROLE_COLOR[r]||C.primary):C.border}`,
                   color:role===r?(ROLE_COLOR[r]||C.primaryLight):C.textMuted,
                   borderRadius:8,padding:"6px 14px",cursor:"pointer",fontSize:12,fontWeight:700}}>
@@ -265,7 +266,7 @@ function AddHeroModal({ onAdd, onClose }) {
         </div>
 
         {error && (
-          <div style={{background:C.lose+"15",border:`1px solid ${C.lose}40`,color:C.lose,
+          <div style={{background:alpha(C.lose,"15"),border:`1px solid ${alpha(C.lose,"40")}`,color:C.lose,
             borderRadius:8,padding:"7px 12px",fontSize:12,marginBottom:14}}>
             ⚠️ {error}
           </div>
@@ -273,7 +274,7 @@ function AddHeroModal({ onAdd, onClose }) {
 
         <div style={{display:"flex",gap:8}}>
           <button onClick={handleSubmit}
-            style={{flex:1,background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+            style={{flex:1,background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:9,padding:"9px 0",
               cursor:"pointer",fontWeight:800,fontSize:13}}>
             ✅ เพิ่ม Hero
@@ -327,7 +328,7 @@ function HeroImageSlot({ hero, photoUrl, onSet, onRemove, onSetRole, onDelete })
   }
 
   return (
-    <div style={{background:C.bgPanel,border:`1px solid ${photoUrl?C.primary+"60":C.border}`,
+    <div style={{background:C.bgPanel,border:`1px solid ${photoUrl?alpha(C.primary,"60"):C.border}`,
       borderRadius:10,padding:8,textAlign:"center"}}>
       {cropFile && (
         <ImageCropModal file={cropFile} title={`ปรับรูป ${hero.name}`}
@@ -336,7 +337,7 @@ function HeroImageSlot({ hero, photoUrl, onSet, onRemove, onSetRole, onDelete })
         />
       )}
       <div style={{position:"relative",width:"100%",aspectRatio:"1",borderRadius:8,
-        overflow:"hidden",background:(ROLE_COLOR[hero.role]||C.primary)+"22",marginBottom:6}}>
+        overflow:"hidden",background:alpha((ROLE_COLOR[hero.role]||C.primary),"22"),marginBottom:6}}>
         {displayUrl && !err ? (
           <img src={displayUrl} onError={()=>setErr(true)} alt={hero.name}
             style={{width:"100%",height:"100%",objectFit:"cover"}}/>
@@ -402,7 +403,7 @@ function HeroImageSlot({ hero, photoUrl, onSet, onRemove, onSetRole, onDelete })
       )}
 
       <div style={{display:"flex",gap:4}}>
-        <label style={{flex:1,background:C.primary+"20",border:`1px solid ${C.primary}50`,
+        <label style={{flex:1,background:alpha(C.primary,"20"),border:`1px solid ${alpha(C.primary,"50")}`,
           color:C.primaryLight,borderRadius:6,padding:"3px 0",cursor:"pointer",
           fontSize:10,fontWeight:700}}>
           📂
@@ -410,14 +411,14 @@ function HeroImageSlot({ hero, photoUrl, onSet, onRemove, onSetRole, onDelete })
         </label>
         {photoUrl && (
           <button onClick={()=>{deleteBlobUrls(photoUrl);onRemove();}}
-            style={{background:C.lose+"20",border:`1px solid ${C.lose}40`,color:C.lose,
+            style={{background:alpha(C.lose,"20"),border:`1px solid ${alpha(C.lose,"40")}`,color:C.lose,
               borderRadius:6,padding:"3px 8px",cursor:"pointer",fontSize:10,fontWeight:700}}>
             ✕
           </button>
         )}
         {onDelete && (
           <button onClick={onDelete} title="ลบ Hero นี้ (Hero ที่เพิ่มเองเท่านั้น)"
-            style={{background:C.lose+"20",border:`1px solid ${C.lose}40`,color:C.lose,
+            style={{background:alpha(C.lose,"20"),border:`1px solid ${alpha(C.lose,"40")}`,color:C.lose,
               borderRadius:6,padding:"3px 8px",cursor:"pointer",fontSize:10,fontWeight:700}}>
             🗑️
           </button>
@@ -439,7 +440,7 @@ export function HeroAvatar({ name, team, size=40, style={} }) {
   return (
     <div style={{
       width:size, height:size, borderRadius:"50%",
-      background:col+"30", border:`2.5px solid ${col}`,
+      background:alpha(col,"30"), border:`2.5px solid ${col}`,
       display:"flex", flexDirection:"column", overflow:"hidden",
       alignItems:"center", justifyContent:"center",
       fontSize:size*0.28, fontWeight:900, color:col,
@@ -459,7 +460,7 @@ export function HeroAvatar({ name, team, size=40, style={} }) {
       ) : (
         <>
           <div style={{lineHeight:1}}>{name.charAt(0)}</div>
-          <div style={{fontSize:size*0.18,fontWeight:700,color:col+"cc",lineHeight:1,
+          <div style={{fontSize:size*0.18,fontWeight:700,color:alpha(col,"cc"),lineHeight:1,
             maxWidth:size-4,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",
             textAlign:"center"}}>
             {name.length>6?name.slice(0,5)+"…":name}

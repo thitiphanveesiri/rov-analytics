@@ -1,13 +1,14 @@
 "use client";
+import { alpha } from "@/lib/theme";
 // app/forgot-password/page.js
 import { useState } from "react";
 import Link from "next/link";
 
 const C = {
-  bg: "#0a0a16", panel: "#14112a", card: "#1a1535", border: "#1e1640",
-  primary: "#6C5CE7", primaryLight: "#a29bfe",
-  textMain: "#e8e8f0", textMuted: "#6b6b8a",
-  win: "#00b894", lose: "#fd79a8",
+  bg: "var(--bg)", panel: "var(--panel)", card: "var(--card)", border: "var(--border)",
+  primary: "var(--primary)", primaryLight: "var(--accent)",
+  textMain: "var(--text)", textMuted: "var(--muted)",
+  win: "#00b894", lose: "var(--lose)",
 };
 
 export default function ForgotPasswordPage() {
@@ -48,7 +49,7 @@ export default function ForgotPasswordPage() {
         </div>
 
         {status === "done" ? (
-          <div style={{ background:C.win+"15", border:`1px solid ${C.win}40`,
+          <div style={{ background:alpha(C.win,"15"), border:`1px solid ${alpha(C.win,"40")}`,
             borderRadius:10, padding:"16px", textAlign:"center" }}>
             <div style={{ fontSize:28, marginBottom:8 }}>✅</div>
             <div style={{ color:C.win, fontWeight:700, marginBottom:6 }}>ส่งลิงก์แล้ว!</div>
@@ -79,7 +80,7 @@ export default function ForgotPasswordPage() {
             </div>
 
             {status === "error" && (
-              <div style={{ background:C.lose+"15", border:`1px solid ${C.lose}40`,
+              <div style={{ background:alpha(C.lose,"15"), border:`1px solid ${alpha(C.lose,"40")}`,
                 color:C.lose, borderRadius:8, padding:"8px 12px",
                 fontSize:12, marginBottom:14 }}>
                 ⚠️ {errMsg}
@@ -89,8 +90,8 @@ export default function ForgotPasswordPage() {
             <button onClick={handleSubmit} disabled={status==="loading" || !email.trim()}
               style={{ width:"100%",
                 background: status==="loading" || !email.trim()
-                  ? "#2a2550"
-                  : `linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+                  ? "var(--strong)"
+                  : `linear-gradient(135deg,${C.primary},var(--primary-end))`,
                 color:"#fff", border:"none", borderRadius:9, padding:"11px 0",
                 cursor: status==="loading" || !email.trim() ? "not-allowed" : "pointer",
                 fontWeight:800, fontSize:14 }}>

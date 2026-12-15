@@ -1,4 +1,5 @@
 "use client";
+import { Calendar } from "lucide-react";
 // components/shared/SchedulePage.js
 // ── Extracted from components/RovApp.js ──
 // The "ตารางแข่ง" (Schedule) page — self-contained: takes plain data +
@@ -8,7 +9,7 @@
 // live on or near this same page.
 
 import { useState } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { useToast } from "@/lib/toast";
 import { LogoImg } from "@/components/shared/TeamLogo";
 
@@ -62,7 +63,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
   );
 
   // สี category
-  const catColor = { tournament:"#f9ca24", scrim:C.primaryLight };
+  const catColor = { tournament:"var(--gold)", scrim:C.primaryLight };
   const catLabel = { tournament:"🏆 แข่ง", scrim:"🏋️ ซ้อม" };
 
   // นับวันถึง match
@@ -80,14 +81,14 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
       {/* Header */}
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:20}}>
         <div>
-          <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}>📅 ตารางแข่ง</h2>
+          <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}><Calendar size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>ตารางแข่ง</h2>
           <p style={{margin:0,color:C.textMuted,fontSize:13}}>
             วางแผนตารางซ้อมและแข่งขัน · เชื่อมกับ Match Log อัตโนมัติ
           </p>
         </div>
         {isCoach && (
           <button onClick={openAdd}
-            style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+            style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:10,padding:"10px 18px",
               cursor:"pointer",fontWeight:800,fontSize:13,whiteSpace:"nowrap"}}>
             + เพิ่มตาราง
@@ -97,7 +98,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
 
       {/* Add/Edit Form */}
       {showForm && (
-        <div style={{background:C.bgPanel,border:`2px solid ${C.primary}40`,
+        <div style={{background:C.bgPanel,border:`2px solid ${alpha(C.primary,"40")}`,
           borderRadius:14,padding:20,marginBottom:20}}>
           <div style={{fontWeight:800,fontSize:15,color:C.primaryLight,marginBottom:16}}>
             {editId ? "✏️ แก้ไขตาราง" : "📅 เพิ่มตารางใหม่"}
@@ -145,7 +146,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
             <div style={{display:"flex",gap:8}}>
               {[{id:"tournament",label:"🏆 แข่ง"},{id:"scrim",label:"🏋️ ซ้อม"}].map(c=>(
                 <button key={c.id} onClick={()=>setForm(p=>({...p,category:c.id}))}
-                  style={{background:form.category===c.id?C.primary+"30":"transparent",
+                  style={{background:form.category===c.id?alpha(C.primary,"30"):"transparent",
                     border:`2px solid ${form.category===c.id?C.primary:C.border}`,
                     color:form.category===c.id?C.primaryLight:C.textMuted,
                     borderRadius:8,padding:"7px 16px",cursor:"pointer",fontWeight:700,fontSize:12}}>
@@ -168,7 +169,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
 
           <div style={{display:"flex",gap:8}}>
             <button onClick={handleSave}
-              style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+              style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
                 color:"#fff",border:"none",borderRadius:9,padding:"10px 22px",
                 cursor:"pointer",fontWeight:800,fontSize:13}}>
               💾 บันทึก
@@ -191,7 +192,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
           {id:"past",    label:"⏪ ผ่านมาแล้ว", count:(schedules||[]).filter(s=>new Date(s.date+"T"+(s.time||"00:00"))<now).length},
         ].map(t=>(
           <button key={t.id} onClick={()=>setFilter(t.id)}
-            style={{background:filter===t.id?C.primary+"30":"transparent",
+            style={{background:filter===t.id?alpha(C.primary,"30"):"transparent",
               border:`2px solid ${filter===t.id?C.primary:C.border}`,
               color:filter===t.id?C.primaryLight:C.textMuted,
               borderRadius:99,padding:"6px 16px",cursor:"pointer",fontWeight:700,fontSize:12}}>
@@ -223,7 +224,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
             const timeStr = s.time ? d.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}) : "";
 
             return (
-              <div key={s.id} style={{background:C.bgPanel,border:`1px solid ${isPast?C.border:C.primary+"40"}`,
+              <div key={s.id} style={{background:C.bgPanel,border:`1px solid ${isPast?C.border:alpha(C.primary,"40")}`,
                 borderRadius:14,padding:"16px 20px",opacity:isPast?0.7:1,
                 borderLeft:`4px solid ${isPast?C.border:catColor[s.category]||C.primary}`}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:10}}>
@@ -233,14 +234,14 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
                       <span style={{fontWeight:700,fontSize:13,color:C.textMuted}}>
                         {dateStr}{timeStr&&` · ${timeStr}`}
                       </span>
-                      <span style={{background:(catColor[s.category]||C.primary)+"25",
-                        border:`1px solid ${catColor[s.category]||C.primary}60`,
+                      <span style={{background:alpha((catColor[s.category]||C.primary),"25"),
+                        border:`1px solid ${alpha(catColor[s.category]||C.primary,"60")}`,
                         color:catColor[s.category]||C.primaryLight,
                         borderRadius:99,padding:"1px 9px",fontSize:10,fontWeight:800}}>
                         {catLabel[s.category]||"📅"}
                       </span>
                       {!isPast&&countdown&&(
-                        <span style={{background:countdown.includes("วันนี้")?"#d63031"+"30":C.win+"20",
+                        <span style={{background:countdown.includes("วันนี้")?alpha("#d63031","30"):alpha(C.win,"20"),
                           color:countdown.includes("วันนี้")?"#d63031":C.win,
                           borderRadius:99,padding:"1px 9px",fontSize:10,fontWeight:800}}>
                           {countdown}
@@ -267,12 +268,12 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
                   {/* Right: linked match + actions */}
                   <div style={{display:"flex",flexDirection:"column",gap:6,alignItems:"flex-end"}}>
                     {linked ? (
-                      <span style={{background:C.win+"20",border:`1px solid ${C.win}40`,
+                      <span style={{background:alpha(C.win,"20"),border:`1px solid ${alpha(C.win,"40")}`,
                         color:C.win,borderRadius:8,padding:"4px 10px",fontSize:11,fontWeight:700}}>
                         ✅ บันทึก Match แล้ว
                       </span>
                     ) : isPast ? (
-                      <span style={{background:C.lose+"15",border:`1px solid ${C.lose}30`,
+                      <span style={{background:alpha(C.lose,"15"),border:`1px solid ${alpha(C.lose,"30")}`,
                         color:C.lose,borderRadius:8,padding:"4px 10px",fontSize:11,fontWeight:700}}>
                         ❌ ยังไม่มี Match Log
                       </span>
@@ -280,7 +281,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
                     {isCoach && (
                       <div style={{display:"flex",gap:6}}>
                         <button onClick={()=>openEdit(s)}
-                          style={{background:C.primary+"20",border:`1px solid ${C.primary}40`,
+                          style={{background:alpha(C.primary,"20"),border:`1px solid ${alpha(C.primary,"40")}`,
                             color:C.primaryLight,borderRadius:7,padding:"4px 10px",
                             cursor:"pointer",fontSize:11,fontWeight:700}}>
                           ✏️ แก้ไข
@@ -290,7 +291,7 @@ export function SchedulePage({ schedules=[], rivals=[], matches=[], isCoach, onA
                             onDelete(s.id);
                             toast("ลบตารางแล้ว","info");
                           }
-                        }} style={{background:C.lose+"15",border:`1px solid ${C.lose}30`,
+                        }} style={{background:alpha(C.lose,"15"),border:`1px solid ${alpha(C.lose,"30")}`,
                           color:C.lose,borderRadius:7,padding:"4px 10px",
                           cursor:"pointer",fontSize:11,fontWeight:700}}>
                           🗑️

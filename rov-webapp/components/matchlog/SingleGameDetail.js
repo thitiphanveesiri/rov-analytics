@@ -1,5 +1,5 @@
 "use client";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { PlayerAvatar } from "@/components/shared/PlayerMedia";
 import { ROLE_COLOR } from "@/lib/heroes";
 import { durationToMinutes, formatDurationDisplay } from "@/lib/duration";
@@ -31,16 +31,16 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
 
   return (
     <div style={{background:C.bgCard,borderRadius:10,padding:"12px 14px",
-      border:`1px solid ${g.result==="WIN"?C.win+"30":C.lose+"30"}`}}>
+      border:`1px solid ${g.result==="WIN"?alpha(C.win,"30"):alpha(C.lose,"30")}`}}>
       {/* Header */}
       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10,flexWrap:"wrap"}}>
         <span style={{fontWeight:800,fontSize:13,color:C.primaryLight}}>Game {gameNo}</span>
         <span style={{padding:"2px 10px",borderRadius:99,fontSize:11,fontWeight:800,
-          background:g.result==="WIN"?C.win+"20":C.lose+"20",
+          background:g.result==="WIN"?alpha(C.win,"20"):alpha(C.lose,"20"),
           color:g.result==="WIN"?C.win:C.lose}}>{g.result}</span>
         {g.ourSide && (
           <span style={{fontSize:10,padding:"1px 8px",borderRadius:99,fontWeight:700,
-            background:g.ourSide==="blue"?C.blue+"20":C.red+"20",
+            background:g.ourSide==="blue"?alpha(C.blue,"20"):alpha(C.red,"20"),
             color:g.ourSide==="blue"?C.blue:C.red}}>
             {g.ourSide==="blue"?"🔵 Blue":"🔴 Red"} Side
           </span>
@@ -85,17 +85,17 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
           {label:"🚫 เราแบน",     bans:g.ourBans},
           {label:"🚫 คู่แข่งแบน", bans:g.enemyBans},
         ].map(({label,bans})=>(
-          <div key={label} style={{background:"#0e0b1e",borderRadius:8,padding:"8px 10px"}}>
+          <div key={label} style={{background:"var(--deep)",borderRadius:8,padding:"8px 10px"}}>
             <div style={{fontSize:10,color:C.ban,fontWeight:700,marginBottom:5}}>{label}</div>
             <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>
               {(bans||[]).filter(Boolean).map((h,i)=>(
                 // สีแดงจางลงเฉพาะจุดนี้ (ไม่แตะ C.ban ของทั้งแอป เพราะใช้ร่วมกับหน้าอื่นด้วย) —
                 // ลด alpha ของพื้นหลังและผสมตัวอักษรกับสีขาวด้วย color-mix ให้ดูนวลตาขึ้นแต่ยังสื่อว่าเป็นฮีโร่ที่ถูกแบนอยู่
-                <span key={i} style={{background:C.ban+"12",color:`color-mix(in srgb, ${C.ban} 60%, white)`,fontSize:10,padding:"2px 7px",borderRadius:99}}>
+                <span key={i} style={{background:alpha(C.ban,"12"),color:`color-mix(in srgb, ${C.ban} 60%, white)`,fontSize:10,padding:"2px 7px",borderRadius:99}}>
                   {h.name||h}
                 </span>
               ))}
-              {!(bans||[]).filter(Boolean).length && <span style={{fontSize:10,color:"#3a3a5c"}}>-</span>}
+              {!(bans||[]).filter(Boolean).length && <span style={{fontSize:10,color:"var(--strong)"}}>-</span>}
             </div>
           </div>
         ))}
@@ -107,7 +107,7 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
           {label:"🛡️ ทีมเรา",    picks:g.ourPicks,   col:C.win},
           {label:"⚔️ คู่แข่ง",   picks:g.enemyPicks, col:C.lose},
         ].map(({label,picks,col})=>(
-          <div key={label} style={{background:"#0e0b1e",borderRadius:8,padding:"8px 10px"}}>
+          <div key={label} style={{background:"var(--deep)",borderRadius:8,padding:"8px 10px"}}>
             <div style={{fontSize:10,color:col,fontWeight:700,marginBottom:5}}>{label}</div>
             {(picks||[]).filter(s=>s.hero).map((s,i)=>{
               const isEnemySide = label.includes("คู่แข่ง");
@@ -131,14 +131,14 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
       </div>
 
       {g.note && (
-        <div style={{background:C.primary+"15",borderRadius:7,padding:"7px 10px",
+        <div style={{background:alpha(C.primary,"15"),borderRadius:7,padding:"7px 10px",
           fontSize:12,color:C.primaryLight,marginBottom:8}}>📝 {g.note}</div>
       )}
 
       {/* Stats toggle */}
       <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
         <button onClick={()=>setShowStats(v=>!v)} style={{
-          background:showStats?C.primary+"30":"transparent",
+          background:showStats?alpha(C.primary,"30"):"transparent",
           border:`1px solid ${showStats?C.primary:C.border}`,
           color:showStats?C.primaryLight:C.textMuted,
           borderRadius:7,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700}}>
@@ -146,13 +146,13 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
         </button>
         {showStats && (
           <button onClick={handleSave} style={{
-            background:saved?C.win+"30":C.primary,color:"#fff",border:"none",
+            background:saved?alpha(C.win,"30"):C.primary,color:"#fff",border:"none",
             borderRadius:7,padding:"4px 14px",cursor:"pointer",fontSize:11,fontWeight:700}}>
             {saved?"✅ บันทึกแล้ว!":"💾 บันทึก Stats"}
           </button>
         )}
         <button onClick={()=>setShowObj(v=>!v)} style={{
-          background:showObj?C.primary+"30":"transparent",
+          background:showObj?alpha(C.primary,"30"):"transparent",
           border:`1px solid ${showObj?C.primary:C.border}`,
           color:showObj?C.primaryLight:C.textMuted,
           borderRadius:7,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700}}>
@@ -160,7 +160,7 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
         </button>
         {showObj && (
           <button onClick={handleSaveObjectives} style={{
-            background:objSaved?C.win+"30":C.primary,color:"#fff",border:"none",
+            background:objSaved?alpha(C.win,"30"):C.primary,color:"#fff",border:"none",
             borderRadius:7,padding:"4px 14px",cursor:"pointer",fontSize:11,fontWeight:700}}>
             {objSaved?"✅ บันทึกแล้ว!":"💾 บันทึก Objective"}
           </button>
@@ -206,7 +206,7 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
             if (!hasData) return null;
 
             return (
-              <div style={{marginTop:12,background:"#080614",borderRadius:10,padding:"12px 14px"}}>
+              <div style={{marginTop:12,background:"var(--deep)",borderRadius:10,padding:"12px 14px"}}>
                 <div style={{fontSize:11,fontWeight:800,color:C.primaryLight,marginBottom:10,
                   display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                   <span>📊 GPM / DPM / Damage Share — เกม {dur} นาที</span>
@@ -235,8 +235,8 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
                         const kp       = teamKills ? Math.round((p.kills+p.assists)/teamKills*100) : null; // Kill Participation
                         const roleCol  = ROLE_COLOR[p.role] || C.textMuted;
                         return (
-                          <tr key={i} style={{borderBottom:`1px solid ${C.border}30`,
-                            background:i%2?"transparent":"#0d0a1e"}}>
+                          <tr key={i} style={{borderBottom:`1px solid ${alpha(C.border,"30")}`,
+                            background:i%2?"transparent":"var(--deep)"}}>
                             <td style={{padding:"5px 6px"}}>
                               <div style={{fontWeight:700,fontSize:11}}>{p.player}</div>
                               <div style={{fontSize:9,color:roleCol}}>{p.role} · {p.hero}</div>
@@ -244,7 +244,7 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
                             <td style={{padding:"5px 6px",textAlign:"center",color:C.primaryLight,fontWeight:700}}>
                               {p.dmg ? p.dmg.toLocaleString() : "—"}
                             </td>
-                            <td style={{padding:"5px 6px",textAlign:"center",color:"#74b9ff",fontWeight:700}}>
+                            <td style={{padding:"5px 6px",textAlign:"center",color:"var(--info)",fontWeight:700}}>
                               {dpm ? dpm.toLocaleString() : "—"}
                             </td>
                             <td style={{padding:"5px 6px",textAlign:"center"}}>
@@ -252,7 +252,7 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
                                 <div style={{display:"flex",alignItems:"center",gap:4}}>
                                   <div style={{flex:1,height:6,background:C.border,borderRadius:3,overflow:"hidden"}}>
                                     <div style={{width:`${dmgShare}%`,height:"100%",
-                                      background:dmgShare>=30?"#e17055":dmgShare>=20?C.primary:"#6b6b8a",
+                                      background:dmgShare>=30?"#e17055":dmgShare>=20?C.primary:"var(--muted)",
                                       borderRadius:3}}/>
                                   </div>
                                   <span style={{fontSize:10,fontWeight:700,color:
@@ -261,13 +261,13 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
                                 </div>
                               ) : "—"}
                             </td>
-                            <td style={{padding:"5px 6px",textAlign:"center",color:"#feca57",fontWeight:700}}>
+                            <td style={{padding:"5px 6px",textAlign:"center",color:"var(--gold)",fontWeight:700}}>
                               {p.gold ? p.gold.toLocaleString() : "—"}
                             </td>
                             <td style={{padding:"5px 6px",textAlign:"center",color:"#00b894",fontWeight:700}}>
                               {gpm ? gpm.toLocaleString() : "—"}
                             </td>
-                            <td style={{padding:"5px 6px",textAlign:"center",color:"#fd79a8",fontWeight:700}}>
+                            <td style={{padding:"5px 6px",textAlign:"center",color:"var(--lose)",fontWeight:700}}>
                               {dpg ?? "—"}
                             </td>
                             <td style={{padding:"5px 6px",textAlign:"center",color:kp>=60?"#e17055":C.textMain,fontWeight:700}}>
@@ -278,26 +278,26 @@ export function SingleGameDetail({ g, gameNo, onUpdateStats, onUpdateObjectives,
                       })}
                       {/* totals row */}
                       {(totalDmg > 0 || totalGold > 0) && (
-                        <tr style={{borderTop:`2px solid ${C.border}`,background:"#0a0820"}}>
+                        <tr style={{borderTop:`2px solid ${C.border}`,background:"var(--deep)"}}>
                           <td style={{padding:"5px 6px",fontWeight:800,color:C.primaryLight,fontSize:10}}>
                             รวมทีม
                           </td>
                           <td style={{padding:"5px 6px",textAlign:"center",fontWeight:800,color:C.primaryLight}}>
                             {totalDmg.toLocaleString()}
                           </td>
-                          <td style={{padding:"5px 6px",textAlign:"center",fontWeight:800,color:"#74b9ff"}}>
+                          <td style={{padding:"5px 6px",textAlign:"center",fontWeight:800,color:"var(--info)"}}>
                             {dur ? Math.round(totalDmg/dur).toLocaleString() : "—"}
                           </td>
                           <td style={{padding:"5px 6px",textAlign:"center",color:C.textMuted,fontSize:10}}>
                             100%
                           </td>
-                          <td style={{padding:"5px 6px",textAlign:"center",fontWeight:800,color:"#feca57"}}>
+                          <td style={{padding:"5px 6px",textAlign:"center",fontWeight:800,color:"var(--gold)"}}>
                             {totalGold.toLocaleString()}
                           </td>
                           <td style={{padding:"5px 6px",textAlign:"center",fontWeight:800,color:"#00b894"}}>
                             {dur ? Math.round(totalGold/dur).toLocaleString() : "—"}
                           </td>
-                          <td style={{padding:"5px 6px",textAlign:"center",fontWeight:800,color:"#fd79a8"}}>
+                          <td style={{padding:"5px 6px",textAlign:"center",fontWeight:800,color:"var(--lose)"}}>
                             {totalGold ? (totalDmg/totalGold).toFixed(2) : "—"}
                           </td>
                           <td style={{padding:"5px 6px",textAlign:"center",color:C.textMuted,fontSize:10}}>

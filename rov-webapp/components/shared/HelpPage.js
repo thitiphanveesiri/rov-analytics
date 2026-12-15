@@ -1,4 +1,5 @@
 "use client";
+import { CircleHelp } from "lucide-react";
 // components/shared/HelpPage.js
 // ── New page: in-app user guide ──
 // Accordion-style help content, written to match how this specific app
@@ -155,7 +156,7 @@ export function HelpPage() {
 
   return (
     <div>
-      <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}>❓ คู่มือการใช้งาน</h2>
+      <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}><CircleHelp size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>คู่มือการใช้งาน</h2>
       <p style={{margin:"0 0 20px",color:C.textMuted,fontSize:13}}>
         กดที่หัวข้อเพื่อดูรายละเอียด — ถ้ายังหาคำตอบไม่เจอ ถามโค้ช/แอดมินของทีมได้เลย
       </p>

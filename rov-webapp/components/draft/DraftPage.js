@@ -1,7 +1,7 @@
 "use client";
 import { toDatetimeLocal, fromDatetimeLocal } from "@/lib/matchTime";
 import { compareByConfidence, isLowSample } from "@/lib/stats";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 import { HERO_DATA, ROLES_FILTER, ROLE_COLOR } from "@/lib/heroes";
 import { HeroCard, HeroChip } from "@/components/shared/HeroChip";
 import { normalizeDuration } from "@/lib/duration";
@@ -10,6 +10,7 @@ import { useState } from "react";
 import { BO_OPTIONS } from "@/components/common/constants";
 import { DRAFT_ORDER, draftKeyFor } from "@/components/draft/constants";
 import { MockDraftTrainer } from "@/components/draft/MockDraftTrainer";
+import { ShareDraftButton } from "@/components/common/ShareDraftButton";
 import { PhaseTracker } from "@/components/draft/PhaseTracker";
 
 
@@ -34,14 +35,14 @@ function FinishMatchChoiceModal({ boType, nextBoLabel, canAddExtra, onConfirmFin
         </p>
         <div style={{display:"flex",flexDirection:"column",gap:8}}>
           <button onClick={onConfirmFinish}
-            style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+            style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:9,padding:"11px 0",
               cursor:"pointer",fontWeight:800,fontSize:14}}>
             ✅ ยืนยันจบแมตช์ ({boType})
           </button>
           {canAddExtra ? (
             <button onClick={onAddExtraGame}
-              style={{background:"transparent",border:`1px solid ${C.primary}60`,color:C.primaryLight,
+              style={{background:"transparent",border:`1px solid ${alpha(C.primary,"60")}`,color:C.primaryLight,
                 borderRadius:9,padding:"10px 0",cursor:"pointer",fontWeight:700,fontSize:13}}>
               ➕ เพิ่มอีก 1 เกม (เปลี่ยนเป็น {nextBoLabel})
             </button>
@@ -189,9 +190,9 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
       <div style={{width:500,background:C.bgPanel,borderRadius:20,padding:36,
         border:`1px solid ${C.border}`,boxShadow:"0 20px 60px rgba(0,0,0,0.4)"}}>
         {recoverable && !dismissedRecovery && (
-          <div style={{background:"#feca5715",border:"1px solid #feca5750",borderRadius:12,
+          <div style={{background:"rgba(var(--gold-rgb),0.082)",border:"1px solid rgba(var(--gold-rgb),0.314)",borderRadius:12,
             padding:14,marginBottom:20}}>
-            <div style={{fontWeight:800,fontSize:13,color:"#feca57",marginBottom:6}}>
+            <div style={{fontWeight:800,fontSize:13,color:"var(--gold)",marginBottom:6}}>
               ⚠️ พบ Draft ที่ทำค้างไว้
             </div>
             <div style={{fontSize:12,color:C.textMuted,marginBottom:10}}>
@@ -200,7 +201,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             </div>
             <div style={{display:"flex",gap:8}}>
               <button onClick={()=>{ dispatch({type:"LOAD_DRAFT", payload:recoverable}); }}
-                style={{background:"#feca57",color:"#1a1a2e",border:"none",borderRadius:8,
+                style={{background:"var(--gold)",color:"var(--panel)",border:"none",borderRadius:8,
                   padding:"7px 16px",cursor:"pointer",fontWeight:800,fontSize:12}}>
                 🔄 กู้คืนต่อ
               </button>
@@ -250,14 +251,14 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
               placeholder="เช่น Alpha Wolves" style={iStyle}/>
           )}
           {rivalName && currentEnemyRoster.length>0 && (
-            <div style={{marginTop:8,padding:"8px 12px",background:C.lose+"10",
-              border:`1px solid ${C.lose}30`,borderRadius:8}}>
+            <div style={{marginTop:8,padding:"8px 12px",background:alpha(C.lose,"10"),
+              border:`1px solid ${alpha(C.lose,"30")}`,borderRadius:8}}>
               <div style={{fontSize:10,color:C.lose,fontWeight:700,marginBottom:4}}>
                 ⚔️ Roster: {currentEnemyRoster.length} คน
               </div>
               <div style={{display:"flex",gap:5,flexWrap:"wrap"}}>
                 {currentEnemyRoster.map(p=>(
-                  <span key={p} style={{background:C.lose+"20",color:C.lose,fontSize:10,
+                  <span key={p} style={{background:alpha(C.lose,"20"),color:C.lose,fontSize:10,
                     padding:"2px 8px",borderRadius:99,fontWeight:700}}>{p}</span>
                 ))}
               </div>
@@ -270,7 +271,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             {BO_OPTIONS.map(b=>(
               <button key={b.label}
                 onClick={()=>dispatch({type:"SETUP_SET_BO",payload:b.label})}
-                style={{background:boType===b.label?C.primary+"30":"transparent",
+                style={{background:boType===b.label?alpha(C.primary,"30"):"transparent",
                   border:`2px solid ${boType===b.label?C.primary:C.border}`,
                   color:boType===b.label?C.primaryLight:C.textMuted,
                   borderRadius:10,padding:"10px 4px",cursor:"pointer",textAlign:"center"}}>
@@ -288,7 +289,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             value={draft.patch||""}
             onChange={e=>dispatch({type:"SETUP_SET_PATCH",payload:e.target.value})}
             placeholder="เช่น 4.21, 4.22 ..."
-            style={{width:"100%",boxSizing:"border-box",background:"#1a1535",
+            style={{width:"100%",boxSizing:"border-box",background:"var(--card)",
               border:`1px solid ${C.border}`,color:C.textMain,borderRadius:9,
               padding:"9px 14px",fontSize:13,outline:"none"}}/>
         </div>
@@ -302,7 +303,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             value={draft.playedAt ? toDatetimeLocal(draft.playedAt) : ""}
             max={toDatetimeLocal(Date.now())}
             onChange={e=>dispatch({type:"SETUP_SET_PLAYED_AT",payload:fromDatetimeLocal(e.target.value)})}
-            style={{width:"100%",boxSizing:"border-box",background:"#1a1535",
+            style={{width:"100%",boxSizing:"border-box",background:"var(--card)",
               border:`1px solid ${C.border}`,color:C.textMain,borderRadius:9,
               padding:"9px 14px",fontSize:16,outline:"none"}}/>
         </div>
@@ -314,7 +315,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             {[{id:"scrim",label:"🏋️ ซ้อม",desc:"Scrim / Practice"},{id:"tournament",label:"🏆 แข่ง",desc:"Tournament / Official"}].map(cat=>(
               <button key={cat.id}
                 onClick={()=>dispatch({type:"SETUP_SET_CATEGORY",payload:cat.id})}
-                style={{background:draft.category===cat.id?C.primary+"30":"transparent",
+                style={{background:draft.category===cat.id?alpha(C.primary,"30"):"transparent",
                   border:`2px solid ${draft.category===cat.id?C.primary:C.border}`,
                   color:draft.category===cat.id?C.primaryLight:C.textMuted,
                   borderRadius:10,padding:"12px 8px",cursor:"pointer",textAlign:"center"}}>
@@ -329,7 +330,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             if(!rivalName.trim()){alert("กรุณากรอกชื่อทีมคู่แข่ง");return;}
             dispatch({type:"SETUP_NEXT"});
           }}
-          style={{width:"100%",background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+          style={{width:"100%",background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
             color:"#fff",border:"none",borderRadius:10,padding:"13px",fontWeight:800,fontSize:15,cursor:"pointer"}}>
           ถัดไป: เลือกฝั่ง Game 1 →
         </button>
@@ -344,7 +345,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
       {completedGames.length>0&&(
         <button onClick={()=>onFinishSession(completedGames)} style={{
           position:"absolute",top:20,right:24,
-          background:"transparent",border:`1px solid ${C.win}60`,color:C.win,
+          background:"transparent",border:`1px solid ${alpha(C.win,"60")}`,color:C.win,
           borderRadius:8,padding:"6px 16px",cursor:"pointer",fontWeight:700,fontSize:13}}>
           ✅ Finish ({completedGames.length} เกม)
         </button>
@@ -363,8 +364,8 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             <div key={i} style={{width:24,height:24,borderRadius:"50%",display:"flex",
               alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:800,
               background:i<completedGames.length
-                ?completedGames[i].result==="WIN"?C.win+"30":C.lose+"30"
-                :i===currentGame-1?C.primary+"30":"transparent",
+                ?completedGames[i].result==="WIN"?alpha(C.win,"30"):alpha(C.lose,"30")
+                :i===currentGame-1?alpha(C.primary,"30"):"transparent",
               border:`2px solid ${i<completedGames.length
                 ?completedGames[i].result==="WIN"?C.win:C.lose
                 :i===currentGame-1?C.primary:C.border}`,
@@ -402,7 +403,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             style={{background:"transparent",border:`2px solid ${opt.color}`,
               borderRadius:16,padding:"24px 40px",cursor:"pointer",
               display:"flex",flexDirection:"column",alignItems:"center",gap:8}}
-            onMouseEnter={e=>e.currentTarget.style.background=opt.color+"18"}
+            onMouseEnter={e=>e.currentTarget.style.background=alpha(opt.color,"18")}
             onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
             <span style={{fontSize:40}}>{opt.emoji}</span>
             <span style={{fontWeight:900,fontSize:16,color:opt.color}}>{opt.label}</span>
@@ -424,8 +425,8 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
             <div key={i} style={{width:24,height:24,borderRadius:"50%",display:"flex",
               alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:800,
               background:i<completedGames.length
-                ?completedGames[i].result==="WIN"?C.win+"30":C.lose+"30"
-                :i===currentGame-1?C.primary+"30":"transparent",
+                ?completedGames[i].result==="WIN"?alpha(C.win,"30"):alpha(C.lose,"30")
+                :i===currentGame-1?alpha(C.primary,"30"):"transparent",
               border:`2px solid ${i<completedGames.length
                 ?completedGames[i].result==="WIN"?C.win:C.lose
                 :i===currentGame-1?C.primary:C.border}`,
@@ -437,18 +438,18 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
           ))}
         </div>
         <span style={{fontSize:11,padding:"2px 10px",borderRadius:99,fontWeight:700,
-          background:ourSide==="blue"?C.blue+"20":C.red+"20",
+          background:ourSide==="blue"?alpha(C.blue,"20"):alpha(C.red,"20"),
           color:ourSide==="blue"?C.blue:C.red}}>
           {ourSide==="blue"?"🔵 Blue":"🔴 Red"} Side
         </span>
         <div style={{marginLeft:"auto",display:"flex",gap:8}}>
           <button onClick={()=>{if(window.confirm("จบ session นี้เลยไหม?"))onFinishSession(completedGames);}}
-            style={{background:"transparent",border:`1px solid ${C.win}60`,color:C.win,
+            style={{background:"transparent",border:`1px solid ${alpha(C.win,"60")}`,color:C.win,
               borderRadius:8,padding:"4px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>
             ✅ Finish
           </button>
           <button onClick={()=>{if(window.confirm("ยกเลิก session นี้?"))dispatch({type:"RESET"});}}
-            style={{background:"transparent",border:`1px solid ${C.lose}40`,color:C.lose,
+            style={{background:"transparent",border:`1px solid ${alpha(C.lose,"40")}`,color:C.lose,
               borderRadius:8,padding:"4px 12px",cursor:"pointer",fontSize:12}}>
             ✕ ยกเลิก
           </button>
@@ -458,37 +459,38 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
       {/* board */}
       <div style={{border:`2px solid ${C.border}`,borderRadius:14,overflow:"hidden",marginBottom:8,
         flex:1,display:"flex",flexDirection:"column",minHeight:0}}>
-        <div style={{background:"#0d0b1e",padding:"8px 16px",display:"flex",alignItems:"center",
+        <div style={{background:"var(--deep)",padding:"8px 16px",display:"flex",alignItems:"center",
           gap:10,borderBottom:`1px solid ${C.border}`,flexWrap:"wrap"}}>
           <span style={{fontWeight:900,color:C.primaryLight,fontSize:14}}>{boType} — Game {currentGame}</span>
           <div style={{padding:"3px 12px",borderRadius:99,fontWeight:700,fontSize:11,
-            background:phaseColor+"22",color:phaseColor,border:`1px solid ${phaseColor}50`}}>
+            background:alpha(phaseColor,"22"),color:phaseColor,border:`1px solid ${alpha(phaseColor,"50")}`}}>
             {phaseLabel}
           </div>
           <span style={{fontSize:10,padding:"2px 10px",borderRadius:99,fontWeight:700,
-            background:ourSide==="blue"?C.blue+"20":C.red+"20",
+            background:ourSide==="blue"?alpha(C.blue,"20"):alpha(C.red,"20"),
             color:ourSide==="blue"?C.blue:C.red}}>
             {ourSide==="blue"?"🔵 Blue":"🔴 Red"}
           </span>
           {globalLockedOur.size>0&&(
-            <div style={{fontSize:10,color:C.win,background:C.win+"15",padding:"2px 10px",
-              borderRadius:99,border:`1px solid ${C.win}30`}}>
+            <div style={{fontSize:10,color:C.win,background:alpha(C.win,"15"),padding:"2px 10px",
+              borderRadius:99,border:`1px solid ${alpha(C.win,"30")}`}}>
               🛡️ {[...globalLockedOur].join(", ")}
             </div>
           )}
           {globalLockedEnemy.size>0&&(
-            <div style={{fontSize:10,color:C.lose,background:C.lose+"15",padding:"2px 10px",
-              borderRadius:99,border:`1px solid ${C.lose}30`}}>
+            <div style={{fontSize:10,color:C.lose,background:alpha(C.lose,"15"),padding:"2px 10px",
+              borderRadius:99,border:`1px solid ${alpha(C.lose,"30")}`}}>
               ⚔️ {[...globalLockedEnemy].join(", ")}
             </div>
           )}
           <div style={{flex:1}}/>
           <button onClick={()=>dispatch({type:"UNDO"})} disabled={step===0}
             style={{background:C.bgCard,border:`1px solid ${C.border}`,
-              color:step===0?"#3a3a5c":C.textMuted,borderRadius:7,padding:"4px 12px",
+              color:step===0?"var(--strong)":C.textMuted,borderRadius:7,padding:"4px 12px",
               cursor:step===0?"not-allowed":"pointer",fontSize:11,fontWeight:700}}>
             ↩ Undo
           </button>
+          <ShareDraftButton draft={{ title:`${boType} vs ${rivalName} — Game ${currentGame}`, blueBans, redBans, bluePicks, redPicks }}/>
         </div>
 
         <div style={{display:"flex",flex:1,minHeight:420}}>
@@ -536,8 +538,8 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
               if (!suggestions.length) return null;
 
               return (
-                <div style={{marginBottom:8,background:"#0d0b1e",borderRadius:10,
-                  padding:"8px 12px",border:`1px solid ${C.primary}40`}}>
+                <div style={{marginBottom:8,background:"var(--deep)",borderRadius:10,
+                  padding:"8px 12px",border:`1px solid ${alpha(C.primary,"40")}`}}>
                   <div style={{fontSize:10,fontWeight:800,color:C.primaryLight,marginBottom:6}}>
                     💡 แนะนำ Pick — vs {enemyPicksSoFar.join(", ")}
                   </div>
@@ -549,7 +551,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
                           if(h&&!usedThisGame.has(s.name))selectHero(h);
                         }}
                         style={{display:"flex",alignItems:"center",gap:5,
-                          background:!isLowSample(s.total)&&s.wr>=60?C.win+"20":s.wr>=50?C.primary+"20":C.border+"40",
+                          background:!isLowSample(s.total)&&s.wr>=60?alpha(C.win,"20"):s.wr>=50?alpha(C.primary,"20"):alpha(C.border,"40"),
                           border:`1px solid ${!isLowSample(s.total)&&s.wr>=60?C.win:s.wr>=50?C.primary:C.border}`,
                           borderRadius:8,padding:"4px 8px",cursor:"pointer"}}>
                         <HeroChip name={s.name} size={20} fontSize={11} bold={true}/>
@@ -571,7 +573,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
                 placeholder="🔍 Hero..."
                 style={{...iStyle,width:140,padding:"5px 10px",fontSize:12}}/>
               {/* ── flat vs grouped-by-role view mode ── */}
-              <div style={{display:"flex",gap:2,background:"#14112a",borderRadius:99,padding:2,border:`1px solid ${C.border}`}}>
+              <div style={{display:"flex",gap:2,background:"var(--panel)",borderRadius:99,padding:2,border:`1px solid ${C.border}`}}>
                 {[{id:"flat",label:"📋 ปกติ"},{id:"grouped",label:"🗂️ แยกตำแหน่ง"}].map(m=>(
                   <button key={m.id} onClick={()=>dispatch({type:"SET_HERO_VIEW_MODE",payload:m.id})}
                     style={{background:heroViewMode===m.id?C.primary:"transparent",
@@ -583,7 +585,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
               </div>
               {heroViewMode==="flat" && ROLES_FILTER.map(r=>(
                 <button key={r} onClick={()=>dispatch({type:"SET_ROLE_FILTER",payload:r})} style={{
-                  background:roleFilter===r?(ROLE_COLOR[r]||C.primary):"#14112a",
+                  background:roleFilter===r?(ROLE_COLOR[r]||C.primary):"var(--panel)",
                   border:`1px solid ${roleFilter===r?(ROLE_COLOR[r]||C.primary):C.border}`,
                   color:roleFilter===r?"#fff":C.textMuted,
                   borderRadius:99,padding:"3px 9px",fontSize:10,cursor:"pointer",fontWeight:700}}>{r}</button>
@@ -601,11 +603,11 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
                 const isBanned = [...blueBans,...redBans].some(h=>h?.name===hero.name);
                 const glBadgeColor = cur?.action==="pick"?(cur.team===ourSide?C.win:C.lose):C.primary;
                 return (
-                  <div key={hero.name}
+                  <div key={hero.name} className="hero-tile" aria-disabled={disabled}
                     onClick={()=>selectHero(hero)}
                     title={usedHere?"ใช้แล้ว":glLocked?"Global Lock":""}
                     style={{opacity:disabled?0.2:1,cursor:disabled?"not-allowed":"pointer",
-                      transition:"transform .1s",position:"relative"}}
+                      transition:"transform .1s, scale .1s",position:"relative"}}
                     onMouseEnter={e=>{if(!disabled)e.currentTarget.style.transform="scale(1.08)";}}
                     onMouseLeave={e=>{e.currentTarget.style.transform="scale(1)";}}>
                     <HeroCard hero={hero} size={66} banned={isBanned}/>
@@ -676,7 +678,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
         </div>
 
         {/* meta bar */}
-        <div style={{background:"#0d0b1e",borderTop:`1px solid ${C.border}`,padding:"10px 16px",
+        <div style={{background:"var(--deep)",borderTop:`1px solid ${C.border}`,padding:"10px 16px",
           display:"flex",gap:10,alignItems:"flex-end",flexWrap:"wrap"}}>
           {[
             {label:"ผล",key:"result",type:"select",opts:["WIN","LOSE"],w:88},
@@ -724,7 +726,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
               style={{...iStyle,padding:"5px 10px",fontSize:12}}/>
           </div>
           <button onClick={handleGameDone}
-            style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+            style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
               color:"#fff",border:"none",borderRadius:8,padding:"8px 22px",
               cursor:"pointer",fontWeight:800,fontSize:13,whiteSpace:"nowrap"}}>
             ✅ บันทึก Game {currentGame}
@@ -750,12 +752,12 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
   return (
     <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",
       minHeight:"calc(100vh - 60px)",gap:16,background:C.bgBase}}>
-      <div style={{fontSize:52}}>{ourWins>completedGames.length/2?"🏆":"😔"}</div>
+      <div className="pop-in" style={{fontSize:52}}>{ourWins>completedGames.length/2?"🏆":"😔"}</div>
       <h2 style={{margin:0,fontSize:22,fontWeight:800}}>{boType} เสร็จสิ้น: vs {rivalName}</h2>
       <div style={{display:"flex",gap:8,flexWrap:"wrap",justifyContent:"center"}}>
         {completedGames.map((g,i)=>(
           <span key={i} style={{padding:"5px 16px",borderRadius:99,fontWeight:800,
-            background:g.result==="WIN"?C.win+"20":C.lose+"20",
+            background:g.result==="WIN"?alpha(C.win,"20"):alpha(C.lose,"20"),
             color:g.result==="WIN"?C.win:C.lose}}>
             G{i+1} {g.result}
           </span>
@@ -763,7 +765,7 @@ export function DraftPageR({ draft, dispatch, roster, rivals, enemyRosters, onFi
       </div>
       <p style={{color:C.textMuted,fontSize:13,margin:0}}>บันทึกลง Match Log เรียบร้อย!</p>
       <button onClick={()=>dispatch({type:"RESET"})}
-        style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+        style={{background:`linear-gradient(135deg,${C.primary},var(--primary-end))`,
           color:"#fff",border:"none",borderRadius:10,padding:"12px 32px",
           fontWeight:800,fontSize:15,cursor:"pointer",marginTop:8}}>
         ⚔️ เริ่ม Session ใหม่
@@ -785,11 +787,11 @@ function TeamPanelR({ side, isOurTeam, bans, picks, cur, roster, enemyRoster=[],
   const usedHeroObjs = usedHeroNames.map(n=>HERO_DATA.find(h=>h.name===n)).filter(Boolean);
 
   return (
-    <div style={{width:190,background:"#0e0b1e",
+    <div style={{width:190,background:"var(--deep)",
       borderRight:side==="blue"?`1px solid ${C.border}`:"none",
       borderLeft: side==="red" ?`1px solid ${C.border}`:"none",
       padding:"12px 10px",display:"flex",flexDirection:"column",gap:10,
-      boxShadow:isActive?`inset 0 0 0 2px ${color}50`:"none",
+      boxShadow:isActive?`inset 0 0 0 2px ${alpha(color,"50")}`:"none",
       transition:"box-shadow .2s",overflowY:"auto"}}>
       <div style={{textAlign:"center"}}>
         <div style={{display:"inline-flex",alignItems:"center",gap:6}}>
@@ -800,13 +802,13 @@ function TeamPanelR({ side, isOurTeam, bans, picks, cur, roster, enemyRoster=[],
         </div>
         <div style={{marginTop:4}}>
           <span style={{fontSize:10,fontWeight:800,padding:"2px 10px",borderRadius:99,
-            background:isOurTeam?C.win+"25":C.lose+"20",color:isOurTeam?C.win:C.lose,
-            border:`1px solid ${isOurTeam?C.win+"60":C.lose+"50"}`}}>
+            background:isOurTeam?alpha(C.win,"25"):alpha(C.lose,"20"),color:isOurTeam?C.win:C.lose,
+            border:`1px solid ${isOurTeam?alpha(C.win,"60"):alpha(C.lose,"50")}`}}>
             {isOurTeam?"🛡️ ทีมเรา":"⚔️ คู่แข่ง"}
           </span>
         </div>
         {isActive&&(
-          <div style={{fontSize:10,color,background:color+"20",borderRadius:99,
+          <div style={{fontSize:10,color,background:alpha(color,"20"),borderRadius:99,
             padding:"2px 8px",marginTop:4,fontWeight:700,display:"inline-block"}}>
             {isBanPhase?"🚫 กำลัง BAN":"⚔️ กำลัง PICK"}
           </div>
@@ -834,10 +836,10 @@ function TeamPanelR({ side, isOurTeam, bans, picks, cur, roster, enemyRoster=[],
               <div key={i} style={{borderRadius:8,overflow:"hidden",
                 border:isCur?`2px solid ${C.ban}`:`2px solid ${C.border}`,
                 background:C.bgPanel,height:60,display:"flex",alignItems:"center",justifyContent:"center",
-                boxShadow:isCur?`0 0 10px ${C.ban}70`:"none"}}>
+                boxShadow:isCur?`0 0 10px ${alpha(C.ban,"70")}`:"none"}}>
                 {hero
-                  ?<HeroCard hero={hero} size={56} banned showName={false}/>
-                  :<span style={{fontSize:isCur?18:14,color:isCur?C.ban:"#2a1f4e"}}>{isCur?"🚫":"○"}</span>}
+                  ?<div key={hero.name} className="ban-in"><HeroCard hero={hero} size={56} banned showName={false}/></div>
+                  :<span style={{fontSize:isCur?18:14,color:isCur?C.ban:"var(--strong)"}}>{isCur?"🚫":"○"}</span>}
               </div>
             );
           })}
@@ -852,12 +854,12 @@ function TeamPanelR({ side, isOurTeam, bans, picks, cur, roster, enemyRoster=[],
             const availableRoster = isOurTeam ? roster : enemyRoster;
             return (
               <div key={i} style={{display:"flex",alignItems:"center",gap:6,
-                background:isCur?color+"12":C.bgPanel,borderRadius:10,padding:"4px 7px",
+                background:isCur?alpha(color,"12"):C.bgPanel,borderRadius:10,padding:"4px 7px",
                 border:isCur?`2px solid ${color}`:`2px solid ${C.border}`,
-                boxShadow:isCur?`0 0 10px ${color}50`:"none",
+                boxShadow:isCur?`0 0 10px ${alpha(color,"50")}`:"none",
                 minHeight:55,transition:"all .2s"}}>
                 {slot.hero ? (
-                  <div style={{display:"flex",flexDirection:"column",gap:3,width:"100%"}}>
+                  <div key={slot.hero.name} className="pick-in" style={{display:"flex",flexDirection:"column",gap:3,width:"100%"}}>
                     <div style={{display:"flex",gap:6,alignItems:"center"}}>
                       <HeroCard hero={slot.hero} size={40} showName={false}/>
                       <div>
@@ -884,11 +886,11 @@ function TeamPanelR({ side, isOurTeam, bans, picks, cur, roster, enemyRoster=[],
                     <div style={{width:40,height:40,borderRadius:8,flexShrink:0,
                       border:`2px dashed ${isCur?color:C.border}`,
                       display:"flex",alignItems:"center",justifyContent:"center"}}>
-                      <span style={{fontSize:18,color:isCur?color:"#2a2550"}}>{isCur?"✛":"+"}</span>
+                      <span style={{fontSize:18,color:isCur?color:"var(--strong)"}}>{isCur?"✛":"+"}</span>
                     </div>
                     <div>
-                      <div style={{fontSize:11,color:isCur?color:"#3a3a5c",fontWeight:700}}>{slot.role}</div>
-                      <div style={{fontSize:10,color:"#2a2550"}}>{isCur?"เลือก Hero":"รอ Pick"}</div>
+                      <div style={{fontSize:11,color:isCur?color:"var(--strong)",fontWeight:700}}>{slot.role}</div>
+                      <div style={{fontSize:10,color:"var(--strong)"}}>{isCur?"เลือก Hero":"รอ Pick"}</div>
                     </div>
                   </div>
                 )}

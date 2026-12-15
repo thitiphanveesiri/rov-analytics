@@ -35,7 +35,7 @@ export const config = {
   // excluding /api entirely here — only the redundant, and in these three
   // cases actively confusing, middleware-level redirect goes away.
   matcher: [
-  "/((?!login|register|forgot-password|reset-password|api|_next/static|_next/image|favicon.ico|manifest.json|sw.js|icon-192.png|icon-512.png|apple-touch-icon.png).*)"
+  "/((?!login|register|forgot-password|reset-password|share|api|_next/static|_next/image|favicon.ico|manifest.json|sw.js|icon-192.png|icon-512.png|apple-touch-icon.png).*)"
 ],
 
 };

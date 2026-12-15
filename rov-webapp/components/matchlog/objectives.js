@@ -1,5 +1,5 @@
 "use client";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 
 
 // ═══════════════════════════════════════════
@@ -158,13 +158,13 @@ export function ObjectiveSummaryDisplay({ objSummary, ourLabel="เรา", enem
       </div>
       <div style={{display:"flex",gap:12,marginTop:14,flexWrap:"wrap"}}>
         {objSummary.ftWinRate!==null && (
-          <div style={{background:C.primary+"12",borderRadius:8,padding:"8px 14px",fontSize:12,
+          <div style={{background:alpha(C.primary,"12"),borderRadius:8,padding:"8px 14px",fontSize:12,
             color:C.primaryLight,borderLeft:`3px solid ${C.primary}`}}>
             💡 เกมที่ {ourLabel} ได้ First Tower ก่อน → ชนะ <b>{objSummary.ftWinRate}%</b>
           </div>
         )}
         {objSummary.gsEdgeWinRate!==null && (
-          <div style={{background:C.primary+"12",borderRadius:8,padding:"8px 14px",fontSize:12,
+          <div style={{background:alpha(C.primary,"12"),borderRadius:8,padding:"8px 14px",fontSize:12,
             color:C.primaryLight,borderLeft:`3px solid ${C.primary}`}}>
             💡 เกมที่ {ourLabel} คุม Godslayer ได้มากกว่า → ชนะ <b>{objSummary.gsEdgeWinRate}%</b>
           </div>
@@ -184,7 +184,7 @@ export function ObjectiveEditor({ objectives, onChange, teamALabel="🛡️ เ�
       <div style={{display:"flex",gap:5}}>
         {[{v:"our",l:teamALabel,c:C.win},{v:"enemy",l:teamBLabel,c:C.lose},{v:null,l:"—",c:C.textMuted}].map(o=>(
           <button key={String(o.v)} onClick={()=>set(field,o.v)}
-            style={{background:obj[field]===o.v?o.c+"30":"transparent",
+            style={{background:obj[field]===o.v?alpha(o.c,"30"):"transparent",
               border:`1px solid ${obj[field]===o.v?o.c:C.border}`,color:obj[field]===o.v?o.c:C.textMuted,
               borderRadius:7,padding:"4px 10px",cursor:"pointer",fontSize:11,fontWeight:700}}>
             {o.l}
@@ -199,13 +199,13 @@ export function ObjectiveEditor({ objectives, onChange, teamALabel="🛡️ เ�
       <div style={{fontSize:10,color:C.textMuted,marginBottom:4}}>{label}</div>
       <input type="number" min="0" value={obj[field]}
         onChange={e=>set(field, Math.max(0, Number(e.target.value)||0))}
-        style={{width:60,background:"#0a0816",border:`1px solid ${C.border}`,color:col,
+        style={{width:60,background:"var(--deep)",border:`1px solid ${C.border}`,color:col,
           borderRadius:6,padding:"5px 8px",fontSize:13,fontWeight:700,textAlign:"center",outline:"none"}}/>
     </div>
   );
 
   return (
-    <div style={{background:"#080614",borderRadius:10,padding:"12px 14px",marginTop:8}}>
+    <div style={{background:"var(--deep)",borderRadius:10,padding:"12px 14px",marginTop:8}}>
       <div style={{fontSize:11,fontWeight:800,color:C.primaryLight,marginBottom:12}}>
         🐉 Objective Control
       </div>
