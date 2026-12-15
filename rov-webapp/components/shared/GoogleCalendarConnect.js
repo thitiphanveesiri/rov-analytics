@@ -7,7 +7,7 @@
 // see lib/googleCalendar.js + the sync call in app/api/data PUT).
 
 import { useState, useEffect } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 
 export function GoogleCalendarConnect() {
   const [status, setStatus] = useState(null); // null = loading, {connected, googleEmail}
@@ -35,8 +35,8 @@ export function GoogleCalendarConnect() {
 
   return (
     <div style={{
-      background: status.connected ? C.win+"12" : C.bgPanel,
-      border: `1px solid ${status.connected ? C.win+"40" : C.border}`,
+      background: status.connected ? alpha(C.win,"12") : C.bgPanel,
+      border: `1px solid ${status.connected ? alpha(C.win,"40") : C.border}`,
       borderRadius: 12, padding: "12px 16px", marginBottom: 16,
       display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap",
     }}>
@@ -55,7 +55,7 @@ export function GoogleCalendarConnect() {
       </div>
       {status.connected ? (
         <button onClick={disconnect} disabled={disconnecting}
-          style={{background:"transparent",border:`1px solid ${C.lose}40`,color:C.lose,
+          style={{background:"transparent",border:`1px solid ${alpha(C.lose,"40")}`,color:C.lose,
             borderRadius:8,padding:"7px 14px",cursor:"pointer",fontSize:12,fontWeight:700,
             opacity:disconnecting?0.5:1}}>
           {disconnecting ? "กำลังยกเลิก..." : "ยกเลิกการเชื่อมต่อ"}

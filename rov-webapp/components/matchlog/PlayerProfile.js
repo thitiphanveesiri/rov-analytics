@@ -1,6 +1,6 @@
 "use client";
 import { matchTime } from "@/lib/matchTime";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { LogoImg } from "@/components/shared/TeamLogo";
 import { PlayerAvatar } from "@/components/shared/PlayerMedia";
@@ -133,8 +133,8 @@ export function PlayerProfile({ player, isEnemy, allGames, onBack, photoUrl, tea
           <div style={{display:"flex",alignItems:"center",gap:8}}>
             <h2 style={{margin:0,fontSize:26,fontWeight:900}}>{player}</h2>
             <span style={{fontSize:11,padding:"2px 10px",borderRadius:99,fontWeight:700,
-              background:effectiveIsEnemy?C.lose+"20":C.win+"20",color:effectiveIsEnemy?C.lose:C.win,
-              border:`1px solid ${effectiveIsEnemy?C.lose+"50":C.win+"50"}`}}>
+              background:effectiveIsEnemy?alpha(C.lose,"20"):alpha(C.win,"20"),color:effectiveIsEnemy?C.lose:C.win,
+              border:`1px solid ${effectiveIsEnemy?alpha(C.lose,"50"):alpha(C.win,"50")}`}}>
               {effectiveIsEnemy?"⚔️ คู่แข่ง":"🛡️ ทีมเรา"}
             </span>
           </div>
@@ -158,7 +158,7 @@ export function PlayerProfile({ player, isEnemy, allGames, onBack, photoUrl, tea
           <div style={{display:"flex",flexDirection:"column",gap:8}}>
             <button onClick={()=>setSelectedPeriodIdx("all")}
               style={{display:"flex",alignItems:"center",gap:12,padding:"10px 12px",borderRadius:10,
-                background: selectedPeriodIdx==="all" ? C.primary+"20" : C.bgBase,
+                background: selectedPeriodIdx==="all" ? alpha(C.primary,"20") : C.bgBase,
                 // ใช้ border แยกทีละด้านแทน shorthand "border" + "borderLeft" ผสมกัน — React เตือนว่าผสม
                 // shorthand/longhand แบบนี้แล้ว re-render ตอนค่าเปลี่ยน (ตอนกดเลือก/ไม่เลือก) อาจ sync กับ DOM
                 // ไม่ตรงกัน เขียนแยกทุกด้านชัดเจนตัดปัญหานี้ทิ้งไปเลย
@@ -179,17 +179,17 @@ export function PlayerProfile({ player, isEnemy, allGames, onBack, photoUrl, tea
               return (
                 <button key={`${b.team}-${b.from}-${i}`} onClick={()=>setSelectedPeriodIdx(i)}
                   style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap",
-                    padding:"10px 12px",borderRadius:10,background:selected?col+"18":C.bgBase,
-                    borderTop:`1px solid ${selected?col:(b.to===null?col+"60":C.border)}`,
-                    borderRight:`1px solid ${selected?col:(b.to===null?col+"60":C.border)}`,
-                    borderBottom:`1px solid ${selected?col:(b.to===null?col+"60":C.border)}`,
+                    padding:"10px 12px",borderRadius:10,background:selected?alpha(col,"18"):C.bgBase,
+                    borderTop:`1px solid ${selected?col:(b.to===null?alpha(col,"60"):C.border)}`,
+                    borderRight:`1px solid ${selected?col:(b.to===null?alpha(col,"60"):C.border)}`,
+                    borderBottom:`1px solid ${selected?col:(b.to===null?alpha(col,"60"):C.border)}`,
                     borderLeft:`4px solid ${col}`,
                     cursor:"pointer",textAlign:"left",font:"inherit",color:"inherit",width:"100%"}}>
                   <LogoImg url={isOur?ourTeamLogo:rivalLogos?.[b.team]} name={label} size={30}/>
                   <div style={{flex:1,minWidth:140}}>
                     <div style={{fontWeight:800,fontSize:13,color:col}}>
                       {isOur?"🛡️":"⚔️"} {label}
-                      {b.to===null && <span style={{marginLeft:8,fontSize:9,fontWeight:800,padding:"1px 8px",borderRadius:99,background:col+"25"}}>ปัจจุบัน</span>}
+                      {b.to===null && <span style={{marginLeft:8,fontSize:9,fontWeight:800,padding:"1px 8px",borderRadius:99,background:alpha(col,"25")}}>ปัจจุบัน</span>}
                     </div>
                     <div style={{fontSize:10,color:C.textMuted,marginTop:2}}>{range}</div>
                   </div>
@@ -241,17 +241,17 @@ export function PlayerProfile({ player, isEnemy, allGames, onBack, photoUrl, tea
 
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(70px,1fr))",gap:10,marginBottom:16}}>
         {[
-          {label:"Avg K",      val:avgK,                                col:"#00cec9"},
+          {label:"Avg K",      val:avgK,                                col:"var(--win)"},
           {label:"Avg D",      val:avgD,                                col:C.lose},
-          {label:"Avg A",      val:avgA,                                col:"#a29bfe"},
-          {label:"KDA",        val:avgKDAval,                           col:"#fdcb6e"},
+          {label:"Avg A",      val:avgA,                                col:"var(--accent)"},
+          {label:"KDA",        val:avgKDAval,                           col:"var(--gold)"},
           {label:"Avg Dmg",    val:avgDmg?avgDmg.toLocaleString():"-",  col:"#e17055"},
-          {label:"Avg DmgTkn", val:avgDtk?avgDtk.toLocaleString():"-",  col:"#fd79a8"},
-          {label:"Gold/Min",   val:goldPerMin?goldPerMin.toLocaleString():"-", col:"#feca57"},
+          {label:"Avg DmgTkn", val:avgDtk?avgDtk.toLocaleString():"-",  col:"var(--lose)"},
+          {label:"Gold/Min",   val:goldPerMin?goldPerMin.toLocaleString():"-", col:"var(--gold)"},
         ].map(c=>(
           <div key={c.label} style={{...SC.card,textAlign:"center",padding:"10px 8px"}}>
             <div style={{fontSize:9,color:C.textMuted,marginBottom:3}}>{c.label}</div>
-            <div style={{fontSize:16,fontWeight:800,color:statG>0?c.col:C.textMuted+"60"}}>{c.val}</div>
+            <div style={{fontSize:16,fontWeight:800,color:statG>0?c.col:alpha(C.textMuted,"60")}}>{c.val}</div>
           </div>
         ))}
       </div>
@@ -288,7 +288,7 @@ export function PlayerProfile({ player, isEnemy, allGames, onBack, photoUrl, tea
           :<div style={{display:"flex",gap:4,alignItems:"flex-end",height:100}}>
             {chartData.map((d,i)=>(
               <div key={i} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:3}}>
-                {d.kda&&<div style={{fontSize:8,color:"#fdcb6e",fontWeight:700,marginBottom:1}}>{d.kda}</div>}
+                {d.kda&&<div style={{fontSize:8,color:"var(--gold)",fontWeight:700,marginBottom:1}}>{d.kda}</div>}
                 <div style={{width:"100%",flex:1,borderRadius:"6px 6px 0 0",minHeight:40,
                   background:d.win
                     ?`linear-gradient(180deg,${accentCol},#00b894)`
@@ -327,19 +327,19 @@ export function PlayerProfile({ player, isEnemy, allGames, onBack, photoUrl, tea
                     <td style={{padding:"8px 8px",textAlign:"center",color:C.primaryLight,fontWeight:700}}>{s.picks}</td>
                     <td style={{padding:"8px 8px",textAlign:"center"}}>
                       <span style={{display:"inline-block",padding:"2px 8px",borderRadius:6,fontWeight:700,fontSize:11,
-                        background:s.wr>=50?accentCol+"20":C.lose+"20",color:s.wr>=50?accentCol:C.lose}}>{s.wr}%</span>
+                        background:s.wr>=50?alpha(accentCol,"20"):alpha(C.lose,"20"),color:s.wr>=50?accentCol:C.lose}}>{s.wr}%</span>
                     </td>
-                    <td style={{padding:"8px 8px",textAlign:"center",color:"#00cec9",fontWeight:700}}>{s.avgK}</td>
+                    <td style={{padding:"8px 8px",textAlign:"center",color:"var(--win)",fontWeight:700}}>{s.avgK}</td>
                     <td style={{padding:"8px 8px",textAlign:"center",color:C.lose,fontWeight:700}}>{s.avgD}</td>
-                    <td style={{padding:"8px 8px",textAlign:"center",color:"#a29bfe",fontWeight:700}}>{s.avgA}</td>
-                    <td style={{padding:"8px 8px",textAlign:"center",color:"#fdcb6e",fontWeight:700}}>{s.kda}</td>
+                    <td style={{padding:"8px 8px",textAlign:"center",color:"var(--accent)",fontWeight:700}}>{s.avgA}</td>
+                    <td style={{padding:"8px 8px",textAlign:"center",color:"var(--gold)",fontWeight:700}}>{s.kda}</td>
                     <td style={{padding:"8px 8px",textAlign:"center",color:C.textMuted,fontSize:12}}>
                       {s.avgDmg?s.avgDmg.toLocaleString():"-"}
                     </td>
-                    <td style={{padding:"8px 8px",textAlign:"center",color:"#fd79a8",fontSize:12}}>
+                    <td style={{padding:"8px 8px",textAlign:"center",color:"var(--lose)",fontSize:12}}>
                       {s.avgDtk?s.avgDtk.toLocaleString():"-"}
                     </td>
-                    <td style={{padding:"8px 8px",textAlign:"center",color:"#feca57",fontSize:12}}>
+                    <td style={{padding:"8px 8px",textAlign:"center",color:"var(--gold)",fontSize:12}}>
                       {s.goldPerMin?s.goldPerMin.toLocaleString():"-"}
                     </td>
                   </tr>

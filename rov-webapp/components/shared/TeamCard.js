@@ -14,7 +14,7 @@
 // exactly like the original Rival page did with `cropRivalLogo` state.
 
 import { useState } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 
 export function TeamCard({
   name,
@@ -54,7 +54,7 @@ export function TeamCard({
       style={{borderRadius:16,overflow:"hidden",
         border: dragOver ? `2px solid ${C.win}` : (highlighted ? `2px dashed ${accentColor}` : `1px solid ${C.border}`),
         transform:(hovered||dragOver)?"translateY(-3px)":"none",
-        boxShadow: dragOver ? `0 0 0 4px ${C.win}30, 0 8px 28px ${C.win}40` : (hovered?`0 8px 28px ${accentColor}30`:"none"),
+        boxShadow: dragOver ? `0 0 0 4px ${alpha(C.win,"30")}, 0 8px 28px ${alpha(C.win,"40")}` : (hovered?`0 8px 28px ${alpha(accentColor,"30")}`:"none"),
         transition:"transform 0.15s, box-shadow 0.15s"}}
       onMouseEnter={()=>setHovered(true)}
       onMouseLeave={()=>setHovered(false)}
@@ -79,7 +79,7 @@ export function TeamCard({
               style={{width:"100%",height:"100%",objectFit:"cover",
                 display:"block",filter:"brightness(0.75)"}}/>
           : <div style={{width:"100%",height:"100%",
-              background:`linear-gradient(135deg,${accentColor}60,${C.primaryLight}30)`,
+              background:`linear-gradient(135deg,${alpha(accentColor,"60")},${alpha(C.primaryLight,"30")})`,
               display:"flex",alignItems:"center",justifyContent:"center"}}>
               <span style={{fontSize:56,fontWeight:900,color:"rgba(255,255,255,0.25)",
                 letterSpacing:-2}}>
@@ -116,7 +116,7 @@ export function TeamCard({
         {/* Win rate badge มุมขวาบน — ซ่อนถ้าไม่ส่ง winRatePct มา */}
         {winRatePct !== null && (
           <div style={{position:"absolute",top:10,right:10,
-            background:gameCount===0?"rgba(0,0,0,0.5)":winRatePct>=50?"rgba(0,184,148,0.85)":"rgba(253,121,168,0.85)",
+            background:gameCount===0?"rgba(0,0,0,0.5)":winRatePct>=50?"rgba(0,184,148,0.85)":"rgba(232,105,122,0.85)",
             color:"#fff",borderRadius:99,
             padding:"3px 10px",fontSize:11,fontWeight:900,
             backdropFilter:"blur(4px)"}}>
@@ -132,8 +132,8 @@ export function TeamCard({
           {isCoach && onPickLogoFile && (
             <div onClick={e=>e.stopPropagation()}>
               <label style={{display:"flex",alignItems:"center",gap:6,
-                cursor:"pointer",background:C.primary+"15",
-                border:`1px solid ${C.primary}30`,borderRadius:7,
+                cursor:"pointer",background:alpha(C.primary,"15"),
+                border:`1px solid ${alpha(C.primary,"30")}`,borderRadius:7,
                 padding:"5px 10px",fontSize:10,fontWeight:700,color:C.primaryLight}}>
                 📸 {logoUrl?"เปลี่ยนโลโก้":"อัพโหลดโลโก้"}
                 <input type="file" accept="image/*"
@@ -155,7 +155,7 @@ export function TeamCard({
                   onDelete();
               }}
               style={{width:"100%",background:"transparent",
-                border:`1px solid ${C.lose}25`,color:C.lose,
+                border:`1px solid ${alpha(C.lose,"25")}`,color:C.lose,
                 borderRadius:7,padding:"4px 0",cursor:"pointer",
                 fontSize:10,fontWeight:700,opacity:0.55}}>
               {deleteLabel}

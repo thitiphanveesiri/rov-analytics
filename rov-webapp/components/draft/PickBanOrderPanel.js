@@ -1,5 +1,5 @@
 "use client";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { ROLES_PICK } from "@/lib/heroes";
 import { useState } from "react";
@@ -57,7 +57,7 @@ export function PickBanOrderPanel({ games, getBans, getPicks, getWon, title }) {
       <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:12}}>
         {PICK_BAN_FILTERS.map(f=>(
           <button key={f.id} onClick={()=>setFilter(filter===f.id?null:f.id)}
-            style={{background:filter===f.id?(f.type==="ban"?C.ban:C.lose)+"30":"transparent",
+            style={{background:filter===f.id?alpha((f.type==="ban"?C.ban:C.lose),"30"):"transparent",
               border:`1px solid ${filter===f.id?(f.type==="ban"?C.ban:C.lose):C.border}`,
               color:filter===f.id?(f.type==="ban"?C.ban:C.lose):C.textMuted,
               borderRadius:99,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700,whiteSpace:"nowrap"}}>
@@ -83,7 +83,7 @@ export function PickBanOrderPanel({ games, getBans, getPicks, getWon, title }) {
               <div style={{display:"flex",alignItems:"center",gap:10}}>
                 <span style={{fontSize:10,color:C.textMuted}}>{r.count} ครั้ง</span>
                 <span style={{fontSize:11,fontWeight:700,padding:"1px 8px",borderRadius:5,
-                  background:r.wr>=50?C.lose+"20":C.win+"20",color:r.wr>=50?C.lose:C.win}}>
+                  background:r.wr>=50?alpha(C.lose,"20"):alpha(C.win,"20"),color:r.wr>=50?C.lose:C.win}}>
                   ชนะ {r.wr}%
                 </span>
               </div>

@@ -13,7 +13,7 @@
 // still shows normally.
 
 import { useState, useEffect, useMemo } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 
 const DISMISSED_KEY = "rov_dismissed_reminders";
 const NOTIFIED_KEY  = "rov_notified_reminders"; // separate from dismissed — tracks which ids already fired a browser Notification
@@ -100,8 +100,8 @@ export function ScheduleReminder({ schedules }) {
     <div style={{padding:"10px 16px",display:"flex",flexDirection:"column",gap:6}}>
       {upcoming.map(s => (
         <div key={s.id} style={{
-          background: s.msUntil <= 2*60*60*1000 ? C.lose+"18" : C.primary+"18",
-          border: `1px solid ${s.msUntil <= 2*60*60*1000 ? C.lose : C.primary}40`,
+          background: s.msUntil <= 2*60*60*1000 ? alpha(C.lose,"18") : alpha(C.primary,"18"),
+          border: `1px solid ${alpha(s.msUntil <= 2*60*60*1000 ? C.lose : C.primary,"40")}`,
           borderRadius:10, padding:"10px 14px",
           display:"flex", alignItems:"center", justifyContent:"space-between", gap:12,
         }}>

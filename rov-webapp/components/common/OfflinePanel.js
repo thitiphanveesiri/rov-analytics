@@ -17,7 +17,7 @@ function Row({ ok, label, hint }) {
     <div style={{display:"flex",gap:8,alignItems:"flex-start",fontSize:12,margin:"4px 0"}}>
       <span style={{flexShrink:0}}>{ok === true ? "✅" : ok === false ? "⚠️" : "•"}</span>
       <div><span style={{color:C.textMain}}>{label}</span>
-        {hint && <div style={{color:ok === false ? "#fdcb6e" : C.textMuted,fontSize:11}}>{hint}</div>}</div>
+        {hint && <div style={{color:ok === false ? "var(--gold)" : C.textMuted,fontSize:11}}>{hint}</div>}</div>
     </div>
   );
 }

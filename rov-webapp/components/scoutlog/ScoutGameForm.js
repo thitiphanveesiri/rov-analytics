@@ -1,5 +1,5 @@
 "use client";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 import { HERO_DATA, ROLES_FILTER, ROLES_PICK, ROLE_COLOR } from "@/lib/heroes";
 import { HeroCard, HeroChip } from "@/components/shared/HeroChip";
 import { normalizeDuration } from "@/lib/duration";
@@ -113,7 +113,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
   const rosterB = enemyRosters[teamB]||[];
 
   const renderPickColumn = (label, teamKey, picks, setpicks, roster, accentCol) => (
-    <div style={{flex:1,background:"#0e0b1e",borderRadius:12,padding:"12px 10px"}}>
+    <div style={{flex:1,background:"var(--deep)",borderRadius:12,padding:"12px 10px"}}>
       <div style={{textAlign:"center",marginBottom:10}}>
         <span style={{fontWeight:900,fontSize:14,color:accentCol}}>{label}</span>
       </div>
@@ -123,9 +123,9 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
           return (
             <div key={idx} onClick={()=>setActiveSlot({team:teamKey,idx})}
               style={{display:"flex",alignItems:"center",gap:6,padding:"6px 8px",borderRadius:10,
-                background:isActive?accentCol+"15":C.bgPanel,cursor:"pointer",
+                background:isActive?alpha(accentCol,"15"):C.bgPanel,cursor:"pointer",
                 border:`2px solid ${isActive?accentCol:C.border}`,
-                boxShadow:isActive?`0 0 10px ${accentCol}40`:"none",
+                boxShadow:isActive?`0 0 10px ${alpha(accentCol,"40")}`:"none",
                 transition:"all .15s",minHeight:52}}>
               {slot.hero ? (
                 <>
@@ -137,7 +137,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
                     {roster.length>0&&(
                       <select value={slot.player||""} onClick={e=>e.stopPropagation()}
                         onChange={e=>{const p=[...picks];p[idx]={...p[idx],player:e.target.value};setpicks(p);}}
-                        style={{width:"100%",background:"#0a0816",border:`1px solid ${C.border}`,
+                        style={{width:"100%",background:"var(--deep)",border:`1px solid ${C.border}`,
                           color:slot.player?accentCol:C.textMuted,borderRadius:4,
                           padding:"1px 4px",fontSize:10,outline:"none",marginTop:2}}>
                         <option value="">— เลือกผู้เล่น —</option>
@@ -153,11 +153,11 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
                   <div style={{width:38,height:38,borderRadius:8,flexShrink:0,
                     border:`2px dashed ${isActive?accentCol:C.border}`,
                     display:"flex",alignItems:"center",justifyContent:"center"}}>
-                    <span style={{fontSize:16,color:isActive?accentCol:"#2a2550"}}>{isActive?"✛":"+"}</span>
+                    <span style={{fontSize:16,color:isActive?accentCol:"var(--strong)"}}>{isActive?"✛":"+"}</span>
                   </div>
                   <div>
-                    <div style={{fontSize:11,color:isActive?accentCol:"#3a3a5c",fontWeight:700}}>{slot.role}</div>
-                    <div style={{fontSize:9,color:"#2a2550"}}>{isActive?"คลิก Hero":"รอเลือก"}</div>
+                    <div style={{fontSize:11,color:isActive?accentCol:"var(--strong)",fontWeight:700}}>{slot.role}</div>
+                    <div style={{fontSize:9,color:"var(--strong)"}}>{isActive?"คลิก Hero":"รอเลือก"}</div>
                   </div>
                 </div>
               )}
@@ -181,7 +181,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
         <div style={{overflowX:"auto"}}>
           <table style={{width:"100%",borderCollapse:"collapse",minWidth:440}}>
             <thead>
-              <tr style={{background:"#0f0c22"}}>
+              <tr style={{background:"var(--deep)"}}>
                 <th style={{padding:"5px 8px",textAlign:"left",fontSize:9,color:C.textMuted,fontWeight:700}}>ผู้เล่น / Hero</th>
                 {headers.map(h=>(
                   <th key={h} style={{padding:"5px 4px",textAlign:"center",fontSize:9,color:C.textMuted,fontWeight:700}}>{h}</th>
@@ -206,7 +206,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
                           <input type="number" min="0"
                             value={cur??""} placeholder="0"
                             onChange={e=>setStatVal(teamKey,idx,field,e.target.value)}
-                            style={{width:fieldWidth[field],background:"#0a0816",border:`1px solid ${C.border}`,
+                            style={{width:fieldWidth[field],background:"var(--deep)",border:`1px solid ${C.border}`,
                               color:C.textMain,borderRadius:4,padding:"3px 4px",
                               fontSize:11,textAlign:"center",outline:"none"}}/>
                         </td>
@@ -246,7 +246,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
                   <div key={i}
                     onClick={()=>{ if(h){ clearBan(team,i); } else { setBanMode(team); setBanSlot(i); }}}
                     style={{width:40,height:40,borderRadius:8,border:`2px solid ${h?col:C.border}`,
-                      background:h?col+"20":C.bgBase,cursor:"pointer",
+                      background:h?alpha(col,"20"):C.bgBase,cursor:"pointer",
                       display:"flex",alignItems:"center",justifyContent:"center",
                       position:"relative",overflow:"hidden",
                       outline:banMode===team&&banSlot===i?`3px solid ${col}`:"none"}}>
@@ -288,7 +288,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
               style={{...iStyle,width:120,padding:"4px 8px",fontSize:11}}/>
             {ROLES_FILTER.map(r=>(
               <button key={r} onClick={()=>setRoleFilter(r)} style={{
-                background:roleFilter===r?(ROLE_COLOR[r]||C.primary):"#14112a",
+                background:roleFilter===r?(ROLE_COLOR[r]||C.primary):"var(--panel)",
                 border:`1px solid ${roleFilter===r?(ROLE_COLOR[r]||C.primary):C.border}`,
                 color:roleFilter===r?"#fff":C.textMuted,
                 borderRadius:99,padding:"3px 9px",fontSize:10,cursor:"pointer",fontWeight:700}}>{r}</button>
@@ -319,7 +319,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
           <div style={{display:"flex",gap:6}}>
             {[{k:"A",label:teamA||"ทีม A",col:C.blue},{k:"B",label:teamB||"ทีม B",col:C.red}].map(opt=>(
               <button key={opt.k} onClick={()=>setResult(opt.k)}
-                style={{background:result===opt.k?opt.col+"30":"transparent",
+                style={{background:result===opt.k?alpha(opt.col,"30"):"transparent",
                   border:`2px solid ${result===opt.k?opt.col:C.border}`,
                   color:result===opt.k?opt.col:C.textMuted,
                   borderRadius:8,padding:"5px 12px",cursor:"pointer",fontWeight:700,fontSize:12}}>
@@ -333,7 +333,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
           <div style={{display:"flex",gap:6}}>
             {[{k:"blue",label:"🔵 Blue",col:C.blue},{k:"red",label:"🔴 Red",col:C.red}].map(s=>(
               <button key={s.k} onClick={()=>setSideA(s.k)}
-                style={{background:sideA===s.k?s.col+"30":"transparent",
+                style={{background:sideA===s.k?alpha(s.col,"30"):"transparent",
                   border:`2px solid ${sideA===s.k?s.col:C.border}`,
                   color:sideA===s.k?s.col:C.textMuted,
                   borderRadius:8,padding:"5px 10px",cursor:"pointer",fontWeight:700,fontSize:11}}>
@@ -376,7 +376,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
         <div style={{display:"flex",gap:5,flexWrap:"wrap"}}>
           {PATTERN_TAGS.map(t=>(
             <button key={t} onClick={()=>toggleTag(t)} style={{
-              background:tags.includes(t)?C.primary+"40":"transparent",
+              background:tags.includes(t)?alpha(C.primary,"40"):"transparent",
               border:`1px solid ${tags.includes(t)?C.primary:C.border}`,
               color:tags.includes(t)?C.primaryLight:C.textMuted,
               borderRadius:99,padding:"3px 10px",fontSize:10,cursor:"pointer",fontWeight:700}}>{t}</button>
@@ -387,7 +387,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
       {/* Objective Control accordion */}
       <div style={{marginBottom:12}}>
         <button onClick={()=>setShowObj(v=>!v)} style={{
-          background:showObj?C.primary+"20":"transparent",
+          background:showObj?alpha(C.primary,"20"):"transparent",
           border:`1px solid ${showObj?C.primary:C.border}`,
           color:showObj?C.primaryLight:C.textMuted,
           borderRadius:7,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700}}>
@@ -402,14 +402,14 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
       {/* Stats accordion */}
       <div style={{marginBottom:12}}>
         <button onClick={()=>setShowStats(v=>!v)} style={{
-          background:showStats?C.primary+"20":"transparent",
+          background:showStats?alpha(C.primary,"20"):"transparent",
           border:`1px solid ${showStats?C.primary:C.border}`,
           color:showStats?C.primaryLight:C.textMuted,
           borderRadius:7,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700,marginBottom:showStats?10:0}}>
           {showStats?"▲ ซ่อน Stats":"📊 กรอก Stats ผู้เล่น (K/D/A/Dmg ฯลฯ)"}
         </button>
         {showStats&&(
-          <div style={{background:"#080614",borderRadius:10,padding:"12px 14px",border:`1px solid ${C.border}`}}>
+          <div style={{background:"var(--deep)",borderRadius:10,padding:"12px 14px",border:`1px solid ${C.border}`}}>
             {renderStatsTable("A",picksA,statsA,C.blue,teamA||"ทีม A")}
             {renderStatsTable("B",picksB,statsB,C.red, teamB||"ทีม B")}
           </div>
@@ -421,7 +421,7 @@ export function ScoutGameForm({ gameNo, teamA, teamB, rivals, enemyRosters, onSa
           style={{background:"transparent",border:`1px solid ${C.border}`,color:C.textMuted,
             borderRadius:8,padding:"6px 16px",cursor:"pointer",fontSize:12}}>ยกเลิก</button>
         <button onClick={handleSave}
-          style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+          style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
             color:"#fff",border:"none",borderRadius:8,padding:"6px 20px",
             cursor:"pointer",fontWeight:800,fontSize:12}}>
           ✅ บันทึก Game {gameNo}

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { PlayerAvatar } from "@/components/shared/PlayerMedia";
 import { LogoImg } from "@/components/shared/TeamLogo";
 
@@ -68,7 +68,7 @@ export function TransferConfirmModal({ player, photoUrl, from, teams, initialTo,
         </div>
 
         {phase === "error" && (
-          <div role="alert" style={{background:C.lose+"20",border:`1px solid ${C.lose}`,color:C.lose,
+          <div role="alert" style={{background:alpha(C.lose,"20"),border:`1px solid ${C.lose}`,color:C.lose,
             borderRadius:8,padding:"8px 10px",fontSize:12,marginBottom:12}}>
             {errorText || "บันทึกไม่สำเร็จ"}
           </div>

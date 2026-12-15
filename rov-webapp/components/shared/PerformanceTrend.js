@@ -1,4 +1,5 @@
 "use client";
+import { NotebookPen } from "lucide-react";
 // components/shared/PerformanceTrend.js
 // ── Extracted from components/RovApp.js ──
 // Two analytics widgets shown together on the Overview page: PerformanceTrend
@@ -9,7 +10,7 @@
 // reducer access, no dependency on any other extracted component.
 
 import { useState } from "react";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 
 export function PerformanceTrend({ allGames }) {
   const [period, setPeriod] = useState("week"); // week | month
@@ -82,7 +83,7 @@ export function PerformanceTrend({ allGames }) {
           <div style={{display:"flex",gap:4,alignItems:"flex-end",height:barH+30,marginBottom:20}}>
             {buckets.map((b,i)=>{
               const h = Math.round((b.wr/maxWR)*barH);
-              const col = b.wr>=60?C.win:b.wr>=40?"#fdcb6e":C.lose;
+              const col = b.wr>=60?C.win:b.wr>=40?"var(--gold)":C.lose;
               const prev = buckets[i-1];
               const trend = prev ? (b.wr>prev.wr?"▲":b.wr<prev.wr?"▼":"—") : "";
               const trendCol = prev ? (b.wr>prev.wr?C.win:b.wr<prev.wr?C.lose:C.textMuted) : C.textMuted;
@@ -92,7 +93,7 @@ export function PerformanceTrend({ allGames }) {
                   <div style={{width:"100%",display:"flex",flexDirection:"column",justifyContent:"flex-end",height:barH}}>
                     <div title={`${b.wr}% (${b.wins}W/${b.total}G)`}
                       style={{width:"100%",height:Math.max(h,4),
-                        background:`linear-gradient(180deg,${col},${col}99)`,
+                        background:`linear-gradient(180deg,${col},${alpha(col,"99")})`,
                         borderRadius:"4px 4px 0 0",position:"relative",cursor:"default"}}>
                       <div style={{position:"absolute",top:-18,width:"100%",textAlign:"center",
                         fontSize:9,color:col,fontWeight:800}}>{b.wr}%</div>
@@ -118,10 +119,10 @@ export function PerformanceTrend({ allGames }) {
                   const h = b.kda ? Math.round((Number(b.kda)/maxKDA)*50)+4 : 4;
                   return (
                     <div key={i} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
-                      {b.kda && <div style={{fontSize:8,color:"#fdcb6e",fontWeight:700}}>{b.kda}</div>}
+                      {b.kda && <div style={{fontSize:8,color:"var(--gold)",fontWeight:700}}>{b.kda}</div>}
                       <div style={{width:"100%",display:"flex",flexDirection:"column",justifyContent:"flex-end",height:54}}>
-                        <div style={{width:"100%",height:h,background:b.kda?"#fdcb6e33":"transparent",
-                          borderRadius:"3px 3px 0 0",border:b.kda?`1px solid #fdcb6e44`:"none"}}/>
+                        <div style={{width:"100%",height:h,background:b.kda?"rgba(var(--gold-rgb),0.2)":"transparent",
+                          borderRadius:"3px 3px 0 0",border:b.kda?`1px solid rgba(var(--gold-rgb),0.267)`:"none"}}/>
                       </div>
                     </div>
                   );
@@ -137,8 +138,8 @@ export function PerformanceTrend({ allGames }) {
             const diff  = last - first;
             return (
               <div style={{marginTop:14,padding:"8px 14px",borderRadius:8,
-                background:diff>0?C.win+"10":diff<0?C.lose+"10":C.bgCard,
-                border:`1px solid ${diff>0?C.win+"30":diff<0?C.lose+"30":C.border}`,
+                background:diff>0?alpha(C.win,"10"):diff<0?alpha(C.lose,"10"):C.bgCard,
+                border:`1px solid ${diff>0?alpha(C.win,"30"):diff<0?alpha(C.lose,"30"):C.border}`,
                 fontSize:12,color:diff>0?C.win:diff<0?C.lose:C.textMuted}}>
                 {diff>0?`🚀 WR เพิ่มขึ้น +${diff}% ตั้งแต่ช่วงแรก`
                  :diff<0?`📉 WR ลดลง ${diff}% ตั้งแต่ช่วงแรก`
@@ -183,7 +184,7 @@ export function CoachNotesHub({ allGames, rivals }) {
   return (
     <div>
       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16,flexWrap:"wrap"}}>
-        <h2 style={{margin:0,fontSize:24,fontWeight:800}}>📝 Coach Notes Hub</h2>
+        <h2 style={{margin:0,fontSize:24,fontWeight:800}}><NotebookPen size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Coach Notes Hub</h2>
         <span style={{fontSize:12,color:C.textMuted}}>{notes.length} notes รวม</span>
       </div>
 
@@ -218,7 +219,7 @@ export function CoachNotesHub({ allGames, rivals }) {
               <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:10,flexWrap:"wrap"}}>
                 {n.result && (
                   <span style={{padding:"2px 10px",borderRadius:99,fontSize:11,fontWeight:800,
-                    background:n.result==="WIN"?C.win+"20":C.lose+"20",
+                    background:n.result==="WIN"?alpha(C.win,"20"):alpha(C.lose,"20"),
                     color:n.result==="WIN"?C.win:C.lose}}>
                     {n.result}
                   </span>
@@ -228,7 +229,7 @@ export function CoachNotesHub({ allGames, rivals }) {
                 )}
                 {n.ourSide && (
                   <span style={{fontSize:11,padding:"1px 8px",borderRadius:99,fontWeight:700,
-                    background:n.ourSide==="blue"?C.blue+"20":C.red+"20",
+                    background:n.ourSide==="blue"?alpha(C.blue,"20"):alpha(C.red,"20"),
                     color:n.ourSide==="blue"?C.blue:C.red}}>
                     {n.ourSide==="blue"?"🔵 Blue":"🔴 Red"}
                   </span>

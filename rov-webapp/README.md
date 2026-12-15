@@ -2,7 +2,7 @@
 
 แอป coaching tool สำหรับทีม RoV esports พร้อม login + database จริง deploy ขึ้น Vercel ได้
 
-Stack: **Next.js 14 (App Router) + Vercel Postgres + Prisma + NextAuth (Email/Password)**
+Stack: **Next.js 15 (App Router) + Vercel Postgres + Prisma + NextAuth (Email/Password)**
 
 ข้อมูลเป็นแบบ **shared ทั้งทีม** — ทุกคน login แล้วเห็น/แก้ไขข้อมูลเดียวกันหมด (matches, rivals, roster, scout records, รูปนักกีฬา/Hero ทั้งหมด)
 
@@ -34,6 +34,18 @@ rov-webapp/
 ├── next.config.js
 └── .env.example
 ```
+
+---
+
+## ฟีเจอร์หลัก
+
+- Live Draft แบบ BO พร้อมลิงก์แชร์ดราฟต์ (`/share` เปิดได้โดยไม่ต้อง login ข้อมูลอยู่ในลิงก์)
+- หน้า Heroes: win/pick/ban, ชนะทาง/แพ้ทาง และเทียบ 1v1 จากเกมของทีม
+- Meta Tier List: คำนวณอัตโนมัติจากสถิติ โค้ชกำหนดทับได้
+- Scout คู่แข่ง, Roster, Heatmap, Whiteboard, Video, ตารางแข่ง
+- โหมดสว่าง/มืด
+
+รันเทสต์: `node tests/run-all.mjs`
 
 ---
 
@@ -79,6 +91,7 @@ git push -u origin main
    ```
 2. ใน Vercel ไปที่ **Settings → Environment Variables** เพิ่ม:
    - `NEXTAUTH_SECRET` = ค่าที่ได้จากคำสั่งข้างบน
+   - `RESEND_API_KEY` และ `RESEND_FROM` (อีเมลผู้ส่งจากโดเมนที่ยืนยันใน Resend) สำหรับ "ลืมรหัสผ่าน"
    - `NEXTAUTH_URL` = `https://<ชื่อโปรเจกต์>.vercel.app` (ใส่หลัง deploy ครั้งแรกแล้วรู้ URL จริง ก็ย้อนมาแก้ได้)
 
 ### 5. Deploy
@@ -130,7 +143,7 @@ npm run dev
 
 ## หมายเหตุสำคัญ
 
-- **รูปภาพ (นักกีฬา/Hero)** ตอนนี้ยังเก็บเป็น base64 string ใน Postgres เหมือนระบบเดิม ใช้งานได้ปกติแต่ถ้าทีมอัพโหลดรูปเยอะมากในระยะยาว แนะนำให้ย้ายไปใช้ [Vercel Blob](https://vercel.com/docs/storage/vercel-blob) แทน (เก็บแค่ URL ใน database แทนตัวรูปเอง) — บอกได้ถ้าอยากให้ช่วยทำเพิ่ม
+- **รูปภาพ (นักกีฬา/Hero)** เก็บใน Vercel Blob (ฐานข้อมูลเก็บแค่ URL)
 - **AI Draft Assistant** ของเดิมที่เรียก Claude API ผ่าน Artifact proxy ถูกถอดออกแล้ว เพราะใช้นอก Claude.ai ไม่ได้ ถ้าต้องการฟีเจอร์แบบนี้ในเว็บจริง ต้องเพิ่ม Anthropic API key ของตัวเองในฝั่ง server (`app/api/...`) แล้วเรียกผ่าน backend แทน — เป็นงานแยกที่ทำเพิ่มได้
 - **Liquipedia / external pro-meta data** ยังไม่ได้ทำ เหมือนเดิม
-- ทุกคนใน Database ตอนนี้เห็นข้อมูล**เดียวกันหมด** (shared, ไม่มี role/สิทธิ์แยก) ถ้าอยากเพิ่ม role (เช่น Coach แก้ได้ แต่ผู้เล่นดูได้อย่างเดียว) แจ้งได้ จะเพิ่ม role field ใน User model ให้
+- ข้อมูลแชร์กันในทีมเดียวกัน แยกสิทธิ์ 3 ระดับ: **Admin / Coach** แก้ไขได้ทั้งหมด, **Member** ถูกจำกัดบางส่วน (ดู `lib/permissions.js`) สมาชิกใหม่ต้องรอ Admin อนุมัติ

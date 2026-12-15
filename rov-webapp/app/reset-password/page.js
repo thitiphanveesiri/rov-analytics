@@ -1,14 +1,15 @@
 "use client";
+import { alpha } from "@/lib/theme";
 // app/reset-password/page.js
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 
 const C = {
-  bg: "#0a0a16", panel: "#14112a", card: "#1a1535", border: "#1e1640",
-  primary: "#6C5CE7", primaryLight: "#a29bfe",
-  textMain: "#e8e8f0", textMuted: "#6b6b8a",
-  win: "#00b894", lose: "#fd79a8",
+  bg: "var(--bg)", panel: "var(--panel)", card: "var(--card)", border: "var(--border)",
+  primary: "var(--primary)", primaryLight: "var(--accent)",
+  textMain: "var(--text)", textMuted: "var(--muted)",
+  win: "#00b894", lose: "var(--lose)",
 };
 
 function ResetPasswordForm() {
@@ -97,7 +98,7 @@ function ResetPasswordForm() {
       </div>
 
       {(status==="error"||errMsg) && (
-        <div style={{ background:C.lose+"15", border:`1px solid ${C.lose}40`,
+        <div style={{ background:alpha(C.lose,"15"), border:`1px solid ${alpha(C.lose,"40")}`,
           color:C.lose, borderRadius:8, padding:"8px 12px",
           fontSize:12, marginBottom:14 }}>
           ⚠️ {errMsg}
@@ -106,7 +107,7 @@ function ResetPasswordForm() {
 
       <button onClick={handleSubmit} disabled={status==="loading"}
         style={{ width:"100%",
-          background: status==="loading" ? "#2a2550" : `linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+          background: status==="loading" ? "var(--strong)" : `linear-gradient(135deg,${C.primary},#a93f12)`,
           color:"#fff", border:"none", borderRadius:9, padding:"11px 0",
           cursor: status==="loading" ? "not-allowed" : "pointer",
           fontWeight:800, fontSize:14 }}>

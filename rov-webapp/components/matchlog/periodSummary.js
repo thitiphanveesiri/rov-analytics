@@ -1,6 +1,6 @@
 "use client";
 import { matchTime } from "@/lib/matchTime";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { playedMinutes, minutesToDurationStr } from "@/lib/duration";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -451,13 +451,13 @@ function WeekPickerPopup({ value, onSelect, onClose }) {
             onMouseEnter={()=>setHoverWeek(wi)}
             onClick={()=>{ onSelect(days[0]); onClose(); }}
             style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:2,cursor:"pointer",
-              background: isSelected ? C.primary+"35" : isHovered ? C.primary+"18" : "transparent",
+              background: isSelected ? alpha(C.primary,"35") : isHovered ? alpha(C.primary,"18") : "transparent",
               borderRadius:6,marginBottom:1}}>
             {days.map((d,di)=>{
               const inMonth = d.getMonth()===viewMonth.getMonth();
               return (
                 <div key={di} style={{textAlign:"center",fontSize:11,padding:"5px 0",
-                  color: inMonth ? (isSelected?C.primaryLight:C.textMain) : C.textMuted+"80"}}>
+                  color: inMonth ? (isSelected?C.primaryLight:C.textMain) : alpha(C.textMuted,"80")}}>
                   {d.getDate()}
                 </div>
               );
@@ -492,7 +492,7 @@ function MonthPickerPopup({ value, onSelect, onClose }) {
             <button key={m} onClick={()=>{ onSelect(new Date(viewYear, mi, 1)); onClose(); }}
               style={{padding:"8px 0",borderRadius:8,cursor:"pointer",fontSize:12,fontWeight:700,
                 border:`1px solid ${isSelected?C.primary:C.border}`,
-                background:isSelected?C.primary+"35":"transparent",
+                background:isSelected?alpha(C.primary,"35"):"transparent",
                 color:isSelected?C.primaryLight:C.textMain}}>
               {m}
             </button>
@@ -658,7 +658,7 @@ function PeriodSummaryCard({ title, dateRangeLabel, data, mode, pickerValue, onP
                             </tr>
                           ))}
                           {data.heroDraftList.length===0 && (
-                            <tr><td colSpan={5} style={{padding:"12px 6px",textAlign:"center",color:"#3a3a5c"}}>ยังไม่มีข้อมูลการ Pick ในช่วงนี้</td></tr>
+                            <tr><td colSpan={5} style={{padding:"12px 6px",textAlign:"center",color:"var(--strong)"}}>ยังไม่มีข้อมูลการ Pick ในช่วงนี้</td></tr>
                           )}
                         </tbody>
                       </table>
@@ -682,7 +682,7 @@ function PeriodSummaryCard({ title, dateRangeLabel, data, mode, pickerValue, onP
                             </tr>
                           ))}
                           {data.heroBanList.length===0 && (
-                            <tr><td colSpan={4} style={{padding:"12px 6px",textAlign:"center",color:"#3a3a5c"}}>ยังไม่มีข้อมูลการ Ban ในช่วงนี้</td></tr>
+                            <tr><td colSpan={4} style={{padding:"12px 6px",textAlign:"center",color:"var(--strong)"}}>ยังไม่มีข้อมูลการ Ban ในช่วงนี้</td></tr>
                           )}
                         </tbody>
                       </table>

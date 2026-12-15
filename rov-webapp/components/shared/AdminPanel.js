@@ -1,4 +1,5 @@
 "use client";
+import { Settings } from "lucide-react";
 // components/shared/AdminPanel.js
 // ── Extracted from components/RovApp.js ──
 // Member management / role approval / audit log — only admins ever open
@@ -6,7 +7,7 @@
 // members/coaches never download this bundle at all.
 
 import { useState, useEffect } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { useToast } from "@/lib/toast";
 
 export default function AdminPanel({ session }) {
@@ -173,7 +174,7 @@ export default function AdminPanel({ session }) {
     } finally { setUpdating(null); }
   }
 
-  const roleColor = { admin:"#f9ca24", coach:C.primaryLight, member:C.textMuted };
+  const roleColor = { admin:"var(--gold)", coach:C.primaryLight, member:C.textMuted };
 
   const [exporting, setExporting] = useState(false);
   async function exportData() {
@@ -201,7 +202,7 @@ export default function AdminPanel({ session }) {
     <div style={{padding:"0 24px 40px",maxWidth:900,margin:"0 auto"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:12}}>
         <div>
-          <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}>⚙️ Admin Panel</h2>
+          <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}><Settings size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Admin Panel</h2>
           <p style={{margin:"0 0 24px",color:C.textMuted,fontSize:13}}>
             จัดการสมาชิกในทีม · เฉพาะ Admin เท่านั้น
           </p>
@@ -236,16 +237,16 @@ export default function AdminPanel({ session }) {
               <div key={m.id} style={{display:"grid",gridTemplateColumns:"1fr 120px 200px 80px",
                 gap:12,padding:"14px 20px",alignItems:"center",
                 borderTop:`1px solid ${C.border}`,
-                background:isPending?"#f9ca2412":(isSelf?C.primary+"08":"transparent")}}>
+                background:isPending?"rgba(var(--gold-rgb),0.071)":(isSelf?alpha(C.primary,"08"):"transparent")}}>
 
                 {/* name + email */}
                 <div>
                   <div style={{fontWeight:700,fontSize:13,color:C.textMain}}>
                     {m.name || "—"}
                     {isSelf && <span style={{marginLeft:6,fontSize:10,color:C.primaryLight,
-                      background:C.primary+"20",padding:"1px 7px",borderRadius:99}}>คุณ</span>}
-                    {isPending && <span style={{marginLeft:6,fontSize:10,color:"#f9ca24",
-                      background:"#f9ca2420",padding:"1px 7px",borderRadius:99,fontWeight:700}}>⏳ รออนุมัติ</span>}
+                      background:alpha(C.primary,"20"),padding:"1px 7px",borderRadius:99}}>คุณ</span>}
+                    {isPending && <span style={{marginLeft:6,fontSize:10,color:"var(--gold)",
+                      background:"rgba(var(--gold-rgb),0.125)",padding:"1px 7px",borderRadius:99,fontWeight:700}}>⏳ รออนุมัติ</span>}
                   </div>
                   <div style={{fontSize:11,color:C.textMuted,marginTop:2}}>{m.email}</div>
                 </div>
@@ -261,7 +262,7 @@ export default function AdminPanel({ session }) {
                     <div style={{display:"flex",gap:6}}>
                       <button onClick={()=>approveMember(m.id, m.email)}
                         disabled={updating===m.id}
-                        style={{background:C.win+"20",border:`2px solid ${C.win}`,color:C.win,
+                        style={{background:alpha(C.win,"20"),border:`2px solid ${C.win}`,color:C.win,
                           borderRadius:99,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700,
                           opacity:updating===m.id?0.5:1}}>
                         ✅ อนุมัติ
@@ -270,12 +271,12 @@ export default function AdminPanel({ session }) {
                     <div style={{display:"flex",gap:6,justifyContent:"flex-end"}}>
                       <button onClick={()=>setPasswordTarget(m)}
                         title="ตั้งรหัสผ่านใหม่"
-                        style={{background:C.primary+"15",border:`1px solid ${C.primary}50`,
+                        style={{background:alpha(C.primary,"15"),border:`1px solid ${alpha(C.primary,"50")}`,
                           color:C.primaryLight,borderRadius:7,padding:"4px 9px",
                           cursor:"pointer",fontSize:11,fontWeight:700}}>🔑</button>
                       <button onClick={()=>rejectMember(m.id, m.email)}
                         disabled={updating===m.id}
-                        style={{background:"transparent",border:`1px solid ${C.lose}40`,
+                        style={{background:"transparent",border:`1px solid ${alpha(C.lose,"40")}`,
                           color:C.lose,borderRadius:7,padding:"4px 10px",
                           cursor:"pointer",fontSize:11,fontWeight:700,
                           opacity:updating===m.id?0.5:1}}>
@@ -294,7 +295,7 @@ export default function AdminPanel({ session }) {
                           title={r.desc}
                           style={{padding:"4px 10px",borderRadius:99,cursor:"pointer",fontSize:10,fontWeight:700,
                             border:`2px solid ${m.role===r.id?roleColor[r.id]:C.border}`,
-                            background:m.role===r.id?roleColor[r.id]+"25":"transparent",
+                            background:m.role===r.id?alpha(roleColor[r.id],"25"):"transparent",
                             color:m.role===r.id?roleColor[r.id]:C.textMuted,
                             opacity:updating===m.id?0.5:1}}>
                           {r.label}
@@ -306,13 +307,13 @@ export default function AdminPanel({ session }) {
                     <div style={{display:"flex",gap:6,justifyContent:"flex-end"}}>
                       {!isSelf && <button onClick={()=>setPasswordTarget(m)}
                         title="ตั้งรหัสผ่านใหม่"
-                        style={{background:C.primary+"15",border:`1px solid ${C.primary}50`,
+                        style={{background:alpha(C.primary,"15"),border:`1px solid ${alpha(C.primary,"50")}`,
                           color:C.primaryLight,borderRadius:7,padding:"4px 9px",
                           cursor:"pointer",fontSize:11,fontWeight:700}}>🔑</button>}
                       {!isSelf && !isLast && (
                         <button onClick={()=>removeMember(m.id, m.email)}
                           disabled={updating===m.id}
-                          style={{background:"transparent",border:`1px solid ${C.lose}40`,
+                          style={{background:"transparent",border:`1px solid ${alpha(C.lose,"40")}`,
                             color:C.lose,borderRadius:7,padding:"4px 10px",
                             cursor:"pointer",fontSize:11,fontWeight:700,
                             opacity:updating===m.id?0.5:1}}>
@@ -348,7 +349,7 @@ export default function AdminPanel({ session }) {
             navigator.clipboard.writeText(inviteCode);
             toast("คัดลอก Invite Code แล้ว!", "success");
           }} disabled={!inviteCode}
-          style={{background:C.primary+"20",border:`1px solid ${C.primary}40`,
+          style={{background:alpha(C.primary,"20"),border:`1px solid ${alpha(C.primary,"40")}`,
             color:C.primaryLight,borderRadius:8,padding:"8px 14px",
             cursor:inviteCode?"pointer":"default",fontWeight:700,fontSize:12,
             opacity:inviteCode?1:0.5}}>
@@ -379,7 +380,7 @@ export default function AdminPanel({ session }) {
             ) : (
               auditLog.map(entry => (
                 <div key={entry.id} style={{padding:"9px 20px",fontSize:12,
-                  borderBottom:`1px solid ${C.border}30`,display:"flex",
+                  borderBottom:`1px solid ${alpha(C.border,"30")}`,display:"flex",
                   justifyContent:"space-between",gap:10,flexWrap:"wrap"}}>
                   <div>
                     <span style={{fontWeight:700}}>{AUDIT_ACTION_LABEL[entry.action]||entry.action}</span>

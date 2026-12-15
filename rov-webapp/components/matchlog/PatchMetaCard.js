@@ -1,5 +1,7 @@
 "use client";
-import { C } from "@/lib/theme";
+import { heroStats, autoTiers } from "@/lib/heroStats";
+import { LOW_SAMPLE } from "@/lib/stats";
+import { C, alpha } from "@/lib/theme";
 import { HERO_DATA } from "@/lib/heroes";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { useState } from "react";
@@ -9,11 +11,13 @@ import { useState } from "react";
 //  PATCH & META TRACKER
 // ═══════════════════════════════════════════
 const TIER_CONFIG = [
-  {id:"S+", col:"#ff6b6b"}, {id:"S", col:"#feca57"}, {id:"A", col:"#1dd1a1"},
+  {id:"S+", col:"#ff6b6b"}, {id:"S", col:"var(--gold)"}, {id:"A", col:"#1dd1a1"},
   {id:"B", col:"#54a0ff"}, {id:"C", col:"#8395a7"},
 ];
 
-export function PatchMetaCard({ patchInfo, heroTiers, onSavePatch, onSetTier, isCoach }) {
+export function PatchMetaCard({ patchInfo, heroTiers, onSavePatch, onSetTier, isCoach, allGames = [] }) {
+  const stats = heroStats(allGames);
+  const auto = autoTiers(stats);
   const [editing, setEditing] = useState(false);
   const [version, setVersion] = useState(patchInfo?.version || "");
   const [notes,   setNotes]   = useState(patchInfo?.notes   || "");
@@ -42,8 +46,8 @@ export function PatchMetaCard({ patchInfo, heroTiers, onSavePatch, onSetTier, is
           <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
             <span style={{fontWeight:800,fontSize:14,color:C.primaryLight}}>🗂️ Patch ปัจจุบัน</span>
             {patchInfo?.version && (
-              <span style={{background:"#0984e3"+"20",border:"1px solid #0984e3"+"50",
-                color:"#74b9ff",borderRadius:99,padding:"2px 10px",fontSize:11,fontWeight:700}}>
+              <span style={{background:alpha("#0984e3","20"),border:"1px solid #0984e3"+"50",
+                color:"var(--info)",borderRadius:99,padding:"2px 10px",fontSize:11,fontWeight:700}}>
                 {patchInfo.version}
               </span>
             )}
@@ -101,7 +105,7 @@ export function PatchMetaCard({ patchInfo, heroTiers, onSavePatch, onSetTier, is
 
       <div style={{marginTop:14,paddingTop:12,borderTop:`1px solid ${C.border}`}}>
         <button onClick={()=>setShowTiers(v=>!v)} style={{
-          background:showTiers?C.primary+"30":"transparent",
+          background:showTiers?alpha(C.primary,"30"):"transparent",
           border:`1px solid ${showTiers?C.primary:C.border}`,color:showTiers?C.primaryLight:C.textMuted,
           borderRadius:7,padding:"5px 14px",cursor:"pointer",fontSize:11,fontWeight:700}}>
           {showTiers?"▲ ซ่อน Tier List":"🏆 Meta Tier List"}
@@ -113,6 +117,9 @@ export function PatchMetaCard({ patchInfo, heroTiers, onSavePatch, onSetTier, is
               placeholder="ค้นหา hero..." style={{width:"100%",boxSizing:"border-box",
                 background:C.bgCard,border:`1px solid ${C.border}`,color:C.textMain,
                 borderRadius:7,padding:"6px 10px",fontSize:12,outline:"none",marginBottom:10}}/>
+            <div style={{fontSize:11,color:C.textMuted,marginBottom:8}}>
+              กรอบประ = อัตโนมัติจากเกมที่บันทึก (ต้องมีอย่างน้อย {LOW_SAMPLE} เกม) · กดเลือกเพื่อกำหนดเอง กดซ้ำเพื่อกลับเป็นอัตโนมัติ
+            </div>
             <div style={{maxHeight:340,overflowY:"auto",display:"flex",flexDirection:"column",gap:4}}>
               {filteredHeroes.map(h=>{
                 const tier = heroTiers?.[h.name];
@@ -120,6 +127,7 @@ export function PatchMetaCard({ patchInfo, heroTiers, onSavePatch, onSetTier, is
                   <div key={h.name} style={{display:"flex",alignItems:"center",gap:8,
                     padding:"5px 8px",borderRadius:7,background:C.bgCard}}>
                     <HeroChip name={h.name} size={26} fontSize={12} bold={false}/>
+                    <span style={{fontSize:10,color:C.textMuted}}>{stats[h.name]?.games || 0} เกม</span>
                     <div style={{display:"flex",gap:4,marginLeft:"auto"}}>
                       {TIER_CONFIG.map(t=>(
                         <button key={t.id} disabled={!isCoach}
@@ -128,8 +136,8 @@ export function PatchMetaCard({ patchInfo, heroTiers, onSavePatch, onSetTier, is
                           style={{width:26,height:22,borderRadius:5,cursor:isCoach?"pointer":"not-allowed",
                             fontSize:10,fontWeight:800,opacity:isCoach?1:0.5,
                             background:tier===t.id?t.col:"transparent",
-                            border:`1px solid ${tier===t.id?t.col:C.border}`,
-                            color:tier===t.id?"#1a1a2e":C.textMuted}}>
+                            border:!tier&&auto[h.name]===t.id?`2px dashed ${t.col}`:`1px solid ${tier===t.id?t.col:C.border}`,
+                            color:tier===t.id?"var(--panel)":C.textMuted}}>
                           {t.id}
                         </button>
                       ))}

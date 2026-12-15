@@ -1,5 +1,5 @@
 "use client";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { playedMinutes, minutesToDurationStr } from "@/lib/duration";
 import { useState } from "react";
@@ -180,7 +180,7 @@ export function MatchupDetail({ rivalName, opponent, records, rivals, enemyRoste
           ))}
         </div>
         <button onClick={()=>setCreating(true)}
-          style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+          style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
             color:"#fff",border:"none",borderRadius:9,padding:"6px 14px",
             cursor:"pointer",fontWeight:800,fontSize:12}}>
           + บันทึก Scout ใหม่
@@ -224,12 +224,12 @@ export function MatchupDetail({ rivalName, opponent, records, rivals, enemyRoste
               </div>
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(80px,1fr))",gap:8}}>
                 {[
-                  {label:"Avg K",      val:st.avgK,                              col:"#00cec9"},
+                  {label:"Avg K",      val:st.avgK,                              col:"var(--win)"},
                   {label:"Avg D",      val:st.avgD,                              col:C.lose},
-                  {label:"Avg A",      val:st.avgA,                              col:"#a29bfe"},
-                  {label:"KDA",        val:st.avgKDA,                            col:"#fdcb6e"},
+                  {label:"Avg A",      val:st.avgA,                              col:"var(--accent)"},
+                  {label:"KDA",        val:st.avgKDA,                            col:"var(--gold)"},
                   {label:"Avg Dmg",    val:st.avgDmg?st.avgDmg.toLocaleString():"-", col:"#e17055"},
-                  {label:"Avg DmgTkn", val:st.avgDtk?st.avgDtk.toLocaleString():"-", col:"#fd79a8"},
+                  {label:"Avg DmgTkn", val:st.avgDtk?st.avgDtk.toLocaleString():"-", col:"var(--lose)"},
                   {label:"⏱️ เวลาเฉลี่ย/เกม", val:st.avgDuration?st.avgDuration.replace(".",":"):"-", col:"#1dd1a1"},
                 ].map(c=>(
                   <div key={c.label} style={{background:C.bgCard,borderRadius:8,padding:"8px 6px",textAlign:"center"}}>
@@ -272,7 +272,7 @@ export function MatchupDetail({ rivalName, opponent, records, rivals, enemyRoste
                           </div>}
                           {sd.avgGold&&<div style={{display:"flex",justifyContent:"space-between"}}>
                             <span style={{fontSize:11,color:C.textMuted}}>Avg Gold</span>
-                            <span style={{fontWeight:700,fontSize:12,color:"#f9ca24"}}>{sd.avgGold?.toLocaleString()}</span>
+                            <span style={{fontWeight:700,fontSize:12,color:"var(--gold)"}}>{sd.avgGold?.toLocaleString()}</span>
                           </div>}
                         </>
                       }
@@ -283,7 +283,7 @@ export function MatchupDetail({ rivalName, opponent, records, rivals, enemyRoste
               {/* โดยรวม Gold/Dmg/DmgTkn */}
               {st.statCnt>0&&(
                 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(110px,1fr))",gap:8}}>
-                  {[{label:"Avg Gold",val:st.avgGold,col:"#f9ca24"},
+                  {[{label:"Avg Gold",val:st.avgGold,col:"var(--gold)"},
                     {label:"Avg Dmg",val:st.avgDmg,col:"#e17055"},
                     {label:"Avg DmgTkn",val:st.avgDtk,col:C.lose}].map(c=>(
                     <div key={c.label} style={{background:C.bgCard,borderRadius:8,padding:"8px",textAlign:"center"}}>
@@ -311,7 +311,7 @@ export function MatchupDetail({ rivalName, opponent, records, rivals, enemyRoste
                     <span style={{fontSize:10,color:C.textMuted,width:16}}>#{i+1}</span>
                     <HeroChip name={h} size={26} accentCol={"#e17055"} fontSize={12}/>
                   </div>
-                  <span style={{background:"#e17055"+"20",color:"#e17055",fontSize:10,
+                  <span style={{background:alpha("#e17055","20"),color:"#e17055",fontSize:10,
                     padding:"1px 8px",borderRadius:99,fontWeight:700}}>×{cnt}</span>
                 </div>
               ))}
@@ -356,7 +356,7 @@ export function MatchupDetail({ rivalName, opponent, records, rivals, enemyRoste
                         </td>
                         <td style={{padding:"6px 8px",textAlign:"center"}}>
                           <span style={{fontWeight:700,padding:"1px 8px",borderRadius:5,
-                            background:h.wr>=50?C.lose+"20":C.win+"20",color:h.wr>=50?C.lose:C.win}}>
+                            background:h.wr>=50?alpha(C.lose,"20"):alpha(C.win,"20"),color:h.wr>=50?C.lose:C.win}}>
                             {h.wr}%
                           </span>
                         </td>
@@ -401,7 +401,7 @@ export function MatchupDetail({ rivalName, opponent, records, rivals, enemyRoste
                         </td>
                         <td style={{padding:"6px 8px",textAlign:"center"}}>
                           <span style={{fontWeight:700,padding:"1px 8px",borderRadius:5,
-                            background:p.wr>=50?C.lose+"20":C.win+"20",color:p.wr>=50?C.lose:C.win}}>
+                            background:p.wr>=50?alpha(C.lose,"20"):alpha(C.win,"20"),color:p.wr>=50?C.lose:C.win}}>
                             {p.wr}%
                           </span>
                         </td>
@@ -433,7 +433,7 @@ export function MatchupDetail({ rivalName, opponent, records, rivals, enemyRoste
                   <div key={t} style={{display:"flex",justifyContent:"space-between",alignItems:"center",
                     padding:"5px 8px",background:i%2===0?"transparent":C.bgCard,borderRadius:6,marginBottom:2}}>
                     <span style={{fontWeight:700,fontSize:12,color:C.primaryLight}}>{t}</span>
-                    <span style={{background:C.primary+"25",color:C.primaryLight,fontSize:10,
+                    <span style={{background:alpha(C.primary,"25"),color:C.primaryLight,fontSize:10,
                       padding:"1px 8px",borderRadius:99,fontWeight:700}}>×{cnt}</span>
                   </div>
                 ))}

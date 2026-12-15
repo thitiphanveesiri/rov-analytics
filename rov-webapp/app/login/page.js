@@ -1,13 +1,16 @@
 "use client";
+import { Swords } from "lucide-react";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
+import { alpha } from "@/lib/theme";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const C = {
-  bg: "#0a0a16", panel: "#14112a", card: "#1a1535", border: "#1e1640",
-  primary: "#6C5CE7", primaryLight: "#a29bfe",
-  textMain: "#e8e8f0", textMuted: "#6b6b8a", lose: "#fd79a8",
+  bg: "var(--bg)", panel: "var(--panel)", card: "var(--card)", border: "var(--border)",
+  primary: "var(--primary)", primaryLight: "var(--accent)",
+  textMain: "var(--text)", textMuted: "var(--muted)", lose: "var(--lose)",
 };
 
 export default function LoginPage() {
@@ -17,6 +20,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -43,6 +47,8 @@ export default function LoginPage() {
           : res.error
       );
     } else {
+      setSuccess(true);
+      await new Promise(r => setTimeout(r, 700)); // let the success wipe finish
       router.push("/");
       router.refresh();
     }
@@ -54,12 +60,13 @@ export default function LoginPage() {
       display: "flex", alignItems: "center", justifyContent: "center",
       fontFamily: "'Segoe UI',sans-serif", padding: 20,
     }}>
-      <div style={{
+      <ThemeToggle style={{ position: "fixed", top: 12, right: 12 }} />
+      <div className="rise-in" style={{
         background: C.panel, border: `1px solid ${C.border}`, borderRadius: 16,
         padding: "32px 28px", width: 360, maxWidth: "100%",
       }}>
         <div style={{ textAlign: "center", marginBottom: 24 }}>
-          <div style={{ fontSize: 36, marginBottom: 8 }}>🦅</div>
+          <Swords size={36}  style={{ color:C.primaryLight,marginBottom: 8 }} />
           <div style={{ fontWeight: 900, fontSize: 18, letterSpacing: 1, color: C.primaryLight }}>
             PRO TEAM ANALYTICS
           </div>
@@ -100,9 +107,10 @@ export default function LoginPage() {
             </div>
           </div>
 
+          {success && <div className="login-success" role="status"><span>เข้าสู่ระบบแล้ว</span></div>}
           {error && (
-            <div style={{
-              background: C.lose + "15", border: `1px solid ${C.lose}40`, color: C.lose,
+            <div className="shake" role="alert" style={{
+              background: alpha(C.lose,"15"), border: `1px solid ${alpha(C.lose,"40")}`, color: C.lose,
               borderRadius: 8, padding: "8px 12px", fontSize: 12, marginBottom: 14,
             }}>
               ⚠️ {error}
@@ -111,7 +119,7 @@ export default function LoginPage() {
 
           <button type="submit" disabled={loading}
             style={{
-              width: "100%", background: loading ? "#2a2550" : `linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+              width: "100%", background: loading ? "var(--strong)" : `linear-gradient(135deg,${C.primary},#a93f12)`,
               color: "#fff", border: "none", borderRadius: 9, padding: "11px 0",
               cursor: loading ? "not-allowed" : "pointer", fontWeight: 800, fontSize: 14,
             }}>

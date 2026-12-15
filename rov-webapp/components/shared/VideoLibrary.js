@@ -1,4 +1,5 @@
 "use client";
+import { Video } from "lucide-react";
 // components/shared/VideoLibrary.js
 // ── Extracted from components/RovApp.js ──
 // The whole video module, moved verbatim (no logic changes) — the source
@@ -11,7 +12,7 @@
 // access, just props + callbacks, same pattern as SchedulePage.
 
 import { useState, useEffect, useRef } from "react";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 
 // ═══════════════════════════════════════════
 //  VIDEO LIBRARY (merged module)
@@ -19,7 +20,7 @@ import { C, iStyle } from "@/lib/theme";
 
 
 const TAG_COLORS = {
-  drill:"#6C5CE7", review:"#00cec9", scrim:"#fdcb6e",
+  drill:"var(--primary)", review:"var(--win)", scrim:"var(--gold)",
   tutorial:"#00b894", highlight:"#e17055",
 };
 
@@ -60,7 +61,7 @@ function VideoEmbed({ src, title }) {
   const info = getVideoInfo(src);
 
   if (!info) return (
-    <div style={{width:"100%",aspectRatio:"16/9",background:"#080614",
+    <div style={{width:"100%",aspectRatio:"16/9",background:"var(--deep)",
       borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",
       color:C.textMuted,fontSize:12}}>
       ❌ URL ไม่ถูกต้อง
@@ -69,7 +70,7 @@ function VideoEmbed({ src, title }) {
 
   // YouTube fallback card — shown when embed is blocked (private/unlisted with embedding disabled)
   const YouTubeFallback = ({ url }) => (
-    <div style={{width:"100%",aspectRatio:"16/9",background:"#0f0f0f",
+    <div style={{width:"100%",aspectRatio:"16/9",background:"var(--bg)",
       borderRadius:8,display:"flex",flexDirection:"column",
       alignItems:"center",justifyContent:"center",gap:14}}>
       <div style={{fontSize:36}}>▶️</div>
@@ -102,7 +103,7 @@ function VideoEmbed({ src, title }) {
     </video>
   );
   if (info.type==="link") return (
-    <div style={{width:"100%",aspectRatio:"16/9",background:"#0f0f0f",borderRadius:8,
+    <div style={{width:"100%",aspectRatio:"16/9",background:"var(--bg)",borderRadius:8,
       display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:12}}>
       <div style={{fontSize:13,color:C.textMuted,textAlign:"center",padding:"0 20px"}}>
         เว็บนี้ไม่อยู่ในรายการที่ฝังในแอปได้ — กดเพื่อเปิดในแท็บใหม่
@@ -128,7 +129,7 @@ function TimestampedNote({ note, onSeek }) {
   // split on [MM:SS] or [H:MM:SS] patterns
   const parts = note.split(/(\[\d{1,2}:\d{2}(?::\d{2})?\])/g);
   return (
-    <div style={{marginTop:10,background:C.primary+"12",borderRadius:8,
+    <div style={{marginTop:10,background:alpha(C.primary,"12"),borderRadius:8,
       padding:"8px 12px",fontSize:12,color:C.primaryLight,lineHeight:2}}>
       📝{" "}
       {parts.map((part, i) => {
@@ -142,7 +143,7 @@ function TimestampedNote({ note, onSeek }) {
         return (
           <button key={i} onClick={()=>onSeek(secs)}
             title={`กระโดดไปที่ ${part.slice(1,-1)}`}
-            style={{background:C.primary+"40",border:`1px solid ${C.primary}`,
+            style={{background:alpha(C.primary,"40"),border:`1px solid ${C.primary}`,
               color:C.primaryLight,borderRadius:5,padding:"1px 7px",
               cursor:"pointer",fontSize:11,fontWeight:800,margin:"0 2px",
               fontFamily:"monospace"}}>
@@ -248,7 +249,7 @@ function VideoDrawOverlay({ active }) {
           cursor: active ? (tool==="erase" ? "cell" : "crosshair") : "default", touchAction:"none"}}/>
       {active && (
         <div style={{position:"absolute", bottom:8, left:8, display:"flex", gap:6,
-          background:"rgba(10,10,22,0.85)", borderRadius:10, padding:"6px 8px", alignItems:"center"}}>
+          background:"rgba(var(--bg-rgb),0.85)", borderRadius:10, padding:"6px 8px", alignItems:"center"}}>
           {DRAW_COLORS.map(c => (
             <button key={c} onClick={()=>{setColor(c); setTool("pen");}}
               style={{width:20, height:20, borderRadius:"50%", background:c, cursor:"pointer",
@@ -260,7 +261,7 @@ function VideoDrawOverlay({ active }) {
             style={{width:22, height:22, borderRadius:6, cursor:"pointer", fontSize:12,
               display:"flex", alignItems:"center", justifyContent:"center",
               background: tool==="erase" ? "#fff" : "transparent",
-              color: tool==="erase" ? "#0a0a16" : "#fff",
+              color: tool==="erase" ? "var(--bg)" : "#fff",
               border: `1.5px solid ${tool==="erase" ? "#fff" : C.border}`, marginLeft:2}}>
             ⌫
           </button>
@@ -337,7 +338,7 @@ function VideoCard({ v, onDelete, onEdit, forceOpen, onForceOpenHandled }) {
             {v.date&&<span style={{fontSize:10,color:C.textMuted}}>{v.date}</span>}
             {(v.tags||[]).map(t=>(
               <span key={t} style={{fontSize:9,padding:"1px 7px",borderRadius:99,fontWeight:700,
-                background:(TAG_COLORS[t]||C.primary)+"20",color:TAG_COLORS[t]||C.primary}}>
+                background:alpha((TAG_COLORS[t]||C.primary),"20"),color:TAG_COLORS[t]||C.primary}}>
                 {t}
               </span>
             ))}
@@ -350,7 +351,7 @@ function VideoCard({ v, onDelete, onEdit, forceOpen, onForceOpenHandled }) {
             ✏️
           </button>
           <button onClick={e=>{e.stopPropagation();if(window.confirm("ลบวิดีโอนี้?"))onDelete();}}
-            style={{background:C.lose+"20",border:`1px solid ${C.lose}30`,color:C.lose,
+            style={{background:alpha(C.lose,"20"),border:`1px solid ${alpha(C.lose,"30")}`,color:C.lose,
               borderRadius:7,padding:"3px 10px",cursor:"pointer",fontSize:11}}>
             🗑️
           </button>
@@ -376,7 +377,7 @@ function VideoCard({ v, onDelete, onEdit, forceOpen, onForceOpenHandled }) {
               {TAGS.map(t=>(
                 <button key={t} onClick={()=>setEditData(p=>({...p,
                   tags:(p.tags||[]).includes(t)?(p.tags||[]).filter(x=>x!==t):[...(p.tags||[]),t]}))}
-                  style={{background:(editData.tags||[]).includes(t)?(TAG_COLORS[t]||C.primary)+"30":"transparent",
+                  style={{background:(editData.tags||[]).includes(t)?alpha((TAG_COLORS[t]||C.primary),"30"):"transparent",
                     border:`1px solid ${(editData.tags||[]).includes(t)?(TAG_COLORS[t]||C.primary):C.border}`,
                     color:(editData.tags||[]).includes(t)?(TAG_COLORS[t]||C.primary):C.textMuted,
                     borderRadius:99,padding:"3px 10px",cursor:"pointer",fontSize:11,fontWeight:700}}>
@@ -435,7 +436,7 @@ function VideoCard({ v, onDelete, onEdit, forceOpen, onForceOpenHandled }) {
           {v.note&&(
             v.note.match(/\[\d{1,2}:\d{2}(?::\d{2})?\]/)
               ? <TimestampedNote note={v.note} onSeek={seekTo}/>
-              : <div style={{marginTop:10,background:C.primary+"12",borderRadius:8,
+              : <div style={{marginTop:10,background:alpha(C.primary,"12"),borderRadius:8,
                   padding:"8px 12px",fontSize:12,color:C.primaryLight,lineHeight:1.6}}>
                   📝 {v.note}
                 </div>
@@ -501,11 +502,11 @@ export function VideoLibrary({ videos=[], onAddVideo, onUpdateVideo, onDeleteVid
     <div>
       {/* page header */}
       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6,flexWrap:"wrap"}}>
-        <h2 style={{margin:0,fontSize:24,fontWeight:800}}>🎬 Video Library</h2>
+        <h2 style={{margin:0,fontSize:24,fontWeight:800}}><Video size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Video Library</h2>
         <span style={{background:C.primary,color:"#fff",fontSize:10,padding:"2px 8px",
           borderRadius:99,fontWeight:700}}>{videos.length} วิดีโอ</span>
         <button onClick={()=>setShowAdd(v=>!v)}
-          style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+          style={{marginLeft:"auto",background:`linear-gradient(135deg,${C.primary},#a93f12)`,
             color:"#fff",border:"none",borderRadius:9,padding:"7px 18px",
             cursor:"pointer",fontWeight:800,fontSize:13}}>
           + เพิ่มวิดีโอ
@@ -585,7 +586,7 @@ export function VideoLibrary({ videos=[], onAddVideo, onUpdateVideo, onDeleteVid
                 {TAGS.map(t=>(
                   <button key={t} onClick={()=>setForm(p=>({...p,
                     tags:(p.tags||[]).includes(t)?(p.tags||[]).filter(x=>x!==t):[...(p.tags||[]),t]}))}
-                    style={{background:(form.tags||[]).includes(t)?(TAG_COLORS[t]||C.primary)+"30":"transparent",
+                    style={{background:(form.tags||[]).includes(t)?alpha((TAG_COLORS[t]||C.primary),"30"):"transparent",
                       border:`1px solid ${(form.tags||[]).includes(t)?(TAG_COLORS[t]||C.primary):C.border}`,
                       color:(form.tags||[]).includes(t)?(TAG_COLORS[t]||C.primary):C.textMuted,
                       borderRadius:99,padding:"4px 14px",cursor:"pointer",fontSize:12,fontWeight:700}}>
@@ -612,7 +613,7 @@ export function VideoLibrary({ videos=[], onAddVideo, onUpdateVideo, onDeleteVid
 
             <div style={{display:"flex",gap:8}}>
               <button onClick={addVideo}
-                style={{background:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+                style={{background:`linear-gradient(135deg,${C.primary},#a93f12)`,
                   color:"#fff",border:"none",borderRadius:9,padding:"8px 24px",
                   cursor:"pointer",fontWeight:800,fontSize:13}}>
                 ✅ เพิ่มวิดีโอ
@@ -641,7 +642,7 @@ export function VideoLibrary({ videos=[], onAddVideo, onUpdateVideo, onDeleteVid
           <div style={{display:"flex",gap:4}}>
             {["all",...TAGS].map(t=>(
               <button key={t} onClick={()=>setFilterTag(t)} style={{
-                background:filterTag===t?(t==="all"?C.primary:TAG_COLORS[t]||C.primary)+"30":"transparent",
+                background:filterTag===t?alpha((t==="all"?C.primary:TAG_COLORS[t]||C.primary),"30"):"transparent",
                 border:`1px solid ${filterTag===t?(t==="all"?C.primary:TAG_COLORS[t]||C.primary):C.border}`,
                 color:filterTag===t?(t==="all"?C.primaryLight:TAG_COLORS[t]||C.primary):C.textMuted,
                 borderRadius:99,padding:"4px 12px",cursor:"pointer",fontSize:11,fontWeight:700}}>

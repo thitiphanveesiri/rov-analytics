@@ -116,3 +116,6 @@ export async function checkRateLimit(key, max, windowSeconds) {
 
 // Exposed for tests only — not used by application code.
 export const __internal = { memoryStore, sweepMemoryStore, SWEEP_STALE_MS };
+
+export const getIP = (req) =>
+  req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";

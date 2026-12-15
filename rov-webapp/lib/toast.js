@@ -35,9 +35,9 @@ export function ToastProvider({ children }) {
 
   const colors = {
     success: { bg:"#00b894", text:"#fff" },
-    error:   { bg:"#fd79a8", text:"#fff" },
-    info:    { bg:"#6C5CE7", text:"#fff" },
-    warning: { bg:"#fdcb6e", text:"#1a1a2e" },
+    error:   { bg:"var(--lose)", text:"#fff" },
+    info:    { bg:"var(--primary)", text:"#fff" },
+    warning: { bg:"var(--gold)", text:"var(--panel)" },
   };
 
   return (

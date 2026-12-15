@@ -1,5 +1,5 @@
 "use client";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HERO_DATA, ROLES_PICK } from "@/lib/heroes";
 import { normalizeDuration } from "@/lib/duration";
 import { useState } from "react";
@@ -67,17 +67,17 @@ export function UnifiedStatsEditor({ ourPicks, enemyPicks, gameStats, onChangeSt
   );
 
   return (
-    <div style={{background:"#080614",borderRadius:10,overflow:"hidden",border:`1px solid ${C.border}`}}>
+    <div style={{background:"var(--deep)",borderRadius:10,overflow:"hidden",border:`1px solid ${C.border}`}}>
       <ScoreboardImport ourPicks={ourPicks} enemyPicks={enemyPicks} gameStats={gameStats} onChangeStats={onChangeStats}/>
       {hasScore && hasAnyStat > 0 && (
-        <div style={{padding:"10px 12px",background:"#0f0c22",borderBottom:`1px solid ${C.border}`,
+        <div style={{padding:"10px 12px",background:"var(--deep)",borderBottom:`1px solid ${C.border}`,
           display:"flex",flexWrap:"wrap",gap:8}}>
           {checks.map(c=>{
             const ok = c.actual === c.expected;
             return (
               <div key={c.label} style={{display:"flex",alignItems:"center",gap:5,
-                background: ok ? C.win+"15" : C.lose+"15",
-                border:`1px solid ${ok?C.win:C.lose}40`,borderRadius:7,padding:"4px 9px"}}>
+                background: ok ? alpha(C.win,"15") : alpha(C.lose,"15"),
+                border:`1px solid ${alpha(ok?C.win:C.lose,"40")}`,borderRadius:7,padding:"4px 9px"}}>
                 <span style={{fontSize:11}}>{ok?"✅":"⚠️"}</span>
                 <span style={{fontSize:10,color:C.textMuted}}>{c.label}:</span>
                 <span style={{fontSize:11,fontWeight:800,color:ok?C.win:C.lose}}>
@@ -91,7 +91,7 @@ export function UnifiedStatsEditor({ ourPicks, enemyPicks, gameStats, onChangeSt
       <div style={{overflowX:"auto"}}>
         <table style={{width:"100%",borderCollapse:"collapse",minWidth:560}}>
           <thead>
-            <tr style={{background:"#0f0c22"}}>
+            <tr style={{background:"var(--deep)"}}>
               <th style={{textAlign:"left",padding:"8px 10px",fontWeight:700,fontSize:10,color:C.textMuted,whiteSpace:"nowrap"}}>
                 ผู้เล่น / Hero
               </th>
@@ -107,7 +107,7 @@ export function UnifiedStatsEditor({ ourPicks, enemyPicks, gameStats, onChangeSt
               return [
                 <tr key={`hdr-${side}`}>
                   <td colSpan={6} style={{padding:"6px 10px",
-                    background: col + "12",
+                    background: alpha(col,"12"),
                     fontSize:10, fontWeight:800, color:col, letterSpacing:1}}>
                     {label}
                   </td>
@@ -129,7 +129,7 @@ export function UnifiedStatsEditor({ ourPicks, enemyPicks, gameStats, onChangeSt
                             value={getVal(side, idx, field)}
                             onChange={e => setVal(side, idx, field, e.target.value)}
                             placeholder="0"
-                            style={{width:fieldWidth[field],background:"#0a0816",border:`1px solid ${C.border}`,
+                            style={{width:fieldWidth[field],background:"var(--deep)",border:`1px solid ${C.border}`,
                               color:C.textMain,borderRadius:5,padding:"4px 5px",
                               fontSize:12,textAlign:"center",outline:"none"}}
                           />

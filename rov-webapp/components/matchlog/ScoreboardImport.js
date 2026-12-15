@@ -119,7 +119,7 @@ export default function ScoreboardImport({ ourPicks, enemyPicks, gameStats, onCh
     borderRadius: 7, padding: "5px 12px", cursor: "pointer", fontSize: 11, fontWeight: 700 };
 
   return (
-    <div style={{ padding: "10px 12px", background: "#0f0c22", borderBottom: `1px solid ${C.border}` }}
+    <div style={{ padding: "10px 12px", background: "var(--deep)", borderBottom: `1px solid ${C.border}` }}
       onPaste={e => { const fs = [...(e.clipboardData?.files || [])].filter(x => x.type.startsWith("image/")); if (fs.length) { e.preventDefault(); handleFiles(fs); } }}
       tabIndex={0}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>

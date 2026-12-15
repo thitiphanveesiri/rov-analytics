@@ -1,5 +1,5 @@
 "use client";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { ROLE_COLOR } from "@/lib/heroes";
 import { formatDurationDisplay } from "@/lib/duration";
@@ -33,11 +33,11 @@ export function ScoutCard({ sm, onDelete, onUpdateGame }) {
         </div>
         <span style={{fontSize:11,color:C.textMuted}}>{sm.date}</span>
         <span style={{fontSize:11,padding:"2px 9px",borderRadius:99,fontWeight:700,
-          background:C.primary+"20",color:C.primaryLight}}>{sm.boType}</span>
+          background:alpha(C.primary,"20"),color:C.primaryLight}}>{sm.boType}</span>
         {sm.category==="tournament"
-          ? <span style={{background:"#f9ca24"+"30",border:"1px solid #f9ca24"+"60",color:"#f9ca24",
+          ? <span style={{background:alpha("var(--gold)","30"),border:"1px solid var(--gold)"+"60",color:"var(--gold)",
               borderRadius:99,padding:"2px 9px",fontSize:10,fontWeight:800}}>🏆 แข่ง</span>
-          : <span style={{background:C.border+"40",color:C.textMuted,
+          : <span style={{background:alpha(C.border,"40"),color:C.textMuted,
               borderRadius:99,padding:"2px 9px",fontSize:10,fontWeight:700}}>🏋️ ซ้อม</span>
         }
         <div style={{marginLeft:"auto",display:"flex",gap:12,alignItems:"center"}}>
@@ -76,7 +76,7 @@ export function ScoutCard({ sm, onDelete, onUpdateGame }) {
                 <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10,flexWrap:"wrap"}}>
                   <span style={{fontWeight:800,fontSize:12,color:C.primaryLight}}>Game {gi+1}</span>
                   <span style={{padding:"2px 10px",borderRadius:99,fontSize:11,fontWeight:800,
-                    background:C.win+"20",color:C.win}}>🏆 {winner}</span>
+                    background:alpha(C.win,"20"),color:C.win}}>🏆 {winner}</span>
                   <button onClick={()=>setEditingGameIdx(gi)}
                     style={{marginLeft:"auto",background:"transparent",border:`1px solid ${C.border}`,
                       color:C.textMuted,borderRadius:6,padding:"2px 9px",cursor:"pointer",fontSize:10,fontWeight:700}}>
@@ -105,7 +105,7 @@ export function ScoutCard({ sm, onDelete, onUpdateGame }) {
                   {g.tags&&g.tags.length>0&&(
                     <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>
                       {g.tags.map(t=>(
-                        <span key={t} style={{background:C.primary+"20",color:C.primaryLight,
+                        <span key={t} style={{background:alpha(C.primary,"20"),color:C.primaryLight,
                           fontSize:9,padding:"1px 7px",borderRadius:99,fontWeight:700}}>{t}</span>
                       ))}
                     </div>
@@ -146,7 +146,7 @@ export function ScoutCard({ sm, onDelete, onUpdateGame }) {
                     {label:`🔵 ${sm.teamA}`,picks:g.picksA,stats:g.statsA||{},col:C.blue},
                     {label:`🔴 ${sm.teamB}`,picks:g.picksB,stats:g.statsB||{},col:C.red},
                   ].map(({label,picks,stats,col})=>(
-                    <div key={label} style={{background:"#0e0b1e",borderRadius:8,padding:"8px 10px"}}>
+                    <div key={label} style={{background:"var(--deep)",borderRadius:8,padding:"8px 10px"}}>
                       <div style={{fontSize:10,color:col,fontWeight:700,marginBottom:6}}>{label}</div>
                       {(picks||[]).filter(s=>s.hero).map((s,i)=>{
                         const ps = stats[i]||{};
@@ -160,15 +160,15 @@ export function ScoutCard({ sm, onDelete, onUpdateGame }) {
                               <span style={{fontSize:9,color:ROLE_COLOR[s.role]||col,width:44}}>{s.role}</span>
                               <span style={{fontSize:11,fontWeight:700,flex:1}}>{s.hero?.name||"—"}</span>
                               {s.player&&<span style={{fontSize:9,color:C.textMuted}}>{s.player}</span>}
-                              {kda&&<span style={{fontSize:9,color:"#fdcb6e",fontWeight:700}}>KDA {kda}</span>}
+                              {kda&&<span style={{fontSize:9,color:"var(--gold)",fontWeight:700}}>KDA {kda}</span>}
                             </div>
                             {hasPs&&(
                               <div style={{display:"flex",gap:6,marginLeft:50,marginTop:1}}>
-                                <span style={{fontSize:9,color:"#00cec9"}}>{ps.kills??"-"}K</span>
+                                <span style={{fontSize:9,color:"var(--win)"}}>{ps.kills??"-"}K</span>
                                 <span style={{fontSize:9,color:C.lose}}>{ps.deaths??"-"}D</span>
-                                <span style={{fontSize:9,color:"#a29bfe"}}>{ps.assists??"-"}A</span>
+                                <span style={{fontSize:9,color:"var(--accent)"}}>{ps.assists??"-"}A</span>
                                 {ps.damage&&<span style={{fontSize:9,color:"#e17055"}}>{Number(ps.damage).toLocaleString()} dmg</span>}
-                                {ps.damageTaken&&<span style={{fontSize:9,color:"#fd79a8"}}>{Number(ps.damageTaken).toLocaleString()} tkn</span>}
+                                {ps.damageTaken&&<span style={{fontSize:9,color:"var(--lose)"}}>{Number(ps.damageTaken).toLocaleString()} tkn</span>}
                               </div>
                             )}
                           </div>
@@ -179,7 +179,7 @@ export function ScoutCard({ sm, onDelete, onUpdateGame }) {
                 </div>
 
                 {g.note&&(
-                  <div style={{background:C.primary+"12",borderRadius:7,padding:"6px 10px",
+                  <div style={{background:alpha(C.primary,"12"),borderRadius:7,padding:"6px 10px",
                     fontSize:11,color:C.primaryLight,marginTop:6}}>
                     📝 {g.note}
                   </div>
@@ -196,12 +196,12 @@ export function ScoutCard({ sm, onDelete, onUpdateGame }) {
           })}
           <div style={{display:"flex",gap:8,marginTop:4}}>
             <button onClick={()=>setShowSummary(true)}
-              style={{background:"transparent",border:`1px solid ${C.border}`,color:"#feca57",
+              style={{background:"transparent",border:`1px solid ${C.border}`,color:"var(--gold)",
                 borderRadius:7,padding:"5px 14px",cursor:"pointer",fontSize:11,fontWeight:700}}>
               📸 สรุปภาพรวม Draft
             </button>
             <button onClick={()=>{if(window.confirm("ลบ Scout record นี้?"))onDelete(sm.id);}}
-              style={{background:C.lose+"15",border:`1px solid ${C.lose}30`,color:C.lose,
+              style={{background:alpha(C.lose,"15"),border:`1px solid ${alpha(C.lose,"30")}`,color:C.lose,
                 borderRadius:7,padding:"5px 14px",cursor:"pointer",fontSize:11,fontWeight:700}}>
               🗑️ ลบ
             </button>

@@ -2,17 +2,10 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimit, getIP } from "@/lib/rateLimit";
 
 // จำกัด 5 register request ต่อ IP ต่อ 15 นาที
 // (ใช้ Upstash Redis ถ้าตั้งค่าไว้ ไม่งั้น fallback เป็น in-memory ต่อ instance)
-function getIP(req) {
-  return (
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "unknown"
-  );
-}
 
 // ── Length caps ──
 // เดิมมีแค่ email ที่ผ่าน regex format check และ password ที่มีแค่ "ขั้นต่ำ" (>=6)

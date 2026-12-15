@@ -1,4 +1,5 @@
 "use client";
+import { ChartLine } from "lucide-react";
 // components/shared/Analytics.js
 // ── Extracted from components/RovApp.js ──
 // Draft Patterns / Win Rate by Role / Patch Timeline tabs — fetches from
@@ -8,7 +9,7 @@
 // the 3 tabs) are internal implementation detail.
 
 import { useState, useEffect } from "react";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { ROLE_COLOR } from "@/lib/heroes";
 import { HeroChip } from "@/components/shared/HeroChip";
 
@@ -77,7 +78,7 @@ function DraftPatternsTab({ rivals }) {
                   <div style={{display:"flex",gap:8,alignItems:"center"}}>
                     <span style={{fontSize:10,color:C.textMuted}}>{b.banCount} ครั้ง</span>
                     <span style={{fontSize:11,fontWeight:700,padding:"1px 8px",borderRadius:5,
-                      background:C.ban+"20",color:C.ban}}>{b.banRate}%</span>
+                      background:alpha(C.ban,"20"),color:C.ban}}>{b.banRate}%</span>
                   </div>
                 </div>
               ))}
@@ -95,7 +96,7 @@ function DraftPatternsTab({ rivals }) {
                     <span style={{fontSize:10,color:C.textMuted}}>{p.pickCount} ครั้ง ({p.pickRate}%)</span>
                     {p.ourWinRateWhenPicked!=null && (
                       <span style={{fontSize:11,fontWeight:700,padding:"1px 8px",borderRadius:5,
-                        background:p.ourWinRateWhenPicked>=50?C.lose+"20":C.win+"20",
+                        background:p.ourWinRateWhenPicked>=50?alpha(C.lose,"20"):alpha(C.win,"20"),
                         color:p.ourWinRateWhenPicked>=50?C.lose:C.win}}>
                         เราชนะ {p.ourWinRateWhenPicked}%
                       </span>
@@ -203,7 +204,7 @@ function WinRateByRoleTab({ rivals, roster }) {
                         <td style={{padding:"6px 8px",textAlign:"center",color:C.textMuted}}>{h.games}</td>
                         <td style={{padding:"6px 8px",textAlign:"center"}}>
                           <span style={{fontWeight:700,padding:"1px 8px",borderRadius:5,
-                            background:h.winRate>=50?C.win+"20":C.lose+"20",color:h.winRate>=50?C.win:C.lose}}>
+                            background:h.winRate>=50?alpha(C.win,"20"):alpha(C.lose,"20"),color:h.winRate>=50?C.win:C.lose}}>
                             {h.winRate}%
                           </span>
                         </td>
@@ -263,7 +264,7 @@ function PatchTimelineTab({ isAdmin }) {
         <div style={{background:C.bgPanel,border:`1px solid ${C.border}`,borderRadius:14,padding:18,marginBottom:16}}>
           <div style={{fontWeight:800,fontSize:13,color:C.primaryLight,marginBottom:4}}>📈 Win Rate ตาม Patch</div>
           {!data.hasPatchHistory && (
-            <div style={{fontSize:11,color:"#feca57",marginBottom:12}}>
+            <div style={{fontSize:11,color:"var(--gold)",marginBottom:12}}>
               ⚠️ ยังไม่ได้ log patch version ไว้ — ทุกเกมจะถูกนับรวมเป็น "unknown" ก่อน
             </div>
           )}
@@ -358,14 +359,14 @@ export function AnalyticsPage({ rivals, roster, isAdmin }) {
 
   return (
     <div style={{padding:"0 24px 40px",maxWidth:1000,margin:"0 auto"}}>
-      <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}>📈 Analytics</h2>
+      <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}><ChartLine size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Analytics</h2>
       <p style={{margin:"0 0 16px",color:C.textMuted,fontSize:13}}>
         วิเคราะห์เชิงลึกจากข้อมูลแมตช์ทั้งหมด (คำนวณฝั่ง server)
       </p>
       <div style={{display:"flex",gap:6,marginBottom:20,flexWrap:"wrap"}}>
         {TABS.map(t=>(
           <button key={t.id} onClick={()=>setTab(t.id)}
-            style={{background:tab===t.id?C.primary+"30":"transparent",
+            style={{background:tab===t.id?alpha(C.primary,"30"):"transparent",
               border:`1px solid ${tab===t.id?C.primary:C.border}`,
               color:tab===t.id?C.primaryLight:C.textMuted,borderRadius:99,
               padding:"7px 16px",cursor:"pointer",fontSize:13,fontWeight:700}}>

@@ -1,4 +1,8 @@
 "use client";
+import { Calendar, ChartLine, CircleHelp, ClipboardList, Dumbbell, Flame, Images, LayoutDashboard, Map as MapIcon, NotebookPen, Settings, Swords, Target, User, Users, UsersRound, Video } from "lucide-react";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
+import { HeroesPage } from "@/components/shared/HeroesPage";
+import { heroStats, autoTiers } from "@/lib/heroStats";
 import { matchTime } from "@/lib/matchTime";
 import { printRivalBrief } from "@/components/matchlog/rivalBrief";
 import { useState, useEffect, useReducer, useCallback, useMemo, useRef } from "react";
@@ -13,7 +17,7 @@ import { deleteBlobUrls } from "@/lib/blobCleanup";
 import { compressImage } from "@/lib/imageCompress";
 import { HERO_DATA } from "@/lib/heroes";
 import { HeroPhotosContext } from "@/lib/useHeroImage";
-import { C, iStyle } from "@/lib/theme";
+import { C, iStyle, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { PhotoPicker, ImageCropModal } from "@/components/shared/PlayerMedia";
 import { ToastProvider, useToast } from "@/lib/toast";
@@ -51,7 +55,7 @@ import { useIsMobile, usePatchVersions } from "@/components/common/hooks";
 //    case (someone just checking Overview/Roster). Each shows a small
 //    loading placeholder while its chunk downloads.
 const LazyLoadingPlaceholder = () => (
-  <div style={{padding:60,textAlign:"center",color:"#6b6b8a",fontSize:13}}>กำลังโหลด...</div>
+  <div style={{padding:60,textAlign:"center",color:"var(--muted)",fontSize:13}}>กำลังโหลด...</div>
 );
 const SchedulePage = dynamic(
   () => import("@/components/shared/SchedulePage").then(m => m.SchedulePage),
@@ -117,7 +121,7 @@ function TransferDropZone({ draggingPlayer, draggingFromTeam, ourTeamName, ourTe
       }}
       style={{position:"fixed",top:8,left:16,right:16,maxWidth:960,margin:"0 auto",zIndex:40,
       maxHeight:"55vh",overflowY:"auto",overscrollBehavior:"contain",
-      background:C.bgPanel,border:`2px dashed ${C.primary}70`,borderRadius:14,
+      background:C.bgPanel,border:`2px dashed ${alpha(C.primary,"70")}`,borderRadius:14,
       padding:"12px 14px",boxShadow:"0 8px 24px rgba(0,0,0,0.35)"}}>
       <div style={{fontSize:12,fontWeight:800,color:C.primaryLight,marginBottom:10,textAlign:"center"}}>
         📥 ปล่อย "{draggingPlayer}" ที่ทีมที่ต้องการย้ายไป
@@ -593,7 +597,7 @@ function RovAppInner() {
         <td>${m.category==="tournament"?"🏆 แข่ง":"🏋️ ซ้อม"}</td>
         <td><strong>vs ${escHtml(m.rivalName)}</strong></td>
         <td>${escHtml(m.boType||"BO1")}</td>
-        <td style="color:${w>t/2?"#00b894":"#fd79a8"};font-weight:700">${games.length>0?`${w}W-${t-w}L`:escHtml(m.result)}</td>
+        <td style="color:${w>t/2?"#00b894":"#e8697a"};font-weight:700">${games.length>0?`${w}W-${t-w}L`:escHtml(m.result)}</td>
         <td>${escHtml(m.note)}</td>
       </tr>`;
     }).join("");
@@ -601,15 +605,15 @@ function RovAppInner() {
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
     <title>Match Report — ${escHtml(app.teamName||"RoV Team")}</title>
     <style>
-      body{font-family:'Segoe UI',sans-serif;padding:24px;color:#1a1a2e}
-      h1{color:#6C5CE7;margin-bottom:4px}
+      body{font-family:'Segoe UI',sans-serif;padding:24px;color:#1f211e}
+      h1{color:#c4501c;margin-bottom:4px}
       .meta{color:#666;font-size:13px;margin-bottom:20px}
       .summary{display:flex;gap:20px;margin-bottom:20px}
       .stat{background:#f8f8ff;border-radius:8px;padding:12px 20px;text-align:center}
-      .stat .val{font-size:28px;font-weight:900;color:#6C5CE7}
+      .stat .val{font-size:28px;font-weight:900;color:#c4501c}
       .stat .lbl{font-size:11px;color:#666}
       table{width:100%;border-collapse:collapse}
-      th{background:#6C5CE7;color:#fff;padding:10px 8px;text-align:left;font-size:12px}
+      th{background:#c4501c;color:#fff;padding:10px 8px;text-align:left;font-size:12px}
       td{padding:8px;border-bottom:1px solid #eee;font-size:12px}
       tr:nth-child(even){background:#f9f9ff}
       @media print{body{padding:10px}}
@@ -798,22 +802,23 @@ function RovAppInner() {
   const objSummary = computeObjectiveSummary(allGames);
 
   const NAV = [
-    {id:"overview",icon:"📊",label:"Overview"},
-    {id:"mystats", icon:"👤",label:"My Stats"},
-    {id:"practice",icon:"🏋️",label:"Practice"},
-    {id:"analytics",icon:"📈",label:"Analytics"},
-    {id:"heatmap", icon:"🔥",label:"Heatmap"},
-    {id:"draft",   icon:"⚔️",label:"Live Draft", coachOnly:true},
-    {id:"matches", icon:"📋",label:"Match Log"},
-    {id:"rivals",  icon:"🎯",label:"Rivals"},
-    {id:"roster",  icon:"👥",label:"Roster"},
-    {id:"schedule",icon:"📅",label:"ตารางแข่ง"},
-    {id:"notes",   icon:"📝",label:"Notes"},
-    {id:"video",   icon:"🎬",label:"Video"},
-    {id:"board",   icon:"🗺️",label:"Whiteboard"},
-    {id:"heroimg", icon:"🦸",label:"Hero Images"},
-    {id:"help",    icon:"❓",label:"Help"},
-    {id:"admin",   icon:"⚙️",label:"Admin",    adminOnly:true},
+    {id:"overview",icon:LayoutDashboard,label:"Overview"},
+    {id:"mystats", icon:User,label:"My Stats"},
+    {id:"practice",icon:Dumbbell,label:"Practice"},
+    {id:"analytics",icon:ChartLine,label:"Analytics"},
+    {id:"heatmap", icon:Flame,label:"Heatmap"},
+    {id:"heroes",  icon:Users,label:"Heroes"},
+    {id:"draft",   icon:Swords,label:"Live Draft", coachOnly:true},
+    {id:"matches", icon:ClipboardList,label:"Match Log"},
+    {id:"rivals",  icon:Target,label:"Rivals"},
+    {id:"roster",  icon:UsersRound,label:"Roster"},
+    {id:"schedule",icon:Calendar,label:"ตารางแข่ง"},
+    {id:"notes",   icon:NotebookPen,label:"Notes"},
+    {id:"video",   icon:Video,label:"Video"},
+    {id:"board",   icon:MapIcon,label:"Whiteboard"},
+    {id:"heroimg", icon:Images,label:"Hero Images"},
+    {id:"help",    icon:CircleHelp,label:"Help"},
+    {id:"admin",   icon:Settings,label:"Admin",    adminOnly:true},
   ];
 
   // ── short aliases for readability ──
@@ -862,7 +867,7 @@ function RovAppInner() {
       <div style={{minHeight:"100vh",background:C.bgBase,color:C.textMain,
         display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",
         gap:14,fontFamily:"'Segoe UI',sans-serif"}}>
-        <div style={{fontSize:36}}>🦅</div>
+        <Swords size={36} style={{color:C.primaryLight}}/>
         <div style={{fontSize:14,color:C.textMuted}}>กำลังโหลดข้อมูล...</div>
         <div style={{width:120,height:3,background:C.bgPanel,borderRadius:99,overflow:"hidden"}}>
           <div style={{width:"40%",height:"100%",background:C.primary,borderRadius:99,
@@ -930,15 +935,15 @@ function RovAppInner() {
       )}
 
       {/* NAV */}
-      <div style={{background:"linear-gradient(90deg,#12072a,#0a0a16)",borderBottom:`1px solid ${C.border}`,
+      <div style={{background:"linear-gradient(90deg,var(--bg),var(--bg))",borderBottom:`1px solid ${C.border}`,
         padding:isMobile?"0 12px":"0 20px",display:"flex",alignItems:"center",height:56,position:"sticky",top:0,zIndex:200}}>
-        <span style={{fontSize:20,marginRight:8,flexShrink:0}}>🦅</span>
+        <Swords size={20}  style={{color:C.primaryLight,marginRight:8,flexShrink:0}}/>
         <span style={{fontWeight:900,fontSize:isMobile?13:17,letterSpacing:isMobile?0.5:1,color:C.primaryLight}}>
           {effectiveUser?.teamName || app.teamName || "ทีมของฉัน"}
         </span>
         {/* save status indicator */}
         <span style={{marginLeft:isMobile?8:12,fontSize:isMobile?14:11,color:
-          saveStatus==="saving"?C.primaryLight:saveStatus==="saved"?"#00b894":saveStatus==="error"?"#ff4757":saveStatus==="offline"?"#fdcb6e":C.textMuted,
+          saveStatus==="saving"?C.primaryLight:saveStatus==="saved"?"#00b894":saveStatus==="error"?"#ff4757":saveStatus==="offline"?"var(--gold)":C.textMuted,
           display:"flex",alignItems:"center",gap:4,transition:"opacity .3s",flexShrink:0,
           opacity:saveStatus==="idle"?0.4:1}}>
           {isMobile ? (
@@ -958,9 +963,11 @@ function RovAppInner() {
         </div>
         <div style={{flex:1}}/>
 
+        <ThemeToggle style={{marginRight:8}}/>
+
         {/* เมนู ☰ เดียวกันทุกขนาดจอ — กันเมนูล้น/ตกบรรทัดไม่สวยเมื่อเพิ่มเมนูใหม่ในอนาคต */}
         <button onClick={()=>setShowMobileMenu(v=>!v)}
-          style={{background:showMobileMenu?C.primary+"30":"transparent",
+          style={{background:showMobileMenu?alpha(C.primary,"30"):"transparent",
             border:`1px solid ${showMobileMenu?C.primary:C.border}`,
             color:showMobileMenu?C.primaryLight:C.textMain,borderRadius:8,
             padding:isMobile?"8px 12px":"8px 16px",cursor:"pointer",fontSize:isMobile?16:14,fontWeight:700,
@@ -971,19 +978,19 @@ function RovAppInner() {
 
       {/* ── เมนูแบบ dropdown เดียวกันทุกขนาดจอ (grid ยืดตามความกว้างจอ) ── */}
       {showMobileMenu && (
-        <div style={{position:"sticky",top:56,zIndex:199,background:"#0d0a1e",
+        <div className="drop-in" style={{position:"sticky",top:56,zIndex:199,background:"var(--deep)",
           borderBottom:`1px solid ${C.border}`,padding:isMobile?"10px 12px":"16px 20px",
           maxHeight:"calc(100vh - 56px)",overflowY:"auto"}}>
           <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(auto-fill,minmax(170px,1fr))",gap:6}}>
             {NAV.filter(n=>(!n.coachOnly || isCoach) && (!n.adminOnly || isAdmin)).map(n=>(
               <button key={n.id}
                 onClick={()=>{dispatchUI({type:"SET_PAGE",payload:n.id});setShowMobileMenu(false);}}
-                style={{background:page===n.id?C.primary+"30":"transparent",
-                  border:page===n.id?`1px solid ${C.primary}60`:"1px solid transparent",
+                style={{background:page===n.id?alpha(C.primary,"30"):"transparent",
+                  border:page===n.id?`1px solid ${alpha(C.primary,"60")}`:"1px solid transparent",
                   color:page===n.id?C.primaryLight:C.textMain,textAlign:"left",
                   padding:"12px 14px",cursor:"pointer",fontSize:isMobile?15:14,minHeight:44,
                   fontWeight:page===n.id?700:400,borderRadius:9}}>
-                {n.icon} {n.label}
+                <n.icon size={18} aria-hidden="true" style={{verticalAlign:"-4px",marginRight:10}}/>{n.label}
               </button>
             ))}
           </div>
@@ -993,15 +1000,15 @@ function RovAppInner() {
               display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
               {app.teamLogo && (
                 <LogoImg url={app.teamLogo} name={app.teamName||"ทีมเรา"} size={32}
-                  style={{border:`2px solid ${C.primary}40`}}/>
+                  style={{border:`2px solid ${alpha(C.primary,"40")}`}}/>
               )}
               <div style={{flex:1,minWidth:0}}>
                 <div style={{fontSize:13,color:C.textMain,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>
                   {effectiveUser.name || effectiveUser.email}
                 </div>
                 <span style={{fontSize:10,fontWeight:700,padding:"2px 7px",borderRadius:99,
-                  background: isAdmin?"#f9ca24"+"30":isCoach?C.primary+"30":C.border+"30",
-                  color:       isAdmin?"#f9ca24"  :isCoach?C.primaryLight:C.textMuted}}>
+                  background: isAdmin?alpha("var(--gold)","30"):isCoach?alpha(C.primary,"30"):alpha(C.border,"30"),
+                  color:       isAdmin?"var(--gold)"  :isCoach?C.primaryLight:C.textMuted}}>
                   {isAdmin?"👑 Admin":isCoach?"🎓 Coach":"👤 Member"}
                 </span>
               </div>
@@ -1022,7 +1029,7 @@ function RovAppInner() {
 
       {/* ── PENDING APPROVAL BANNER — คนเข้าทีมผ่าน invite code ที่ยังไม่ได้รับอนุมัติ ── */}
       {app.pending && (
-        <div style={{margin:"10px 16px",background:C.primary+"15",border:`1px solid ${C.primary}50`,
+        <div style={{margin:"10px 16px",background:alpha(C.primary,"15"),border:`1px solid ${alpha(C.primary,"50")}`,
           borderRadius:10,padding:"12px 16px",display:"flex",alignItems:"center",gap:10}}>
           <span style={{fontSize:18}}>⏳</span>
           <div>
@@ -1083,7 +1090,7 @@ function RovAppInner() {
           onFinishSession={finishSession}
           allGames={allGames}
           scoutMatches={app.scoutMatches}
-          heroTiers={app.heroTiers}
+          heroTiers={{...autoTiers(heroStats(allGames)), ...app.heroTiers}}
         />
       )}
 
@@ -1119,16 +1126,19 @@ function RovAppInner() {
       )}
 
       {page!=="draft" && page!=="board" && (
-        <div style={{padding:28,maxWidth:1300,margin:"0 auto"}}>
+        <div key={page} className="page-enter" style={{padding:28,maxWidth:1300,margin:"0 auto"}}>
+
+          {page==="heroes" && <HeroesPage allGames={allGames} heroTiers={app.heroTiers}/>}
 
           {/* ═══ OVERVIEW ═══ */}
           {page==="overview" && (
             <div>
-              <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}>📊 Team Overview</h2>
+              <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:800}}><LayoutDashboard size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Team Overview</h2>
               <p style={{margin:"0 0 12px",color:C.textMuted,fontSize:13}}>สรุปภาพรวมสถิติการซ้อมทั้งหมด</p>
               <PatchMetaCard
                 patchInfo={app.patchInfo}
                 heroTiers={app.heroTiers}
+                allGames={allGames}
                 onSavePatch={info=>dispatchApp({type:"SET_PATCH_INFO",payload:info})}
                 onSetTier={(hero,tier)=>dispatchApp({type:"SET_HERO_TIER",payload:{hero,tier}})}
                 isCoach={isCoach}
@@ -1143,9 +1153,9 @@ function RovAppInner() {
                   .slice(0,3);
                 if (!upcoming.length) return null;
                 return (
-                  <div style={{background:"#f9ca24"+"15",border:"1px solid #f9ca24"+"40",
+                  <div style={{background:alpha("var(--gold)","15"),border:"1px solid var(--gold)"+"40",
                     borderRadius:12,padding:"12px 16px",marginBottom:20}}>
-                    <div style={{fontWeight:800,fontSize:12,color:"#f9ca24",marginBottom:10}}>
+                    <div style={{fontWeight:800,fontSize:12,color:"var(--gold)",marginBottom:10}}>
                       📅 ตารางแข่งที่กำลังจะมา
                     </div>
                     {upcoming.map(s=>{
@@ -1185,7 +1195,7 @@ function RovAppInner() {
                       {[
                         {label:"🏆 Win Rate",   val:`${wr}%`,     col:wr>=50?C.win:C.lose, sub:`${tW}W — ${tG-tW}L`},
                         {label:"🎮 เกมทั้งหมด", val:tG,           col:C.primaryLight,       sub:`${patchFilteredMatches.length} sessions`},
-                        {label:"🦸 Heroes Used",val:uniq.size,    col:"#feca57",            sub:"ตัวละครไม่ซ้ำ"},
+                        {label:"🦸 Heroes Used",val:uniq.size,    col:"var(--gold)",            sub:"ตัวละครไม่ซ้ำ"},
                         {label:"⏱️ เวลาเฉลี่ย/เกม",val:avgGameDuration?avgGameDuration.replace(".",":"):"-", col:"#1dd1a1", sub:avgGameDuration?`จาก ${gamesWithDuration.length} เกมที่จดเวลาไว้`:"ยังไม่มีข้อมูลเวลา"},
                         {label:"🔵 Blue Side",  val:`${blueWR}%`, col:C.blue,              sub:`${blueG.length} เกม (${blueW}W)`},
                         {label:"🔴 Red Side",   val:`${redWR}%`,  col:C.red,               sub:`${redG.length} เกม (${redW}W)`},
@@ -1234,7 +1244,7 @@ function RovAppInner() {
                           <span style={{color:C.textMuted,fontSize:11,width:16}}>#{i+1}</span>
                           <span style={{fontWeight:700}}>{hero}</span>
                         </div>
-                        <span style={{fontSize:12,color:C.ban,fontWeight:700,background:C.ban+"20",padding:"2px 8px",borderRadius:4}}>
+                        <span style={{fontSize:12,color:C.ban,fontWeight:700,background:alpha(C.ban,"20"),padding:"2px 8px",borderRadius:4}}>
                           {cnt}x
                         </span>
                       </div>
@@ -1260,7 +1270,7 @@ function RovAppInner() {
                             <td style={{padding:8,textAlign:"center",fontWeight:800,color:C.primaryLight}}>{s.picks}</td>
                             <td style={{padding:8,textAlign:"center"}}>
                               <span style={{display:"inline-block",padding:"3px 10px",borderRadius:6,fontWeight:700,fontSize:12,
-                                background:s.wr>=50?C.win+"20":C.lose+"20",color:s.wr>=50?C.win:C.lose}}>{s.wr}%</span>
+                                background:s.wr>=50?alpha(C.win,"20"):alpha(C.lose,"20"),color:s.wr>=50?C.win:C.lose}}>{s.wr}%</span>
                             </td>
                           </tr>
                         ))}
@@ -1328,7 +1338,7 @@ function RovAppInner() {
                       {[
                         {title:"🤝 เราเลือก (Pick)",  data:topOurPick,   color:C.win},
                         {title:"🚫 เราแบน (Ban)",    data:topOurBan,    color:C.ban||"#e17055"},
-                        {title:"⚔️ ศัตรูเลือก (Pick)", data:topEnemyPick, color:"#fdcb6e"},
+                        {title:"⚔️ ศัตรูเลือก (Pick)", data:topEnemyPick, color:"var(--gold)"},
                         {title:"🛡️ ศัตรูแบน (Ban)",   data:topEnemyBan,  color:C.lose},
                       ].map(({title,data,color})=>(
                         <div key={title}>
@@ -1352,18 +1362,18 @@ function RovAppInner() {
           {page==="matches" && (
             <div>
               <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:6,flexWrap:"wrap",gap:10}}>
-                <h2 style={{margin:0,fontSize:24,fontWeight:800}}>📋 Match Log</h2>
+                <h2 style={{margin:0,fontSize:24,fontWeight:800}}><ClipboardList size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Match Log</h2>
                 <div style={{display:"flex",gap:8,alignItems:"center"}}>
                   {/* Export PDF */}
                   <button onClick={()=>handleExportMatchPDF(ui.matchCatFilter||"all")}
-                    style={{background:"#d63031"+"20",border:"1px solid #d63031"+"50",
+                    style={{background:alpha("#d63031","20"),border:"1px solid #d63031"+"50",
                       color:"#d63031",borderRadius:9,padding:"7px 14px",
                       cursor:"pointer",fontWeight:700,fontSize:12,whiteSpace:"nowrap"}}>
                     📄 Export PDF
                   </button>
                   {/* Import JSON */}
                   <label style={{display:"flex",alignItems:"center",gap:6,
-                    background:C.primary+"20",border:`1px solid ${C.primary}50`,
+                    background:alpha(C.primary,"20"),border:`1px solid ${alpha(C.primary,"50")}`,
                     color:C.primaryLight,borderRadius:9,padding:"7px 16px",
                     cursor:"pointer",fontWeight:700,fontSize:12,whiteSpace:"nowrap"}}>
                     📂 Import JSON
@@ -1384,7 +1394,7 @@ function RovAppInner() {
                   {/* Export JSON */}
                   <button onClick={()=>exportJSON(app)}
                     style={{display:"flex",alignItems:"center",gap:6,
-                      background:C.primary+"20",border:`1px solid ${C.primary}50`,
+                      background:alpha(C.primary,"20"),border:`1px solid ${alpha(C.primary,"50")}`,
                       color:C.primaryLight,borderRadius:9,padding:"7px 16px",
                       cursor:"pointer",fontWeight:700,fontSize:12,whiteSpace:"nowrap"}}>
                     💾 Backup JSON
@@ -1392,7 +1402,7 @@ function RovAppInner() {
                   {patchFilteredMatches.length>0&&(
                     <button onClick={()=>exportCSV(patchFilteredMatches, allGames)}
                       style={{display:"flex",alignItems:"center",gap:6,
-                        background:C.win+"20",border:`1px solid ${C.win}50`,
+                        background:alpha(C.win,"20"),border:`1px solid ${alpha(C.win,"50")}`,
                         color:C.win,borderRadius:9,padding:"7px 16px",
                         cursor:"pointer",fontWeight:700,fontSize:12,whiteSpace:"nowrap"}}>
                       ⬇️ Export CSV
@@ -1437,7 +1447,7 @@ function RovAppInner() {
                     <div style={{display:"flex",gap:6,marginBottom:10,flexWrap:"wrap",alignItems:"center"}}>
                       {tabs.map(t=>(
                         <button key={t.id} onClick={()=>dispatchUI({type:"SET_MATCH_CAT_FILTER",payload:t.id})}
-                          style={{background:matchCatFilter===t.id?C.primary+"30":"transparent",
+                          style={{background:matchCatFilter===t.id?alpha(C.primary,"30"):"transparent",
                             border:`2px solid ${matchCatFilter===t.id?C.primary:C.border}`,
                             color:matchCatFilter===t.id?C.primaryLight:C.textMuted,
                             borderRadius:99,padding:"6px 16px",cursor:"pointer",
@@ -1448,7 +1458,7 @@ function RovAppInner() {
                       {patches.length>0&&(
                         <select value={matchPatchFilter}
                           onChange={e=>dispatchUI({type:"SET_MATCH_PATCH_FILTER",payload:e.target.value})}
-                          style={{background:"#1a1535",border:`1px solid ${C.border}`,
+                          style={{background:"var(--card)",border:`1px solid ${C.border}`,
                             color:C.textMain,borderRadius:8,padding:"5px 10px",
                             fontSize:12,cursor:"pointer",marginLeft:4}}>
                           <option value="all">🗂️ ทุก Patch</option>
@@ -1458,7 +1468,7 @@ function RovAppInner() {
                       {rivalOptions.length>0&&(
                         <select value={matchRivalFilter}
                           onChange={e=>dispatchUI({type:"SET_MATCH_RIVAL_FILTER",payload:e.target.value})}
-                          style={{background:"#1a1535",border:`1px solid ${C.border}`,
+                          style={{background:"var(--card)",border:`1px solid ${C.border}`,
                             color:C.textMain,borderRadius:8,padding:"5px 10px",
                             fontSize:12,cursor:"pointer"}}>
                           <option value="all">🎯 ทุกทีม</option>
@@ -1490,9 +1500,9 @@ function RovAppInner() {
               {!selRival ? (
                 <>
                   <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6,flexWrap:"wrap"}}>
-                    <h2 style={{margin:0,fontSize:24,fontWeight:800}}>🎯 Rivals</h2>
+                    <h2 style={{margin:0,fontSize:24,fontWeight:800}}><Target size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Rivals</h2>
                     <button onClick={()=>setShowAddRival(v=>!v)}
-                      style={{marginLeft:"auto",background:showAddRival?C.bgCard:`linear-gradient(135deg,${C.primary},${C.primaryLight})`,
+                      style={{marginLeft:"auto",background:showAddRival?C.bgCard:`linear-gradient(135deg,${C.primary},#a93f12)`,
                         color:showAddRival?C.textMuted:"#fff",
                         border:showAddRival?`1px solid ${C.border}`:"none",
                         borderRadius:9,padding:"7px 16px",cursor:"pointer",fontWeight:800,fontSize:12}}>
@@ -1633,7 +1643,7 @@ function RovAppInner() {
                           </div>
                         </div>
                         {rGames.length>0&&(
-                          <div style={{marginTop:12,height:4,background:"#1e1640",borderRadius:99}}>
+                          <div style={{marginTop:12,height:4,background:"var(--border)",borderRadius:99}}>
                             <div style={{height:4,borderRadius:99,width:`${rwrate}%`,background:rwrate>=50?C.win:C.lose}}/>
                           </div>
                         )}
@@ -1701,7 +1711,7 @@ function RovAppInner() {
                                       <span style={{color:C.textMuted,fontSize:10,width:16}}>#{i+1}</span>
                                       <span style={{fontWeight:700,fontSize:13}}>{h}</span>
                                     </div>
-                                    <span style={{fontSize:11,color:C.ban,fontWeight:700,background:C.ban+"20",
+                                    <span style={{fontSize:11,color:C.ban,fontWeight:700,background:alpha(C.ban,"20"),
                                       padding:"1px 7px",borderRadius:4}}>{cnt}x</span>
                                   </div>
                                 ))
@@ -1726,7 +1736,7 @@ function RovAppInner() {
                                         <td style={{padding:"6px 8px",textAlign:"center",color:C.primaryLight,fontWeight:700}}>{s.picks}</td>
                                         <td style={{padding:"6px 8px",textAlign:"center"}}>
                                           <span style={{display:"inline-block",padding:"1px 7px",borderRadius:5,fontWeight:700,fontSize:11,
-                                            background:s.wr>=50?C.win+"20":C.lose+"20",
+                                            background:s.wr>=50?alpha(C.win,"20"):alpha(C.lose,"20"),
                                             color:s.wr>=50?C.win:C.lose}}>{s.wr}%</span>
                                         </td>
                                       </tr>
@@ -1808,7 +1818,7 @@ function RovAppInner() {
               ) : (
                 <>
                   <div style={{marginBottom:16}}>
-                    <h2 style={{margin:"0 0 4px",fontSize:24,fontWeight:800}}>👥 Roster</h2>
+                    <h2 style={{margin:"0 0 4px",fontSize:24,fontWeight:800}}><UsersRound size={24} aria-hidden="true" style={{verticalAlign:"-3px",marginRight:10}}/>Roster</h2>
                     <p style={{margin:0,color:C.textMuted,fontSize:13}}>คลิกที่ผู้เล่นเพื่อดู Player Profile</p>
                   </div>
                   <div style={{display:"flex",gap:4,background:C.bgBase,borderRadius:10,padding:4,

@@ -9,7 +9,7 @@
 import { useState, useEffect, useCallback, useRef, useContext } from "react";
 import { upload } from "@vercel/blob/client";
 import { compressImage } from "@/lib/imageCompress";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HERO_DATA } from "@/lib/heroes";
 import { useHeroImage, HeroPhotosContext, checkLocalHeroImage, LOCAL_HERO_IMG_CACHE } from "@/lib/useHeroImage";
 
@@ -25,9 +25,9 @@ const TOOLS = [
   { id:"hero",    icon:"🦸",  label:"Hero"     },
   { id:"erase",   icon:"⌫",   label:"Erase"    },
 ];
-const COLORS = ["#ffffff","#00cec9","#fd79a8","#fdcb6e","#e17055","#6C5CE7","#00b894","#ff4757","#2196f3"];
+const COLORS = ["#ffffff","#3fbf8f","#e8697a","#fdcb6e","#e17055","#c4501c","#00b894","#ff4757","#2196f3"];
 const SIZES  = [2, 4, 8, 14];
-const TEAM_COLORS = { our:"#00cec9", enemy:"#fd79a8" };
+const TEAM_COLORS = { our:"#3fbf8f", enemy:"#e8697a" };
 
 // Preloaded-image cache for canvas drawImage() — used when placing hero
 // portraits on the board. This was referenced here but actually defined
@@ -73,7 +73,7 @@ function HeroAvatar({ name, team, size=40, style={} }) {
   return (
     <div style={{
       width:size, height:size, borderRadius:"50%",
-      background:col+"30", border:`2.5px solid ${col}`,
+      background:alpha(col,"30"), border:`2.5px solid ${col}`,
       display:"flex", flexDirection:"column", overflow:"hidden",
       alignItems:"center", justifyContent:"center",
       fontSize:size*0.28, fontWeight:900, color:col,
@@ -93,7 +93,7 @@ function HeroAvatar({ name, team, size=40, style={} }) {
       ) : (
         <>
           <div style={{lineHeight:1}}>{name.charAt(0)}</div>
-          <div style={{fontSize:size*0.18,fontWeight:700,color:col+"cc",lineHeight:1,
+          <div style={{fontSize:size*0.18,fontWeight:700,color:alpha(col,"cc"),lineHeight:1,
             maxWidth:size-4,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",
             textAlign:"center"}}>
             {name.length>6?name.slice(0,5)+"…":name}
@@ -115,7 +115,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
 
   // ── tool state ──
   const [tool,       setTool]       = useState("pen");
-  const [color,      setColor]      = useState("#00cec9");
+  const [color,      setColor]      = useState("#3fbf8f");
   const [size,       setSize]       = useState(4);
   const [heroTeam,   setHeroTeam]   = useState("our");
   const [heroSearch, setHeroSearch] = useState("");
@@ -221,7 +221,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
       if (preloadedMap === "error") {
         // โหลดรูปแมพไม่สำเร็จจริงๆ (ลิงก์เสีย/ไฟล์ถูกลบ) — โชว์ข้อความ
         // ชัดเจนแทนจอดำเปล่าๆ แบบเดิม อย่างน้อยรู้ว่าเกิดอะไรขึ้น
-        ctx.fillStyle = "#2a2550";
+        ctx.fillStyle = "#383b34";
         ctx.font = "13px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("⚠️ โหลดรูปแผนที่ไม่สำเร็จ (ลิงก์เสียหรือไฟล์ถูกลบ)", canvasW/2, canvasH/2 - 10);
@@ -238,7 +238,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
       }
     } else {
       // placeholder grid
-      ctx.strokeStyle = "#1e1640";
+      ctx.strokeStyle = "#33362f";
       ctx.lineWidth = 1;
       for (let x=0; x<=canvasW; x+=50) {
         ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvasH); ctx.stroke();
@@ -246,7 +246,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
       for (let y=0; y<=canvasH; y+=50) {
         ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvasW,y); ctx.stroke();
       }
-      ctx.fillStyle = "#2a2550";
+      ctx.fillStyle = "#383b34";
       ctx.font = "14px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("อัพโหลดรูปแมพ RoV ด้านบน", canvasW/2, canvasH/2);
@@ -312,7 +312,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
         if (preloaded) {
           ctx.drawImage(preloaded, el.x-r, el.y-r, r*2, r*2);
         } else {
-          ctx.fillStyle = col+"40"; ctx.fill();
+          ctx.fillStyle = alpha(col,"40"); ctx.fill();
           ctx.fillStyle = col;
           ctx.font = `bold ${r*0.55}px 'Segoe UI', sans-serif`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -654,7 +654,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
       fontFamily:"'Segoe UI',sans-serif",display:"flex",flexDirection:"column"}}>
 
       {/* ── HEADER ── */}
-      <div style={{background:"linear-gradient(90deg,#12072a,#0a0a16)",
+      <div style={{background:"linear-gradient(90deg,var(--bg),var(--bg))",
         borderBottom:`1px solid ${C.border}`,padding:"0 20px",
         display:"flex",alignItems:"center",height:54,gap:14,flexShrink:0}}>
         <span style={{fontSize:20}}>🗺️</span>
@@ -663,7 +663,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
         </span>
         <div style={{flex:1}}/>
         {/* map upload */}
-        <label style={{background:C.primary+"30",border:`1px solid ${C.primary}60`,
+        <label style={{background:alpha(C.primary,"30"),border:`1px solid ${alpha(C.primary,"60")}`,
           color:C.primaryLight,borderRadius:8,padding:"5px 14px",cursor:mapUploading?"not-allowed":"pointer",
           fontSize:12,fontWeight:700,opacity:mapUploading?0.6:1}}>
           {mapUploading ? "⏳ กำลังอัปโหลด..." : "📂 อัพโหลดแมพ"}
@@ -683,8 +683,8 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
           💾 บันทึก Formation
         </button>
         <button onClick={()=>setShowFormations(v=>!v)}
-          style={{background:showFormations?C.primary+"40":"transparent",
-            border:`1px solid ${C.primary}60`,color:C.primaryLight,borderRadius:8,
+          style={{background:showFormations?alpha(C.primary,"40"):"transparent",
+            border:`1px solid ${alpha(C.primary,"60")}`,color:C.primaryLight,borderRadius:8,
             padding:"5px 14px",cursor:"pointer",fontSize:12,fontWeight:700}}>
           📋 Formations ({formations.length})
         </button>
@@ -706,7 +706,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
               title={t.label}
               style={{width:44,height:44,borderRadius:10,cursor:"pointer",fontSize:18,
                 display:"flex",alignItems:"center",justifyContent:"center",
-                background:tool===t.id?C.primary+"50":"transparent",
+                background:tool===t.id?alpha(C.primary,"50"):"transparent",
                 border:`1.5px solid ${tool===t.id?C.primary:C.border}`,
                 color:tool===t.id?C.primaryLight:C.textMuted}}>
               {t.icon}
@@ -729,7 +729,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
 
         {/* ── CANVAS AREA ── */}
         <div style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",
-          background:"#080612",position:"relative",overflow:"hidden"}}>
+          background:"var(--deep)",position:"relative",overflow:"hidden"}}>
           <div style={{position:"relative",
             boxShadow:"0 8px 40px rgba(0,0,0,0.6)",
             borderRadius:4,overflow:"hidden"}}>
@@ -771,7 +771,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
                   value={textVal} onChange={e=>setTextVal(e.target.value)}
                   onKeyDown={e=>{ if(e.key==="Enter")commitText(); if(e.key==="Escape"){setTextMode(false);setTextVal("");setEditingTextIdx(null);} }}
                   onBlur={commitText}
-                  style={{background:"rgba(20,17,42,0.92)",border:`2px solid ${editingTextIdx!==null?C.win:C.primary}`,
+                  style={{background:"rgba(var(--panel-rgb),0.92)",border:`2px solid ${editingTextIdx!==null?C.win:C.primary}`,
                     color:color,borderRadius:4,padding:"3px 8px",
                     fontSize:`${size*3+10}px`,outline:"none",minWidth:120,fontWeight:700}}
                   placeholder={editingTextIdx!==null?"แก้ไขข้อความ...":"พิมพ์ข้อความ..."}/>
@@ -806,7 +806,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
                 <div style={{display:"flex",gap:6,marginBottom:10}}>
                   {SIZES.map(s=>(
                     <div key={s} onClick={()=>setSize(s)}
-                      style={{width:28,height:28,borderRadius:6,background:size===s?C.primary+"40":"transparent",
+                      style={{width:28,height:28,borderRadius:6,background:size===s?alpha(C.primary,"40"):"transparent",
                         border:`1.5px solid ${size===s?C.primary:C.border}`,
                         display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer"}}>
                       <div style={{width:s*1.5,height:s*1.5,borderRadius:"50%",background:color}}/>
@@ -824,7 +824,7 @@ export default function TacticalWhiteboard({ initialElements, initialFormations,
                   {[{id:"our",label:"🛡️ เรา",col:TEAM_COLORS.our},
                     {id:"enemy",label:"⚔️ คู่แข่ง",col:TEAM_COLORS.enemy}].map(t=>(
                     <button key={t.id} onClick={()=>setHeroTeam(t.id)}
-                      style={{flex:1,background:heroTeam===t.id?t.col+"30":"transparent",
+                      style={{flex:1,background:heroTeam===t.id?alpha(t.col,"30"):"transparent",
                         border:`1.5px solid ${heroTeam===t.id?t.col:C.border}`,
                         color:heroTeam===t.id?t.col:C.textMuted,
                         borderRadius:8,padding:"5px 4px",cursor:"pointer",fontSize:10,fontWeight:700}}>

@@ -1,5 +1,5 @@
 "use client";
-import { C } from "@/lib/theme";
+import { C, alpha } from "@/lib/theme";
 import { HeroChip } from "@/components/shared/HeroChip";
 import { playedMinutes } from "@/lib/duration";
 import { PickBanOrderPanel } from "@/components/draft/PickBanOrderPanel";
@@ -118,8 +118,8 @@ export function RivalStatsSection({ selRival, rGames, enemyRosters }) {
 
   const compareData = [
     { label:"Avg Damage",    our: avgStat("our","damage"),      enemy: avgStat("enemy","damage"),      col:"#e17055" },
-    { label:"Avg Dmg Taken", our: avgStat("our","damageTaken"), enemy: avgStat("enemy","damageTaken"), col:"#fd79a8" },
-    { label:"Gold/min",      our: avgGpm("our"),               enemy: avgGpm("enemy"),        col:"#feca57" },
+    { label:"Avg Dmg Taken", our: avgStat("our","damageTaken"), enemy: avgStat("enemy","damageTaken"), col:"var(--lose)" },
+    { label:"Gold/min",      our: avgGpm("our"),               enemy: avgGpm("enemy"),        col:"var(--gold)" },
   ];
   const hasCompareData = compareData.some(d=>d.our>0||d.enemy>0);
 
@@ -222,20 +222,20 @@ export function RivalStatsSection({ selRival, rGames, enemyRosters }) {
                     <td style={{padding:"7px 8px",textAlign:"center",fontWeight:700,color:C.primaryLight}}>{p.games}</td>
                     <td style={{padding:"7px 8px",textAlign:"center"}}>
                       <span style={{display:"inline-block",padding:"1px 7px",borderRadius:5,fontWeight:700,fontSize:11,
-                        background:p.wr>=50?C.lose+"20":C.win+"20",
+                        background:p.wr>=50?alpha(C.lose,"20"):alpha(C.win,"20"),
                         color:p.wr>=50?C.lose:C.win}}>{p.games?`${p.wr}%`:"-"}</span>
                     </td>
-                    <td style={{padding:"7px 8px",textAlign:"center",color:"#00cec9",fontWeight:700}}>{p.avgK}</td>
+                    <td style={{padding:"7px 8px",textAlign:"center",color:"var(--win)",fontWeight:700}}>{p.avgK}</td>
                     <td style={{padding:"7px 8px",textAlign:"center",color:C.lose,fontWeight:700}}>{p.avgD}</td>
-                    <td style={{padding:"7px 8px",textAlign:"center",color:"#a29bfe",fontWeight:700}}>{p.avgA}</td>
-                    <td style={{padding:"7px 8px",textAlign:"center",color:"#fdcb6e",fontWeight:700}}>{p.kda}</td>
+                    <td style={{padding:"7px 8px",textAlign:"center",color:"var(--accent)",fontWeight:700}}>{p.avgA}</td>
+                    <td style={{padding:"7px 8px",textAlign:"center",color:"var(--gold)",fontWeight:700}}>{p.kda}</td>
                     <td style={{padding:"7px 8px",textAlign:"center",color:"#e17055",fontSize:11}}>
                       {p.avgDmg?p.avgDmg.toLocaleString():"-"}
                     </td>
-                    <td style={{padding:"7px 8px",textAlign:"center",color:"#fd79a8",fontSize:11}}>
+                    <td style={{padding:"7px 8px",textAlign:"center",color:"var(--lose)",fontSize:11}}>
                       {p.avgDtk?p.avgDtk.toLocaleString():"-"}
                     </td>
-                    <td style={{padding:"7px 8px",textAlign:"center",color:"#feca57",fontSize:11}}>
+                    <td style={{padding:"7px 8px",textAlign:"center",color:"var(--gold)",fontSize:11}}>
                       {p.gpm?p.gpm.toLocaleString():"-"}
                     </td>
                   </tr>
@@ -243,7 +243,7 @@ export function RivalStatsSection({ selRival, rGames, enemyRosters }) {
               </tbody>
             </table>
             {!hasPlayerStats&&(
-              <div style={{marginTop:10,padding:"8px 12px",background:C.primary+"10",borderRadius:7,
+              <div style={{marginTop:10,padding:"8px 12px",background:alpha(C.primary,"10"),borderRadius:7,
                 fontSize:11,color:C.textMuted,borderLeft:`3px solid ${C.primary}`}}>
                 💡 กรอก KDA/Damage/Gold ได้จากปุ่ม "📊 Stats ทั้งทีม" ใน Match Log
               </div>
@@ -286,16 +286,16 @@ export function RivalStatsSection({ selRival, rGames, enemyRosters }) {
                     <td style={{padding:"7px 8px",textAlign:"center",color:C.primaryLight,fontWeight:700}}>{s.picks}</td>
                     <td style={{padding:"7px 8px",textAlign:"center"}}>
                       <span style={{display:"inline-block",padding:"1px 7px",borderRadius:5,fontWeight:700,fontSize:11,
-                        background:s.wr>=50?C.lose+"20":C.win+"20",color:s.wr>=50?C.lose:C.win}}>{s.wr}%</span>
+                        background:s.wr>=50?alpha(C.lose,"20"):alpha(C.win,"20"),color:s.wr>=50?C.lose:C.win}}>{s.wr}%</span>
                     </td>
-                    <td style={{padding:"7px 8px",textAlign:"center",color:"#00cec9",fontWeight:700}}>{s.avgK}</td>
+                    <td style={{padding:"7px 8px",textAlign:"center",color:"var(--win)",fontWeight:700}}>{s.avgK}</td>
                     <td style={{padding:"7px 8px",textAlign:"center",color:C.lose,fontWeight:700}}>{s.avgD}</td>
-                    <td style={{padding:"7px 8px",textAlign:"center",color:"#a29bfe",fontWeight:700}}>{s.avgA}</td>
-                    <td style={{padding:"7px 8px",textAlign:"center",color:"#fdcb6e",fontWeight:700}}>{s.kda}</td>
+                    <td style={{padding:"7px 8px",textAlign:"center",color:"var(--accent)",fontWeight:700}}>{s.avgA}</td>
+                    <td style={{padding:"7px 8px",textAlign:"center",color:"var(--gold)",fontWeight:700}}>{s.kda}</td>
                     <td style={{padding:"7px 8px",textAlign:"center",color:"#e17055",fontSize:11}}>
                       {s.avgDmg?s.avgDmg.toLocaleString():"-"}
                     </td>
-                    <td style={{padding:"7px 8px",textAlign:"center",color:"#fd79a8",fontSize:11}}>
+                    <td style={{padding:"7px 8px",textAlign:"center",color:"var(--lose)",fontSize:11}}>
                       {s.avgDtk?s.avgDtk.toLocaleString():"-"}
                     </td>
                   </tr>
